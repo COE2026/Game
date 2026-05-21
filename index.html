@@ -3,952 +3,2207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌿 Game Ekosistem Alam 30 Level</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<title>EKO QUEST - Game Belajar Ekosistem Alam</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Nunito', sans-serif;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 15px;
-    overflow-x: hidden;
-  }
-  .game-container {
-    background: #fff;
-    border-radius: 28px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-    max-width: 1100px;
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-  }
-  /* HEADER */
-  .header {
-    background: linear-gradient(135deg, #11998e, #38ef7d);
-    color: white;
-    padding: 20px 24px 16px;
-    position: relative;
-    overflow: hidden;
-  }
-  .header::before {
-    content: '';
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 180px; height: 180px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 50%;
-  }
-  .header::after {
-    content: '';
-    position: absolute;
-    bottom: -60px; left: 10%;
-    width: 260px; height: 260px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 50%;
-  }
-  .header h1 {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.9rem;
-    text-align: center;
-    margin-bottom: 12px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    position: relative; z-index: 1;
-  }
-  .header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    position: relative; z-index: 1;
-  }
-  .level-selector {
-    background: rgba(255,255,255,0.25);
-    border: 2px solid rgba(255,255,255,0.7);
-    color: white;
-    padding: 8px 18px;
-    border-radius: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    font-size: 0.95rem;
-    transition: all 0.2s;
-    font-family: 'Nunito', sans-serif;
-  }
-  .level-selector:hover { background: rgba(255,255,255,0.38); transform: scale(1.04); }
-  .progress-bar {
-    height: 14px;
-    background: rgba(255,255,255,0.25);
-    border-radius: 7px;
-    overflow: hidden;
-    margin-top: 14px;
-    position: relative; z-index: 1;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
-    background-size: 200% 100%;
-    width: 3.33%;
-    transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
-    animation: shimmer 2s linear infinite;
-    border-radius: 7px;
-  }
-  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
-  .stats-row {
-    display: flex;
-    justify-content: space-around;
-    margin-top: 12px;
-    font-size: 1rem;
-    font-weight: 700;
-    position: relative; z-index: 1;
-  }
-  .stats-row span { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; }
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
 
-  /* GAME AREA */
-  .game-area { padding: 30px 28px; min-height: 560px; }
-  .level-title {
-    text-align: center;
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.5rem;
-    color: #1a3c2a;
-    margin-bottom: 6px;
-    font-weight: 800;
-  }
-  .level-desc { text-align: center; color: #555; margin-bottom: 22px; font-size: 1rem; font-weight: 600; }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green-dark:#0d2818;--green-mid:#1a4f25;--green-light:#3dac50;
+  --green-glow:#7dff6e;--green-pale:#b8ffc0;
+  --gold:#ffd700;--red:#f44336;--blue:#4fc3f7;
+  --text:#fff;--text-muted:rgba(255,255,255,0.55);
+}
+html,body{height:100%;background:#060e0a;overflow-x:hidden}
+body{font-family:'Nunito',sans-serif;color:var(--text)}
 
-  /* ECOSYSTEM BG */
-  .ecosystem-bg {
-    border-radius: 20px;
-    padding: 28px 20px 40px;
-    margin-bottom: 22px;
-    min-height: 220px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-  }
-  .badge {
-    position: absolute; top: 14px; left: 14px;
-    background: rgba(0,0,0,0.55);
-    color: white; padding: 5px 14px;
-    border-radius: 20px; font-size: 0.8rem; font-weight: 800;
-    backdrop-filter: blur(4px);
-  }
-  .timer {
-    position: absolute; top: 14px; right: 14px;
-    background: #e74c3c;
-    color: white; padding: 7px 18px;
-    border-radius: 20px; font-weight: 900;
-    font-size: 1.1rem;
-    display: none;
-    box-shadow: 0 4px 12px rgba(231,76,60,0.4);
-    animation: pulse-red 1s ease infinite;
-  }
-  @keyframes pulse-red { 0%,100%{box-shadow:0 4px 12px rgba(231,76,60,0.4)} 50%{box-shadow:0 4px 20px rgba(231,76,60,0.8)} }
-  .timer.warning { background: #c0392b; animation: shake 0.3s ease infinite; }
-  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
+#app{max-width:700px;margin:0 auto;min-height:100vh;position:relative}
+.screen{display:none;flex-direction:column;align-items:center;min-height:100vh;padding:0}
+.screen.active{display:flex}
 
-  /* SLOTS */
-  .slots { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 10px; }
-  .slot {
-    width: 105px; height: 105px;
-    border: 3px dashed rgba(255,255,255,0.7);
-    border-radius: 16px;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(255,255,255,0.85);
-    transition: all 0.3s;
-    position: relative;
-    backdrop-filter: blur(4px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  }
-  .slot:hover { border-color: #27ae60; transform: scale(1.04); }
-  .slot.drag-over { border-color: #ffd700; background: rgba(255,215,0,0.2); transform: scale(1.06); }
-  .slot.filled { border-style: solid; border-color: #27ae60; }
-  .slot.correct { border-color: #2ecc71; background: #d5f4e6; box-shadow: 0 4px 16px rgba(46,204,113,0.4); }
-  .slot.wrong { border-color: #e74c3c; background: #fadbd8; box-shadow: 0 4px 16px rgba(231,76,60,0.4); }
-  .slot-label {
-    position: absolute; bottom: -24px;
-    font-size: 0.68rem; color: rgba(255,255,255,0.95);
-    text-align: center; width: 100%; font-weight: 800;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
+/* TITLE */
+#title-screen{
+  background:radial-gradient(ellipse at 50% 0%,#1a4a2a 0%,#060e0a 70%);
+  justify-content:center;padding:40px 20px;
+}
+.forest-scene{position:relative;width:100%;height:200px;margin-bottom:24px}
+.tree-svg{position:absolute;bottom:0;animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform-origin:bottom center;transform:rotate(-1.5deg)}50%{transform-origin:bottom center;transform:rotate(1.5deg)}}
+.firefly{position:absolute;width:5px;height:5px;background:#7dff6e;border-radius:50%;filter:blur(2px);animation:fly 4s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(0,0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
 
-  /* ORGANISMS */
-  .organisms { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 22px; }
-  .organism {
-    width: 85px; height: 85px;
-    background: white;
-    border: 3px solid #27ae60;
-    border-radius: 14px;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    cursor: grab;
-    transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    user-select: none;
-  }
-  .organism:hover {
-    transform: translateY(-7px) scale(1.1);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.25);
-    border-color: #1abc9c;
-  }
-  .organism:active { cursor: grabbing; transform: scale(0.95); }
-  .organism.dragging { opacity: 0.5; transform: scale(0.9); }
-  .organism.used { opacity: 0.35; cursor: not-allowed; pointer-events: none; filter: grayscale(0.5); }
-  .organism-emoji { font-size: 2.3rem; }
-  .organism-name { font-size: 0.63rem; margin-top: 4px; color: #1a3c2a; text-align: center; font-weight: 800; padding: 0 3px; line-height: 1.2; }
+.game-logo{font-family:'Fredoka One',cursive;font-size:52px;color:var(--green-glow);
+  text-shadow:0 0 30px rgba(125,255,110,0.6),0 0 60px rgba(125,255,110,0.2);
+  letter-spacing:2px;margin-bottom:4px;animation:logoGlow 2s ease-in-out infinite alternate}
+@keyframes logoGlow{from{text-shadow:0 0 20px rgba(125,255,110,0.5)}to{text-shadow:0 0 40px rgba(125,255,110,0.9),0 0 80px rgba(125,255,110,0.3)}}
+.game-subtitle{font-size:14px;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:28px}
 
-  /* BUTTONS */
-  .controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
-  .btn {
-    padding: 13px 26px; border: none; border-radius: 14px;
-    font-size: 1rem; font-weight: 800;
-    cursor: pointer; transition: all 0.2s;
-    box-shadow: 0 5px 14px rgba(0,0,0,0.2);
-    font-family: 'Nunito', sans-serif;
-    position: relative; overflow: hidden;
-  }
-  .btn::after {
-    content: '';
-    position: absolute; top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
-    transition: left 0.4s;
-  }
-  .btn:hover::after { left: 100%; }
-  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
-  .btn:active { transform: translateY(0); }
-  .btn-check { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; }
-  .btn-reset { background: linear-gradient(135deg, #e67e22, #f39c12); color: white; }
-  .btn-help { background: linear-gradient(135deg, #2980b9, #3498db); color: white; }
+.badges-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px}
+.badge{background:rgba(125,255,110,0.08);border:1px solid rgba(125,255,110,0.25);color:var(--green-pale);
+  padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600}
 
-  /* MODAL */
-  .modal {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.8);
-    display: none; align-items: center; justify-content: center;
-    z-index: 1000; padding: 20px;
-    backdrop-filter: blur(6px);
-  }
-  .modal.show { display: flex; }
-  .modal-content {
-    background: white; padding: 36px 30px;
-    border-radius: 24px;
-    max-width: 680px; width: 100%;
-    text-align: center;
-    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
-    max-height: 90vh; overflow-y: auto;
-    position: relative;
-  }
-  @keyframes popIn { from{transform:scale(0.6);opacity:0} to{transform:scale(1);opacity:1} }
-  .modal-content h2 { font-family: 'Baloo 2', cursive; font-size: 1.8rem; margin-bottom: 8px; }
-  .stars { font-size: 3.2rem; margin: 12px 0; letter-spacing: 6px; }
-  .fact-box {
-    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
-    border-left: 5px solid #27ae60;
-    padding: 16px; margin: 16px 0;
-    border-radius: 12px; text-align: left;
-    font-weight: 600; line-height: 1.6; color: #1a3c2a;
-  }
-  .fact-box::before { content: '💡 '; }
-  .modal-btn {
-    display: inline-block; margin: 6px;
-    padding: 13px 28px; border: none;
-    border-radius: 14px; font-size: 1rem; font-weight: 800;
-    cursor: pointer; transition: all 0.2s;
-    font-family: 'Nunito', sans-serif;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  }
-  .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
-  .modal-btn-next { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; }
-  .modal-btn-retry { background: linear-gradient(135deg, #e74c3c, #ec7063); color: white; }
-  .modal-btn-close { background: linear-gradient(135deg, #95a5a6, #bdc3c7); color: white; }
+.btn-main{font-family:'Fredoka One',cursive;font-size:22px;padding:16px 52px;
+  background:linear-gradient(135deg,#1a5c2a,#3dac50);color:#fff;border:none;
+  border-radius:50px;cursor:pointer;letter-spacing:1px;
+  box-shadow:0 4px 24px rgba(61,172,80,0.4);transition:all 0.2s;margin:8px}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(61,172,80,0.6)}
+.btn-main:active{transform:scale(0.97)}
+.btn-outline{font-size:14px;font-weight:700;padding:10px 28px;
+  background:transparent;color:var(--green-pale);
+  border:1px solid rgba(125,255,110,0.3);border-radius:50px;
+  cursor:pointer;transition:all 0.2s;margin:4px}
+.btn-outline:hover{background:rgba(125,255,110,0.08)}
+.hint-text{font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:1px;margin-top:20px;text-align:center}
 
-  /* LEVEL SELECT */
-  .level-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 20px 0; }
-  .level-btn {
-    aspect-ratio: 1; border: 3px solid #ddd; border-radius: 12px;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 1.1rem;
-    transition: all 0.2s; font-family: 'Nunito', sans-serif;
-  }
-  .level-btn.unlocked { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; border-color: #27ae60; }
-  .level-btn.unlocked:hover { transform: scale(1.1); box-shadow: 0 6px 16px rgba(39,174,96,0.4); }
-  .level-btn.current { background: linear-gradient(135deg, #f39c12, #f1c40f); color: white; border-color: #f39c12; transform: scale(1.12); box-shadow: 0 6px 16px rgba(243,156,18,0.5); }
-  .level-btn.locked { background: #ecf0f1; color: #bdc3c7; cursor: not-allowed; }
+/* LEVEL SELECT */
+#level-screen{background:radial-gradient(ellipse at 50% 0%,#0d2a1a 0%,#060e0a 80%);padding:20px}
+.ls-header{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:16px}
+.ls-title{font-family:'Fredoka One',cursive;font-size:26px;color:var(--green-glow)}
+.ls-count{font-size:13px;color:var(--text-muted)}
+.ls-count span{color:var(--green-glow);font-weight:800}
+.diff-legend{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.diff-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted);font-weight:600}
+.diff-dot{width:8px;height:8px;border-radius:50%}
+.level-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}
+.lv-btn{aspect-ratio:1;border-radius:10px;border:none;cursor:pointer;font-size:14px;
+  font-weight:700;font-family:'Nunito',sans-serif;transition:all 0.18s;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px}
+.lv-btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background 0.18s}
+.lv-btn:hover::before{background:rgba(255,255,255,0.12)}
+.lv-btn:active{transform:scale(0.93)}
+.lv-btn.locked{background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.2);cursor:not-allowed}
+.lv-btn.locked:hover::before{background:none}
+.lv-btn.locked:active{transform:none}
+.lv-btn.easy{background:linear-gradient(135deg,#1a5c2a,#2d8a3e);color:#b8ffc0}
+.lv-btn.medium{background:linear-gradient(135deg,#5c4a1a,#8a6f2d);color:#ffd88a}
+.lv-btn.hard{background:linear-gradient(135deg,#5c1a1a,#8a2d2d);color:#ffb8b8}
+.lv-btn.expert{background:linear-gradient(135deg,#2a1a5c,#4a2d8a);color:#c8b8ff}
+.lv-star{font-size:8px;letter-spacing:-1px}
+.lv-num{font-size:15px;font-weight:800}
 
-  /* SCORE ANIMATION */
-  .score-pop {
-    position: fixed; font-size: 2rem; font-weight: 900; pointer-events: none; z-index: 9999;
-    color: #ffd700; text-shadow: 0 2px 8px rgba(0,0,0,0.4);
-    animation: floatUp 1.2s ease forwards;
-    font-family: 'Baloo 2', cursive;
-  }
-  @keyframes floatUp {
-    0% { transform: translateY(0) scale(0.5); opacity: 1; }
-    100% { transform: translateY(-100px) scale(1.3); opacity: 0; }
-  }
+/* GAME SCREEN */
+#game-screen{background:#000;padding:0;position:relative}
+.game-hud{background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);
+  padding:8px 16px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid rgba(125,255,110,0.15)}
+.hud-block{display:flex;flex-direction:column;align-items:center}
+.hud-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);font-weight:700}
+.hud-value{font-family:'Fredoka One',cursive;font-size:20px;color:#fff;line-height:1.1}
+.hud-divider{width:1px;height:32px;background:rgba(255,255,255,0.1)}
+.hud-timer-wrap{flex:1;display:flex;flex-direction:column;gap:4px}
+.timer-track{height:5px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden}
+.timer-fill{height:100%;border-radius:3px;transition:width 0.9s linear,background 0.5s}
+.hearts{display:flex;gap:3px;font-size:16px}
+.heart.lost{opacity:0.15;filter:grayscale(1)}
+.pause-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+  color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px;font-weight:700;transition:background 0.2s}
+.pause-btn:hover{background:rgba(255,255,255,0.15)}
 
-  /* CONFETTI */
-  .confetti-piece {
-    position: fixed; width: 12px; height: 12px;
-    pointer-events: none; z-index: 9998;
-    animation: confettiFall linear forwards;
-    border-radius: 2px;
-  }
-  @keyframes confettiFall {
-    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-  }
+.lp-track-wrap{background:rgba(0,0,0,0.6);padding:4px 12px}
+.lp-track{display:flex;gap:3px}
+.lp-dot{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,0.08)}
+.lp-dot.done{background:var(--green-glow)}
+.lp-dot.cur{background:var(--gold);animation:lp-pulse 1s ease-in-out infinite}
+@keyframes lp-pulse{0%,100%{opacity:1}50%{opacity:0.4}}
 
-  /* FOOTER */
-  .game-footer {
-    text-align: center; padding: 14px;
-    background: #f8f9fa; border-top: 1px solid #e9ecef;
-    color: #6c757d; font-size: 0.82rem; font-weight: 600;
-  }
+.instruction-bar{background:rgba(0,0,0,0.7);border-bottom:1px solid rgba(255,255,255,0.06);
+  padding:7px 14px;font-size:12px;color:#d0ffd8;text-align:center;line-height:1.4}
 
-  @media (max-width: 700px) {
-    .slot, .organism { width: 72px; height: 72px; }
-    .organism-emoji { font-size: 1.9rem; }
-    .level-grid { grid-template-columns: repeat(5, 1fr); }
-    .header h1 { font-size: 1.3rem; }
-    .game-area { padding: 20px 16px; }
-    .btn { padding: 11px 18px; font-size: 0.9rem; }
-    .slot-label { font-size: 0.6rem; }
-  }
+.play-area{position:relative;width:100%;height:400px;overflow:hidden;cursor:none}
+#bg-canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* ANIMAL SPRITES */
+.item{position:absolute;user-select:none;cursor:none;
+  transition:filter 0.1s,opacity 0.3s;will-change:transform;
+  display:flex;align-items:center;justify-content:center}
+.item svg{pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5))}
+.item:hover svg{filter:drop-shadow(0 0 8px rgba(255,255,255,0.6)) drop-shadow(0 2px 4px rgba(0,0,0,0.5))}
+
+/* Walk animations */
+@keyframes walk{0%,100%{transform:translateY(0) scaleX(1)}25%{transform:translateY(-2px) scaleX(1)}75%{transform:translateY(-1px) scaleX(1)}}
+@keyframes swim{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-3px) rotate(-3deg)}75%{transform:translateY(2px) rotate(3deg)}}
+@keyframes fly-anim{0%,100%{transform:translateY(0) scaleX(1)}33%{transform:translateY(-4px) scaleX(1)}66%{transform:translateY(-2px) scaleX(1)}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.02)}}
+@keyframes sway-plant{0%,100%{transform-origin:bottom center;transform:rotate(-2deg)}50%{transform-origin:bottom center;transform:rotate(2deg)}}
+@keyframes pulse-micro{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes worm-wriggle{0%,100%{transform:scaleX(1) scaleY(1)}50%{transform:scaleX(1.08) scaleY(0.95)}}
+@keyframes glow-pulse{0%,100%{filter:drop-shadow(0 0 3px rgba(100,255,180,0.4))}50%{filter:drop-shadow(0 0 8px rgba(100,255,180,0.9))}}
+
+.item.anim-walk svg{animation:walk 0.6s ease-in-out infinite}
+.item.anim-swim svg{animation:swim 1.2s ease-in-out infinite}
+.item.anim-fly svg{animation:fly-anim 0.4s ease-in-out infinite}
+.item.anim-float svg{animation:float 2s ease-in-out infinite}
+.item.anim-sway svg{animation:sway-plant 2.5s ease-in-out infinite}
+.item.anim-pulse svg{animation:pulse-micro 1.5s ease-in-out infinite}
+.item.anim-wriggle svg{animation:worm-wriggle 0.5s ease-in-out infinite}
+.item.anim-glow svg{animation:glow-pulse 2s ease-in-out infinite}
+
+.crosshair{position:absolute;pointer-events:none;transform:translate(-50%,-50%);z-index:200;transition:none}
+.combo-badge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.65);
+  border:1px solid rgba(255,215,0,0.4);border-radius:10px;padding:6px 12px;
+  text-align:center;z-index:100;min-width:60px;display:none}
+.combo-num{font-family:'Fredoka One',cursive;font-size:24px;color:var(--gold);line-height:1}
+.combo-label{font-size:9px;color:rgba(255,215,0,0.7);letter-spacing:2px;text-transform:uppercase}
+
+.fx{position:absolute;pointer-events:none;z-index:300;transform:translate(-50%,-50%)}
+.fx-pop{font-size:26px;animation:fx-pop 0.55s ease-out forwards}
+@keyframes fx-pop{0%{transform:translate(-50%,-50%) scale(0.4);opacity:1}100%{transform:translate(-50%,-180%) scale(1.8);opacity:0}}
+.fx-score{font-family:'Fredoka One',cursive;font-size:18px;color:var(--gold);
+  text-shadow:0 0 10px rgba(255,215,0,0.8);animation:fx-score 0.8s ease-out forwards}
+@keyframes fx-score{0%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(-50%,-220%);opacity:0}}
+.fx-miss{font-size:15px;font-weight:800;color:#f44336;animation:fx-miss 0.5s ease-out forwards}
+@keyframes fx-miss{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-130%)}}
+.fx-shake{animation:shake 0.3s ease-out}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.pause-over{position:absolute;inset:0;background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(6px);z-index:500;display:none;
+  align-items:center;justify-content:center}
+.pause-over.show{display:flex}
+.pause-box{background:rgba(10,25,15,0.95);border:1px solid rgba(125,255,110,0.25);
+  border-radius:16px;padding:36px 48px;text-align:center}
+.pause-title{font-family:'Fredoka One',cursive;font-size:28px;color:var(--green-glow);margin-bottom:20px}
+
+/* RESULT */
+#result-screen{background:radial-gradient(ellipse at 50% 0%,#0d2818 0%,#060e0a 80%);
+  justify-content:center;padding:30px 20px;text-align:center}
+.result-big-emoji{font-size:72px;margin-bottom:8px;animation:result-bounce 0.5s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes result-bounce{0%{transform:scale(0) rotate(-10deg)}60%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+.result-title{font-family:'Fredoka One',cursive;font-size:32px;margin-bottom:6px}
+.stars-row{display:flex;justify-content:center;gap:10px;margin:10px 0}
+.star-i{font-size:36px;animation:star-pop 0.35s cubic-bezier(.36,.07,.19,.97) backwards}
+@keyframes star-pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:420px;margin:14px 0}
+.stat-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;padding:14px;text-align:center}
+.stat-val{font-family:'Fredoka One',cursive;font-size:26px;color:var(--green-glow)}
+.stat-lab{font-size:11px;color:var(--text-muted);margin-top:3px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.eco-fact-box{background:rgba(125,255,110,0.07);border:1px solid rgba(125,255,110,0.2);
+  border-radius:12px;padding:14px 18px;max-width:440px;font-size:13px;
+  color:var(--green-pale);line-height:1.65;margin:10px 0;text-align:left}
+.eco-fact-box strong{color:var(--green-glow)}
+.btn-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+
+/* FINAL */
+#final-screen{background:radial-gradient(ellipse at 50% 0%,#0d2818 0%,#060e0a 90%);
+  padding:20px;overflow-y:auto}
+.final-header{text-align:center;margin-bottom:16px}
+.final-title{font-family:'Fredoka One',cursive;font-size:26px;color:var(--green-glow)}
+.final-sub{font-size:12px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.grade-ring{width:90px;height:90px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fredoka One',cursive;font-size:34px;margin:12px auto;
+  border:3px solid rgba(125,255,110,0.4);background:rgba(125,255,110,0.1);color:var(--green-glow)}
+.prog-section{width:100%;max-width:600px}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:3px;font-weight:700}
+.prog-track{background:rgba(255,255,255,0.08);border-radius:20px;height:10px;margin-bottom:10px;overflow:hidden}
+.prog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#2d8a3e,#7dff6e);transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.cat-prog-fill{height:100%;border-radius:20px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.final-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;width:100%}
+.cat-section{margin:12px 0;width:100%}
+.cat-title{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-bottom:8px}
+.cat-row{margin-bottom:10px}
+.cat-row-label{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.65);margin-bottom:3px}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:6px}
+.ach-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.ach-card.unlocked{border-color:rgba(125,255,110,0.3);background:rgba(125,255,110,0.05)}
+.ach-icon{font-size:22px}
+.ach-text{font-size:12px;font-weight:700;color:rgba(255,255,255,0.35)}
+.ach-card.unlocked .ach-text{color:var(--green-pale)}
+.ach-desc{font-size:10px;color:rgba(255,255,255,0.25);margin-top:1px}
 </style>
 </head>
 <body>
-<div class="game-container">
-  <div class="header">
-    <div class="header-top">
-      <h1>🌿 Ekosistem Alam 30 Level 🌊</h1>
-      <button class="level-selector" onclick="showLevelSelect()">📋 Pilih Level</button>
-    </div>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="stats-row">
-      <span>Level: <b id="levelText">1/30</b></span>
-      <span>⭐ Skor: <b id="score">0</b></span>
-      <span>🏆 Bintang: <b id="totalStars">0</b></span>
-    </div>
+<div id="app">
+
+<!-- TITLE SCREEN -->
+<div id="title-screen" class="screen active">
+  <div class="forest-scene" id="forest-scene"></div>
+  <div class="game-logo">🌿 EKO QUEST</div>
+  <div class="game-subtitle">Game Belajar Ekosistem Alam • 30 Level</div>
+  <div class="badges-row">
+    <span class="badge">🌲 Ekosistem Darat</span>
+    <span class="badge">🌊 Ekosistem Laut</span>
+    <span class="badge">♻️ Daur Biogeokimia</span>
+    <span class="badge">🔗 Rantai Makanan</span>
   </div>
-  <div class="game-area" id="gameArea"></div>
-  <div class="game-footer">🌍 Belajar Ekosistem dengan Bermain · Semangat Belajar! 🌱</div>
+  <button class="btn-main" onclick="showScreen('level-screen')">▶ MULAI PETUALANGAN</button>
+  <button class="btn-outline" onclick="showFinalResult()">📊 Lihat Progres Belajar</button>
+  <p class="hint-text">Klik makhluk hidup yang sesuai instruksi • Hindari yang salah • Kejar combo!</p>
 </div>
 
-<!-- MODAL -->
-<div class="modal" id="modal">
-  <div class="modal-content" id="modalContent"></div>
+<!-- LEVEL SELECT -->
+<div id="level-screen" class="screen">
+  <div class="ls-header">
+    <button class="btn-outline" style="padding:6px 14px;font-size:12px" onclick="showScreen('title-screen')">← Kembali</button>
+    <div class="ls-title">Pilih Level</div>
+    <div class="ls-count">Selesai: <span id="done-count">0</span>/30</div>
+  </div>
+  <div class="diff-legend">
+    <div class="diff-item"><div class="diff-dot" style="background:#2d8a3e"></div>Mudah 1–10</div>
+    <div class="diff-item"><div class="diff-dot" style="background:#8a6f2d"></div>Sedang 11–20</div>
+    <div class="diff-item"><div class="diff-dot" style="background:#8a2d2d"></div>Sulit 21–27</div>
+    <div class="diff-item"><div class="diff-dot" style="background:#4a2d8a"></div>Expert 28–30</div>
+  </div>
+  <div class="level-grid" id="level-grid"></div>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="game-screen" class="screen">
+  <div class="game-hud">
+    <div class="hud-block">
+      <div class="hud-label">Level</div>
+      <div class="hud-value" id="hud-level">1</div>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-timer-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span class="hud-label">Waktu</span>
+        <span style="font-family:'Fredoka One',cursive;font-size:16px" id="hud-timer">60</span>
+      </div>
+      <div class="timer-track"><div class="timer-fill" id="timer-fill" style="width:100%;background:#7dff6e"></div></div>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-block">
+      <div class="hud-label">Skor</div>
+      <div class="hud-value" id="hud-score">0</div>
+    </div>
+    <div class="hud-divider"></div>
+    <div>
+      <div class="hearts" id="hearts-row"></div>
+      <div class="hud-label" style="text-align:center;margin-top:2px">Nyawa</div>
+    </div>
+    <button class="pause-btn" onclick="pauseGame()">⏸</button>
+  </div>
+  <div class="lp-track-wrap"><div class="lp-track" id="lp-track"></div></div>
+  <div class="instruction-bar" id="instr-bar">Klik semua PRODUSEN!</div>
+  <div class="play-area" id="play-area">
+    <canvas id="bg-canvas" width="700" height="400"></canvas>
+    <div class="combo-badge" id="combo-badge">
+      <div class="combo-num" id="combo-num">x2</div>
+      <div class="combo-label">COMBO</div>
+    </div>
+  </div>
+  <div class="pause-over" id="pause-over">
+    <div class="pause-box">
+      <div class="pause-title">⏸ Jeda</div>
+      <button class="btn-main" style="font-size:18px;padding:12px 36px" onclick="resumeGame()">▶ Lanjutkan</button><br>
+      <button class="btn-outline" style="margin-top:10px" onclick="showScreen('level-screen')">Pilih Level Lain</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result-screen" class="screen">
+  <div class="result-big-emoji" id="res-emoji">🌟</div>
+  <div class="result-title" id="res-title">Level Selesai!</div>
+  <div class="stars-row" id="res-stars"></div>
+  <div class="result-grid" id="res-stats"></div>
+  <div class="eco-fact-box" id="eco-fact"></div>
+  <div class="btn-row">
+    <button class="btn-outline" onclick="showScreen('level-screen')">Pilih Level</button>
+    <button class="btn-main" id="next-btn" style="font-size:18px;padding:12px 32px" onclick="nextLevel()">Berikutnya ▶</button>
+  </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="final-screen" class="screen">
+  <div class="final-header">
+    <div class="final-title">📊 Laporan Progres Belajar</div>
+    <div class="final-sub">Rekap 30 Level Ekosistem Alam</div>
+  </div>
+  <div class="grade-ring" id="final-grade">–</div>
+  <div class="prog-section">
+    <div class="prog-label"><span>Progress Level</span><span id="fp-text">0/30</span></div>
+    <div class="prog-track"><div class="prog-fill" id="fp-bar" style="width:0%"></div></div>
+    <div class="final-stats" id="final-stats"></div>
+    <div class="cat-section">
+      <div class="cat-title">Performa per Kategori</div>
+      <div id="cat-prog"></div>
+    </div>
+    <div class="cat-section">
+      <div class="cat-title">Pencapaian</div>
+      <div class="ach-grid" id="ach-grid"></div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:20px">
+    <button class="btn-outline" onclick="showScreen('title-screen')">🏠 Menu Utama</button>
+    <button class="btn-main" style="font-size:18px;padding:12px 32px" onclick="showScreen('level-screen')">▶ Main Lagi</button>
+  </div>
+</div>
 </div>
 
 <script>
-// ===== 30 LEVEL DATA =====
-const levels = [
-  { t:"Level 1: Ekosistem Sawah", d:"Susun rantai makanan sawah!", bg:"linear-gradient(135deg,#f4d03f,#16a085)", b:"⭐ Pemula",
-    s:["Produsen","Konsumen I","Konsumen II","Puncak"],
-    o:[{e:"🌾",n:"Padi"},{e:"🦗",n:"Belalang"},{e:"🐸",n:"Katak"},{e:"🐍",n:"Ular"}],
-    a:["Padi","Belalang","Katak","Ular"],
-    f:"Padi adalah produsen karena membuat makanan sendiri lewat fotosintesis. Belalang memakan padi, katak memakan belalang, ular memakan katak." },
+// ============================================================
+// ANIMAL SPRITE LIBRARY — SVG-based real animal silhouettes
+// ============================================================
+const SPRITES = {
+  // ---- PLANTS / PRODUCERS ----
+  '🌳': {svg:`<svg width="54" height="64" viewBox="0 0 54 64">
+    <ellipse cx="27" cy="14" rx="16" ry="13" fill="#2d6e1f"/>
+    <ellipse cx="27" cy="22" rx="20" ry="16" fill="#3a8a28"/>
+    <ellipse cx="27" cy="30" rx="24" ry="18" fill="#45a030"/>
+    <rect x="23" y="46" width="8" height="18" rx="3" fill="#7a4a1a"/>
+    <ellipse cx="20" cy="18" rx="7" ry="5" fill="#52be3c" opacity="0.5"/>
+  </svg>`, anim:'sway', label:'Pohon'},
+  '🌲': {svg:`<svg width="44" height="64" viewBox="0 0 44 64">
+    <polygon points="22,2 40,24 4,24" fill="#1e5c14"/>
+    <polygon points="22,12 42,38 2,38" fill="#267a1a"/>
+    <polygon points="22,26 44,56 0,56" fill="#2e9420"/>
+    <rect x="19" y="56" width="6" height="8" rx="2" fill="#6b3d10"/>
+  </svg>`, anim:'sway', label:'Cemara'},
+  '🌴': {svg:`<svg width="50" height="68" viewBox="0 0 50 68">
+    <rect x="22" y="20" width="6" height="48" rx="3" fill="#8a6530"/>
+    <path d="M25,22 Q12,10 4,14 Q12,18 20,26" fill="#2e8a1a"/>
+    <path d="M25,22 Q38,10 46,14 Q38,18 30,26" fill="#38a820"/>
+    <path d="M25,18 Q16,4 8,8 Q16,14 22,22" fill="#26741a"/>
+    <path d="M25,18 Q34,4 42,8 Q34,14 28,22" fill="#30901e"/>
+    <path d="M25,14 Q20,-2 14,2 Q20,10 24,18" fill="#1e641a"/>
+    <path d="M25,14 Q30,-2 36,2 Q30,10 26,18" fill="#288020"/>
+    <ellipse cx="25" cy="26" rx="5" ry="4" fill="#c4a020" opacity="0.7"/>
+  </svg>`, anim:'sway', label:'Palem'},
+  '🌾': {svg:`<svg width="36" height="60" viewBox="0 0 36 60">
+    <line x1="18" y1="55" x2="18" y2="8" stroke="#8ab840" stroke-width="2"/>
+    <line x1="18" y1="55" x2="8" y2="45" stroke="#8ab840" stroke-width="1.5"/>
+    <line x1="18" y1="55" x2="28" y2="45" stroke="#8ab840" stroke-width="1.5"/>
+    <ellipse cx="18" cy="5" rx="4" ry="8" fill="#a0c840"/>
+    <ellipse cx="10" cy="18" rx="3" ry="6" fill="#94bc3c" transform="rotate(-20,10,18)"/>
+    <ellipse cx="26" cy="18" rx="3" ry="6" fill="#94bc3c" transform="rotate(20,26,18)"/>
+    <ellipse cx="12" cy="30" rx="3" ry="5" fill="#88b038" transform="rotate(-15,12,30)"/>
+    <ellipse cx="24" cy="30" rx="3" ry="5" fill="#88b038" transform="rotate(15,24,30)"/>
+  </svg>`, anim:'sway', label:'Padi'},
+  '🌿': {svg:`<svg width="42" height="44" viewBox="0 0 42 44">
+    <path d="M8,40 Q14,20 28,8 Q36,4 38,6 Q40,8 36,16 Q24,28 12,36 Z" fill="#3a9428"/>
+    <path d="M8,40 Q20,32 26,20" stroke="#2a7a20" stroke-width="1.5" fill="none"/>
+    <path d="M26,20 Q30,14 36,10" stroke="#2a7a20" stroke-width="1" fill="none"/>
+    <path d="M20,28 Q16,20 12,16" stroke="#2a7a20" stroke-width="1" fill="none" opacity="0.5"/>
+  </svg>`, anim:'sway', label:'Daun'},
+  '🌸': {svg:`<svg width="44" height="44" viewBox="0 0 44 44">
+    <ellipse cx="22" cy="10" rx="7" ry="10" fill="#f080a0"/>
+    <ellipse cx="22" cy="10" rx="7" ry="10" fill="#f080a0" transform="rotate(72,22,22)"/>
+    <ellipse cx="22" cy="10" rx="7" ry="10" fill="#f080a0" transform="rotate(144,22,22)"/>
+    <ellipse cx="22" cy="10" rx="7" ry="10" fill="#f080a0" transform="rotate(216,22,22)"/>
+    <ellipse cx="22" cy="10" rx="7" ry="10" fill="#f080a0" transform="rotate(288,22,22)"/>
+    <circle cx="22" cy="22" r="7" fill="#ffe040"/>
+  </svg>`, anim:'float', label:'Bunga Sakura'},
+  '🌺': {svg:`<svg width="46" height="46" viewBox="0 0 46 46">
+    <ellipse cx="23" cy="8" rx="8" ry="12" fill="#e03030"/>
+    <ellipse cx="23" cy="8" rx="8" ry="12" fill="#d03828" transform="rotate(60,23,23)"/>
+    <ellipse cx="23" cy="8" rx="8" ry="12" fill="#e83030" transform="rotate(120,23,23)"/>
+    <ellipse cx="23" cy="8" rx="8" ry="12" fill="#d83030" transform="rotate(180,23,23)"/>
+    <ellipse cx="23" cy="8" rx="8" ry="12" fill="#e02828" transform="rotate(240,23,23)"/>
+    <ellipse cx="23" cy="8" rx="8" ry="12" fill="#d83828" transform="rotate(300,23,23)"/>
+    <circle cx="23" cy="23" r="6" fill="#ffe040"/>
+  </svg>`, anim:'float', label:'Bunga Merah'},
+  '🌻': {svg:`<svg width="50" height="56" viewBox="0 0 50 56">
+    <rect x="22" y="32" width="6" height="24" rx="3" fill="#5a8a20"/>
+    <ellipse cx="25" cy="8" rx="9" ry="13" fill="#f8c000" transform="rotate(0,25,25)"/>
+    <ellipse cx="25" cy="8" rx="9" ry="13" fill="#f8c000" transform="rotate(45,25,25)"/>
+    <ellipse cx="25" cy="8" rx="9" ry="13" fill="#e8b000" transform="rotate(90,25,25)"/>
+    <ellipse cx="25" cy="8" rx="9" ry="13" fill="#f8c000" transform="rotate(135,25,25)"/>
+    <ellipse cx="25" cy="8" rx="9" ry="13" fill="#e8b000" transform="rotate(180,25,25)"/>
+    <ellipse cx="25" cy="8" rx="9" ry="13" fill="#f8c000" transform="rotate(225,25,25)"/>
+    <ellipse cx="25" cy="8" rx="9" ry="13" fill="#e8b000" transform="rotate(270,25,25)"/>
+    <ellipse cx="25" cy="8" rx="9" ry="13" fill="#f8c000" transform="rotate(315,25,25)"/>
+    <circle cx="25" cy="25" r="10" fill="#5a2a0a"/>
+    <circle cx="25" cy="25" r="7" fill="#3a1a00"/>
+  </svg>`, anim:'sway', label:'Bunga Matahari'},
+  '🌱': {svg:`<svg width="36" height="42" viewBox="0 0 36 42">
+    <rect x="16" y="24" width="4" height="18" rx="2" fill="#6a9a28"/>
+    <path d="M18,28 Q10,18 4,16 Q8,26 16,30 Z" fill="#4a8a20"/>
+    <path d="M18,24 Q26,14 32,12 Q28,22 20,28 Z" fill="#5a9a24"/>
+    <circle cx="18" cy="22" r="3" fill="#90c840"/>
+  </svg>`, anim:'sway', label:'Bibit'},
+  '🍃': {svg:`<svg width="40" height="42" viewBox="0 0 40 42">
+    <path d="M6,38 Q10,22 22,12 Q32,4 36,8 Q38,14 30,24 Q18,34 8,38 Z" fill="#38a028"/>
+    <path d="M6,38 Q18,28 26,18" stroke="#2a7a1c" stroke-width="1.8" fill="none"/>
+    <path d="M26,18 Q30,10 34,8" stroke="#2a7a1c" stroke-width="1.2" fill="none"/>
+  </svg>`, anim:'float', label:'Daun Hijau'},
 
-  { t:"Level 2: Ekosistem Kebun", d:"Siapa makan siapa di kebun?", bg:"linear-gradient(135deg,#a8e063,#56ab2f)", b:"⭐ Pemula",
-    s:["Produsen","Herbivora","Karnivora"],
-    o:[{e:"🥬",n:"Sawi"},{e:"🐛",n:"Ulat"},{e:"🐦",n:"Burung"},{e:"☀️",n:"Matahari"}],
-    a:["Sawi","Ulat","Burung"],
-    f:"Herbivora = pemakan tumbuhan. Karnivora = pemakan daging. Sawi → Ulat → Burung adalah rantai sederhana di kebun." },
+  // ---- LAND ANIMALS ----
+  '🐘': {svg:`<svg width="64" height="52" viewBox="0 0 64 52">
+    <ellipse cx="36" cy="30" rx="22" ry="16" fill="#808080"/>
+    <circle cx="16" cy="28" r="12" fill="#787878"/>
+    <path d="M10,36 Q6,48 8,50 Q10,52 12,50 Q14,44 14,40" fill="#787878"/>
+    <path d="M26,46 Q26,52 28,52 Q30,52 30,48 Q30,44 28,42" fill="#787878"/>
+    <path d="M38,46 Q38,52 40,52 Q42,52 42,48 Q42,44 40,42" fill="#787878"/>
+    <path d="M50,44 Q50,50 52,50 Q54,50 54,46 Q54,42 52,40" fill="#787878"/>
+    <path d="M8,24 Q2,28 2,36 Q2,42 8,42" fill="#787878"/>
+    <ellipse cx="12" cy="22" rx="5" ry="4" fill="#686868"/>
+    <circle cx="10" cy="21" r="2" fill="#303030"/>
+    <circle cx="10.5" cy="20.5" r="0.8" fill="white"/>
+    <ellipse cx="20" cy="28" rx="6" ry="5" fill="#6a6a6a" opacity="0.4"/>
+  </svg>`, anim:'walk', label:'Gajah'},
+  '🦁': {svg:`<svg width="60" height="52" viewBox="0 0 60 52">
+    <ellipse cx="34" cy="32" rx="20" ry="14" fill="#c8843a"/>
+    <circle cx="18" cy="28" r="14" fill="#c07830"/>
+    <ellipse cx="18" cy="28" rx="18" ry="18" fill="#a06020" opacity="0.5"/>
+    <circle cx="18" cy="26" r="10" fill="#d49040"/>
+    <ellipse cx="12" cy="32" rx="5" ry="3" fill="#d09040" transform="rotate(10,12,32)"/>
+    <ellipse cx="24" cy="32" rx="5" ry="3" fill="#d09040" transform="rotate(-10,24,32)"/>
+    <ellipse cx="18" cy="30" rx="6" ry="5" fill="#e0a858"/>
+    <circle cx="15" cy="25" r="2" fill="#303030"/>
+    <circle cx="21" cy="25" r="2" fill="#303030"/>
+    <circle cx="15.6" cy="24.4" r="0.8" fill="white"/>
+    <circle cx="21.6" cy="24.4" r="0.8" fill="white"/>
+    <path d="M14,30 Q18,33 22,30" stroke="#c07830" stroke-width="1.5" fill="none"/>
+    <ellipse cx="18" cy="32" rx="3" ry="2" fill="#e8b870"/>
+    <path d="M44,42 Q44,50 46,50 Q48,50 48,44" fill="#c8843a"/>
+    <path d="M28,44 Q28,50 30,50 Q32,50 32,46" fill="#c8843a"/>
+    <path d="M38,44 Q38,50 40,50 Q42,50 42,46" fill="#c8843a"/>
+    <path d="M22,44 Q22,50 24,50 Q26,50 26,46" fill="#c8843a"/>
+    <path d="M50,36 Q56,32 56,38 Q56,44 50,44" fill="#c8843a"/>
+    <ellipse cx="50" cy="46" rx="4" ry="3" fill="#a06020"/>
+  </svg>`, anim:'walk', label:'Singa'},
+  '🐯': {svg:`<svg width="60" height="50" viewBox="0 0 60 50">
+    <ellipse cx="34" cy="32" rx="20" ry="13" fill="#e89030"/>
+    <circle cx="18" cy="28" r="12" fill="#e89030"/>
+    <ellipse cx="12" cy="33" rx="5" ry="3" fill="#e89030" transform="rotate(10,12,33)"/>
+    <ellipse cx="24" cy="33" rx="5" ry="3" fill="#e89030" transform="rotate(-10,24,33)"/>
+    <ellipse cx="18" cy="30" rx="6" ry="5" fill="#f0a848"/>
+    <path d="M10,20 Q10,16 14,15" stroke="#2a1a00" stroke-width="2" fill="none"/>
+    <path d="M26,20 Q26,16 22,15" stroke="#2a1a00" stroke-width="2" fill="none"/>
+    <circle cx="15" cy="25" r="2" fill="#1a1000"/>
+    <circle cx="21" cy="25" r="2" fill="#1a1000"/>
+    <line x1="6" y1="28" x2="16" y2="29" stroke="#1a1000" stroke-width="1.2"/>
+    <line x1="6" y1="30" x2="16" y2="30" stroke="#1a1000" stroke-width="1.2"/>
+    <line x1="20" y1="29" x2="30" y2="28" stroke="#1a1000" stroke-width="1.2"/>
+    <line x1="20" y1="30" x2="30" y2="30" stroke="#1a1000" stroke-width="1.2"/>
+    <path d="M8,18 Q6,14 8,12 Q10,10 12,14" fill="#e89030"/>
+    <path d="M28,18 Q30,14 28,12 Q26,10 24,14" fill="#e89030"/>
+    <ellipse cx="10" cy="18" rx="2" ry="3" fill="#1a1000" opacity="0.4"/>
+    <ellipse cx="26" cy="18" rx="2" ry="3" fill="#1a1000" opacity="0.4"/>
+    <path d="M48,44 L48,50" stroke="#e89030" stroke-width="5" stroke-linecap="round"/>
+    <path d="M32,44 L32,50" stroke="#e89030" stroke-width="5" stroke-linecap="round"/>
+    <path d="M40,44 L40,50" stroke="#e89030" stroke-width="5" stroke-linecap="round"/>
+    <path d="M24,44 L24,50" stroke="#e89030" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50,35 Q56,31 56,37 Q56,43 50,43" fill="#e89030"/>
+    <path d="M14,8 Q12,4 10,6 Q9,8 12,10" stroke="#1a1000" stroke-width="3" fill="none"/>
+    <path d="M22,8 Q24,4 26,6 Q27,8 24,10" stroke="#1a1000" stroke-width="3" fill="none"/>
+  </svg>`, anim:'walk', label:'Harimau'},
+  '🐺': {svg:`<svg width="58" height="50" viewBox="0 0 58 50">
+    <ellipse cx="33" cy="32" rx="19" ry="12" fill="#787878"/>
+    <ellipse cx="18" cy="28" rx="12" ry="11" fill="#787878"/>
+    <path d="M10,16 Q8,8 12,8 Q14,8 14,14" fill="#787878"/>
+    <path d="M26,16 Q28,8 24,8 Q22,8 22,14" fill="#787878"/>
+    <ellipse cx="12" cy="33" rx="5" ry="3" fill="#707070" transform="rotate(8,12,33)"/>
+    <ellipse cx="24" cy="33" rx="5" ry="3" fill="#707070" transform="rotate(-8,24,33)"/>
+    <path d="M10,34 Q8,40 10,42 Q12,44 13,42" fill="#707070"/>
+    <path d="M26,34 Q26,40 28,42 Q30,44 31,42" fill="#707070"/>
+    <path d="M36,34 Q36,40 38,42 Q40,44 41,42" fill="#707070"/>
+    <path d="M46,34 Q46,40 48,42 Q50,44 51,42" fill="#787878"/>
+    <path d="M50,32 Q56,28 56,34 Q56,40 50,40" fill="#787878"/>
+    <ellipse cx="14" cy="32" rx="8" ry="6" fill="#f0f0f0"/>
+    <path d="M12,32 Q14,36 18,35 Q20,32 18,30 Z" fill="#f0e8e0"/>
+    <circle cx="14" cy="26" r="2.5" fill="#201810"/>
+    <circle cx="22" cy="26" r="2.5" fill="#201810"/>
+    <circle cx="14.7" cy="25.3" r="1" fill="white"/>
+    <circle cx="22.7" cy="25.3" r="1" fill="white"/>
+    <path d="M50,42 Q52,46 52,48 Q50,50 48,48" fill="#787878"/>
+  </svg>`, anim:'walk', label:'Serigala'},
+  '🐆': {svg:`<svg width="58" height="48" viewBox="0 0 58 48">
+    <ellipse cx="33" cy="30" rx="19" ry="12" fill="#d4a030"/>
+    <circle cx="17" cy="28" r="11" fill="#d4a030"/>
+    <ellipse cx="12" cy="32" rx="5" ry="3" fill="#c09028" transform="rotate(8,12,32)"/>
+    <ellipse cx="23" cy="32" rx="5" ry="3" fill="#c09028" transform="rotate(-8,23,32)"/>
+    <path d="M10,32 L10,40 Q10,44 12,44 Q14,44 14,40 L14,32" fill="#d4a030"/>
+    <path d="M24,32 L24,40 Q24,44 26,44 Q28,44 28,40 L28,32" fill="#d4a030"/>
+    <path d="M36,32 L36,40 Q36,44 38,44 Q40,44 40,40 L40,32" fill="#d4a030"/>
+    <path d="M46,32 L46,40 Q46,44 48,44 Q50,44 50,40 L50,32" fill="#d4a030"/>
+    <path d="M50,28 Q56,24 56,30 Q56,36 50,36" fill="#d4a030"/>
+    <path d="M50,38 Q54,44 52,46 Q50,48 48,46" fill="#d4a030"/>
+    <circle cx="13" cy="26" r="2" fill="#180c00"/>
+    <circle cx="21" cy="26" r="2" fill="#180c00"/>
+    <circle cx="13.6" cy="25.4" r="0.7" fill="white"/>
+    <circle cx="21.6" cy="25.4" r="0.7" fill="white"/>
+    <circle cx="4" cy="28" r="2.5" fill="#d4a030"/>
+    <circle cx="5" cy="32" r="2.5" fill="#d4a030"/>
+    <circle cx="8" cy="23" r="3" fill="#180c00" opacity="0.4"/>
+    <circle cx="16" cy="20" r="3.5" fill="#180c00" opacity="0.4"/>
+    <circle cx="24" cy="21" r="3" fill="#180c00" opacity="0.4"/>
+    <circle cx="30" cy="26" r="3" fill="#180c00" opacity="0.35"/>
+    <circle cx="36" cy="26" r="2.5" fill="#180c00" opacity="0.35"/>
+    <circle cx="42" cy="22" r="3" fill="#180c00" opacity="0.35"/>
+  </svg>`, anim:'walk', label:'Macan Tutul'},
+  '🐍': {svg:`<svg width="64" height="44" viewBox="0 0 64 44">
+    <path d="M4,30 Q16,20 28,30 Q40,40 52,28 Q56,24 58,20" stroke="#4a8a20" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M4,30 Q16,20 28,30 Q40,40 52,28 Q56,24 58,20" stroke="#5aaa28" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M6,28 Q16,20 26,28 Q38,38 50,27" stroke="#3a7a18" stroke-width="3" fill="none" stroke-dasharray="4,6" stroke-linecap="round"/>
+    <ellipse cx="58" cy="18" rx="6" ry="5" fill="#4a8a20"/>
+    <circle cx="56" cy="16" r="2" fill="#101010"/>
+    <circle cx="60" cy="16" r="2" fill="#101010"/>
+    <circle cx="56.6" cy="15.4" r="0.8" fill="white"/>
+    <circle cx="60.6" cy="15.4" r="0.8" fill="white"/>
+    <path d="M58,20 Q60,22 62,22 Q60,23 58,22" fill="#e83030"/>
+  </svg>`, anim:'swim', label:'Ular'},
+  '🦎': {svg:`<svg width="62" height="38" viewBox="0 0 62 38">
+    <path d="M6,22 Q16,16 28,20 Q40,24 52,18" stroke="#4a9a18" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M6,22 Q16,16 28,20 Q40,24 52,18" stroke="#5ab820" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="54" cy="17" rx="8" ry="6" fill="#4a9a18"/>
+    <circle cx="52" cy="14" r="2" fill="#101010"/>
+    <circle cx="56" cy="14" r="2" fill="#101010"/>
+    <path d="M58,18 Q62,16 62,18 Q60,20 58,18" fill="#c03010"/>
+    <path d="M14,20 L8,28" stroke="#4a9a18" stroke-width="5" stroke-linecap="round"/>
+    <path d="M14,20 L6,24" stroke="#4a9a18" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22,21 L18,30" stroke="#4a9a18" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22,21 L14,26" stroke="#4a9a18" stroke-width="4" stroke-linecap="round"/>
+    <path d="M34,21 L30,30" stroke="#4a9a18" stroke-width="5" stroke-linecap="round"/>
+    <path d="M34,21 L26,26" stroke="#4a9a18" stroke-width="4" stroke-linecap="round"/>
+    <path d="M44,19 L40,28" stroke="#4a9a18" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44,19 L36,24" stroke="#4a9a18" stroke-width="4" stroke-linecap="round"/>
+    <path d="M6,20 Q2,16 2,20 Q2,24 6,24 Z" fill="#4a9a18"/>
+  </svg>`, anim:'walk', label:'Kadal'},
+  '🦅': {svg:`<svg width="68" height="44" viewBox="0 0 68 44">
+    <path d="M2,22 Q14,10 20,16 Q26,22 34,18 Q42,14 48,16 Q54,18 66,8" stroke="#5a4020" stroke-width="3" fill="none"/>
+    <path d="M2,22 Q14,10 20,20" fill="#5a4020"/>
+    <path d="M48,20 Q54,22 66,8 Q60,20 52,22" fill="#5a4020"/>
+    <ellipse cx="22" cy="20" rx="14" ry="8" fill="#5a4020"/>
+    <ellipse cx="46" cy="18" rx="14" ry="7" fill="#5a4020"/>
+    <ellipse cx="34" cy="18" rx="8" ry="6" fill="#4a3010"/>
+    <ellipse cx="34" cy="15" rx="5" ry="4" fill="#f0f0f0"/>
+    <circle cx="32" cy="13" r="2.5" fill="#101010"/>
+    <circle cx="32.7" cy="12.3" r="1" fill="white"/>
+    <path d="M32,17 Q34,20 36,17" fill="#f0c000"/>
+    <path d="M34,22 Q32,32 30,36 Q34,34 38,36 Q36,32 34,22" fill="#5a4020"/>
+    <path d="M2,22 Q8,20 14,24 Q8,26 2,22" fill="#6a5030"/>
+    <path d="M54,20 Q60,18 66,22 Q60,26 54,22" fill="#6a5030"/>
+  </svg>`, anim:'fly', label:'Elang'},
+  '🦋': {svg:`<svg width="52" height="44" viewBox="0 0 52 44">
+    <ellipse cx="14" cy="16" rx="12" ry="14" fill="#e050a0" transform="rotate(-15,14,16)"/>
+    <ellipse cx="38" cy="16" rx="12" ry="14" fill="#e050a0" transform="rotate(15,38,16)"/>
+    <ellipse cx="12" cy="32" rx="9" ry="10" fill="#c02888" transform="rotate(15,12,32)"/>
+    <ellipse cx="40" cy="32" rx="9" ry="10" fill="#c02888" transform="rotate(-15,40,32)"/>
+    <ellipse cx="14" cy="15" rx="5" ry="6" fill="#f080c0" opacity="0.6" transform="rotate(-15,14,15)"/>
+    <ellipse cx="38" cy="15" rx="5" ry="6" fill="#f080c0" opacity="0.6" transform="rotate(15,38,15)"/>
+    <circle cx="26" cy="16" rx="3" ry="14" fill="#181818"/>
+    <ellipse cx="26" cy="16" rx="2.5" ry="13" fill="#282828"/>
+    <path d="M26,4 Q22,0 20,2" stroke="#181818" stroke-width="1.5" fill="none"/>
+    <path d="M26,4 Q30,0 32,2" stroke="#181818" stroke-width="1.5" fill="none"/>
+    <circle cx="20" cy="2" r="2" fill="#181818"/>
+    <circle cx="32" cy="2" r="2" fill="#181818"/>
+  </svg>`, anim:'fly', label:'Kupu-kupu'},
+  '🐦': {svg:`<svg width="44" height="36" viewBox="0 0 44 36">
+    <ellipse cx="24" cy="22" rx="14" ry="10" fill="#4a8ae0"/>
+    <ellipse cx="14" cy="22" rx="8" ry="7" fill="#4a8ae0"/>
+    <path d="M4,20 Q8,14 14,18 Q8,22 4,20" fill="#5a9aee"/>
+    <path d="M4,20 Q10,24 14,22 Q10,26 4,24 Z" fill="#3a7ace"/>
+    <path d="M24,14 Q28,6 38,8 Q30,14 24,18" fill="#5a9aee"/>
+    <path d="M24,18 Q30,20 38,18 Q30,24 24,20" fill="#3a7ace"/>
+    <circle cx="12" cy="20" r="2.5" fill="#101010"/>
+    <circle cx="12.7" cy="19.3" r="1" fill="white"/>
+    <path d="M8,24 Q10,26 12,26" stroke="#f0a000" stroke-width="3" stroke-linecap="round"/>
+    <path d="M26,30 Q26,34 24,35 Q26,35 28,34 Q28,30 26,30" fill="#f0a000"/>
+  </svg>`, anim:'fly', label:'Burung'},
+  '🦜': {svg:`<svg width="44" height="54" viewBox="0 0 44 54">
+    <ellipse cx="22" cy="32" rx="13" ry="16" fill="#20a030"/>
+    <ellipse cx="22" cy="22" rx="10" ry="12" fill="#20a030"/>
+    <circle cx="22" cy="16" r="8" fill="#20a030"/>
+    <ellipse cx="16" cy="18" rx="4" ry="5" fill="#f0c000"/>
+    <ellipse cx="28" cy="18" rx="4" ry="5" fill="#f0c000"/>
+    <circle cx="18" cy="14" r="2.5" fill="#101010"/>
+    <circle cx="26" cy="14" r="2.5" fill="#101010"/>
+    <circle cx="18.7" cy="13.3" r="1" fill="white"/>
+    <circle cx="26.7" cy="13.3" r="1" fill="white"/>
+    <path d="M18,18 Q22,21 26,18 Q22,22 18,18" fill="#e05000"/>
+    <path d="M10,28 Q4,24 4,30 Q4,36 10,34" fill="#20a030"/>
+    <path d="M34,28 Q40,24 40,30 Q40,36 34,34" fill="#20a030"/>
+    <path d="M18,46 L14,52 Q14,54 16,54 Q18,54 18,52 L20,46" fill="#f0c000"/>
+    <path d="M26,46 L30,52 Q30,54 28,54 Q26,54 26,52 L24,46" fill="#f0c000"/>
+    <ellipse cx="22" cy="14" rx="4" ry="3" fill="#f03030"/>
+  </svg>`, anim:'fly', label:'Kakaktua'},
+  '🐒': {svg:`<svg width="52" height="58" viewBox="0 0 52 58">
+    <ellipse cx="26" cy="36" rx="14" ry="16" fill="#a06030"/>
+    <circle cx="26" cy="22" r="12" fill="#a06030"/>
+    <circle cx="26" cy="22" r="9" fill="#c8906a"/>
+    <circle cx="22" cy="20" r="2.5" fill="#181010"/>
+    <circle cx="30" cy="20" r="2.5" fill="#181010"/>
+    <circle cx="22.7" cy="19.3" r="1" fill="white"/>
+    <circle cx="30.7" cy="19.3" r="1" fill="white"/>
+    <ellipse cx="26" cy="24" rx="6" ry="5" fill="#e0a880"/>
+    <path d="M23,26 Q26,28 29,26" stroke="#a06030" stroke-width="1.5" fill="none"/>
+    <circle cx="16" cy="22" r="5" fill="#8a5020"/>
+    <circle cx="36" cy="22" r="5" fill="#8a5020"/>
+    <path d="M14,50 Q12,56 14,58 Q16,58 16,54 L18,48" fill="#a06030"/>
+    <path d="M34,50 Q36,56 34,58 Q32,58 32,54 L30,48" fill="#a06030"/>
+    <path d="M12,36 Q6,40 8,50 Q10,54 12,50" fill="#a06030"/>
+    <path d="M40,36 Q46,40 44,50 Q42,54 40,50" fill="#a06030"/>
+    <path d="M26,50 Q20,58 26,60 Q32,58 26,50" fill="#a06030"/>
+  </svg>`, anim:'walk', label:'Monyet'},
+  '🐰': {svg:`<svg width="44" height="56" viewBox="0 0 44 56">
+    <rect x="14" y="4" width="6" height="18" rx="3" fill="#e0d0c0"/>
+    <rect x="24" y="4" width="6" height="18" rx="3" fill="#e0d0c0"/>
+    <ellipse cx="14" cy="6" rx="2.5" ry="7" fill="#f08080" opacity="0.5"/>
+    <ellipse cx="27" cy="6" rx="2.5" ry="7" fill="#f08080" opacity="0.5"/>
+    <ellipse cx="22" cy="26" rx="14" ry="12" fill="#e8dcd0"/>
+    <circle cx="22" cy="22" r="11" fill="#e8dcd0"/>
+    <ellipse cx="18" cy="22" rx="4" ry="5" fill="#f0e8e0"/>
+    <ellipse cx="26" cy="22" rx="4" ry="5" fill="#f0e8e0"/>
+    <circle cx="18" cy="20" r="2.5" fill="#c03070"/>
+    <circle cx="26" cy="20" r="2.5" fill="#c03070"/>
+    <circle cx="18.7" cy="19.3" r="1" fill="white"/>
+    <circle cx="26.7" cy="19.3" r="1" fill="white"/>
+    <ellipse cx="22" cy="25" rx="5" ry="4" fill="#f0e0e0"/>
+    <circle cx="22" cy="24" r="2" fill="#f08090"/>
+    <path d="M17,26 Q14,24 12,26" stroke="#c0a898" stroke-width="1.2" fill="none"/>
+    <path d="M27,26 Q30,24 32,26" stroke="#c0a898" stroke-width="1.2" fill="none"/>
+    <ellipse cx="22" cy="40" rx="12" ry="10" fill="#e8dcd0"/>
+    <path d="M16,48 L14,52 Q14,56 16,56 Q18,56 18,52 L20,48" fill="#e8dcd0"/>
+    <path d="M28,48 L30,52 Q30,56 28,56 Q26,56 26,52 L24,48" fill="#e8dcd0"/>
+    <ellipse cx="32" cy="38" rx="4" ry="3" fill="#f0e8e8"/>
+  </svg>`, anim:'walk', label:'Kelinci'},
+  '🐑': {svg:`<svg width="56" height="44" viewBox="0 0 56 44">
+    <ellipse cx="32" cy="26" rx="18" ry="13" fill="#f0f0f0"/>
+    <circle cx="16" cy="24" r="12" fill="#f0f0f0"/>
+    <circle cx="22" cy="16" r="10" fill="#e8e8e8"/>
+    <circle cx="34" cy="14" r="9" fill="#ececec"/>
+    <circle cx="44" cy="18" r="8" fill="#f0f0f0"/>
+    <ellipse cx="16" cy="28" rx="7" ry="5" fill="#d8c8a8"/>
+    <circle cx="12" cy="24" r="2.5" fill="#201810"/>
+    <circle cx="12.7" cy="23.3" r="1" fill="white"/>
+    <path d="M8,26 Q10,28 12,28" stroke="#c0b098" stroke-width="2" stroke-linecap="round"/>
+    <path d="M12,36 L10,42" stroke="#d8c8a8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M20,36 L20,42" stroke="#d8c8a8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M34,36 L32,42" stroke="#d8c8a8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M42,34 L42,40" stroke="#d8c8a8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M6,22 Q4,18 6,16 Q8,14 10,18" fill="#e8e8e8"/>
+    <path d="M6,22 Q4,26 6,28 Q8,30 10,26" fill="#e8e8e8"/>
+  </svg>`, anim:'walk', label:'Domba'},
+  '🦓': {svg:`<svg width="60" height="52" viewBox="0 0 60 52">
+    <ellipse cx="34" cy="30" rx="20" ry="14" fill="#f0f0f0"/>
+    <ellipse cx="18" cy="28" rx="12" ry="11" fill="#f0f0f0"/>
+    <path d="M28,18 L28,8 Q28,4 30,4 Q32,4 32,8 L32,18" fill="#f0f0f0"/>
+    <path d="M12,36 L10,44" stroke="#f0f0f0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M22,38 L22,46" stroke="#f0f0f0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M36,38 L36,46" stroke="#f0f0f0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M46,36 L46,44" stroke="#f0f0f0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M50,28 Q56,24 56,30 Q56,36 50,36" fill="#f0f0f0"/>
+    <line x1="24" y1="20" x2="22" y2="30" stroke="#101010" stroke-width="3"/>
+    <line x1="28" y1="18" x2="26" y2="28" stroke="#101010" stroke-width="3"/>
+    <line x1="32" y1="18" x2="30" y2="26" stroke="#101010" stroke-width="3"/>
+    <line x1="38" y1="20" x2="36" y2="30" stroke="#101010" stroke-width="3"/>
+    <line x1="44" y1="22" x2="42" y2="32" stroke="#101010" stroke-width="3"/>
+    <line x1="50" y1="24" x2="48" y2="32" stroke="#101010" stroke-width="3"/>
+    <line x1="12" y1="26" x2="10" y2="34" stroke="#101010" stroke-width="3"/>
+    <line x1="17" y1="20" x2="15" y2="28" stroke="#101010" stroke-width="2.5"/>
+    <circle cx="14" cy="26" r="2.5" fill="#101010"/>
+    <circle cx="14.7" cy="25.3" r="1" fill="white"/>
+    <path d="M10,28 Q8,30 10,32" stroke="#505050" stroke-width="2" fill="none"/>
+  </svg>`, anim:'walk', label:'Zebra'},
+  '🦒': {svg:`<svg width="46" height="72" viewBox="0 0 46 72">
+    <path d="M18,64 L16,72" stroke="#d4a020" stroke-width="6" stroke-linecap="round"/>
+    <path d="M26,64 L24,72" stroke="#d4a020" stroke-width="6" stroke-linecap="round"/>
+    <path d="M32,60 L32,68" stroke="#d4a020" stroke-width="6" stroke-linecap="round"/>
+    <path d="M38,58 L38,66" stroke="#d4a020" stroke-width="6" stroke-linecap="round"/>
+    <path d="M22,64 L22,28 Q22,24 24,24 Q26,24 26,28 L26,64" fill="#d4a020"/>
+    <ellipse cx="24" cy="58" rx="14" ry="10" fill="#d4a020"/>
+    <path d="M26,28 L28,12 Q28,8 26,8 Q24,8 24,12 L26,28" fill="#c89018"/>
+    <ellipse cx="26" cy="8" rx="7" ry="6" fill="#d4a020"/>
+    <circle cx="22" cy="6" r="2" fill="#101010"/>
+    <circle cx="22.6" cy="5.4" r="0.8" fill="white"/>
+    <path d="M20,8 Q22,11 24,8" stroke="#a07010" stroke-width="1.5" fill="none"/>
+    <path d="M24,4 L24,0" stroke="#c89018" stroke-width="3" stroke-linecap="round"/>
+    <path d="M28,4 L28,0" stroke="#c89018" stroke-width="3" stroke-linecap="round"/>
+    <rect x="18" y="30" width="4" height="8" fill="#c05010" rx="1"/>
+    <rect x="24" y="35" width="4" height="7" fill="#a04010" rx="1"/>
+    <rect x="30" y="50" width="5" height="6" fill="#c05010" rx="1"/>
+    <rect x="36" y="46" width="5" height="6" fill="#a04010" rx="1"/>
+    <rect x="14" y="42" width="4" height="8" fill="#c05010" rx="1"/>
+    <rect x="20" y="52" width="5" height="6" fill="#a04010" rx="1"/>
+  </svg>`, anim:'walk', label:'Jerapah'},
+  '🐃': {svg:`<svg width="62" height="48" viewBox="0 0 62 48">
+    <ellipse cx="34" cy="30" rx="22" ry="14" fill="#383028"/>
+    <circle cx="16" cy="28" r="13" fill="#383028"/>
+    <path d="M10,16 Q4,8 8,6 Q14,8 12,16" fill="#383028"/>
+    <path d="M22,16 Q28,8 24,6 Q18,8 20,16" fill="#383028"/>
+    <path d="M10,16 Q10,12 8,10 Q6,8 4,10 Q2,14 4,20" stroke="#201818" stroke-width="2" fill="none"/>
+    <path d="M22,16 Q22,12 24,10 Q26,8 28,10 Q30,14 28,20" stroke="#201818" stroke-width="2" fill="none"/>
+    <path d="M10,38 L8,46" stroke="#383028" stroke-width="6" stroke-linecap="round"/>
+    <path d="M20,40 L20,48" stroke="#383028" stroke-width="6" stroke-linecap="round"/>
+    <path d="M36,40 L36,48" stroke="#383028" stroke-width="6" stroke-linecap="round"/>
+    <path d="M46,38 L46,46" stroke="#383028" stroke-width="6" stroke-linecap="round"/>
+    <path d="M50,28 Q56,24 56,30 Q56,36 50,36" fill="#383028"/>
+    <circle cx="12" cy="26" r="2.5" fill="#101010"/>
+    <circle cx="12.7" cy="25.3" r="1" fill="white"/>
+    <ellipse cx="16" cy="30" rx="8" ry="6" fill="#302820"/>
+  </svg>`, anim:'walk', label:'Kerbau'},
+  '🐪': {svg:`<svg width="56" height="68" viewBox="0 0 56 68">
+    <path d="M12,56 L10,64" stroke="#c89048" stroke-width="6" stroke-linecap="round"/>
+    <path d="M22,58 L20,66" stroke="#c89048" stroke-width="6" stroke-linecap="round"/>
+    <path d="M36,58 L36,66" stroke="#c89048" stroke-width="6" stroke-linecap="round"/>
+    <path d="M46,56 L46,64" stroke="#c89048" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="28" cy="50" rx="20" ry="14" fill="#c89048"/>
+    <path d="M18,50 Q20,36 28,28 Q36,36 38,50" fill="#c89048"/>
+    <ellipse cx="28" cy="34" rx="10" ry="12" fill="#c89048"/>
+    <ellipse cx="28" cy="26" rx="8" ry="8" fill="#d4a060"/>
+    <ellipse cx="28" cy="36" rx="6" ry="8" fill="#d0a050"/>
+    <path d="M20,50 Q18,38 22,30 Q24,40 28,42 Q32,40 34,30 Q38,38 36,50" fill="#b87838"/>
+    <circle cx="24" cy="24" r="2.5" fill="#101010"/>
+    <path d="M20,28 Q22,30 24,28" stroke="#a07030" stroke-width="1.5" fill="none"/>
+    <path d="M36,50 Q40,40 36,30 Q38,30 40,38 Q42,48 40,56 L36,50" fill="#c89048"/>
+    <path d="M36,50 Q40,46 42,52 L38,54 Z" fill="#b87838"/>
+  </svg>`, anim:'walk', label:'Unta'},
+  '🦂': {svg:`<svg width="60" height="46" viewBox="0 0 60 46">
+    <ellipse cx="24" cy="26" rx="12" ry="10" fill="#c87820"/>
+    <ellipse cx="24" cy="20" rx="8" ry="7" fill="#c87820"/>
+    <circle cx="20" cy="18" r="2" fill="#101010"/>
+    <circle cx="28" cy="18" r="2" fill="#101010"/>
+    <path d="M4,24 Q8,18 16,20" stroke="#c87820" stroke-width="5" stroke-linecap="round"/>
+    <path d="M4,28 Q8,32 16,30" stroke="#c87820" stroke-width="5" stroke-linecap="round"/>
+    <path d="M8,22 Q2,20 2,24 Q2,28 8,28" stroke="#c87820" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M32,24 Q36,20 40,22" stroke="#c87820" stroke-width="4" stroke-linecap="round"/>
+    <path d="M32,28 Q36,30 40,28" stroke="#c87820" stroke-width="4" stroke-linecap="round"/>
+    <path d="M36,26 Q40,24 42,26 Q42,28 40,28" stroke="#c87820" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M30,30 Q36,36 40,44 Q44,50 48,46 Q52,42 54,36 Q56,30 54,26 Q52,24 52,28 Q50,32 50,36 Q48,42 46,44 Q44,42 42,36" stroke="#c87820" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="54" cy="26" rx="4" ry="5" fill="#e03010" transform="rotate(30,54,26)"/>
+    <path d="M16,34 L14,38" stroke="#a06010" stroke-width="4" stroke-linecap="round"/>
+    <path d="M20,36 L20,40" stroke="#a06010" stroke-width="4" stroke-linecap="round"/>
+    <path d="M26,36 L26,40" stroke="#a06010" stroke-width="4" stroke-linecap="round"/>
+    <path d="M30,34 L30,38" stroke="#a06010" stroke-width="4" stroke-linecap="round"/>
+    <path d="M18,18 Q18,12 18,8" stroke="#c87820" stroke-width="3" fill="none"/>
+    <path d="M26,18 Q26,12 26,8" stroke="#c87820" stroke-width="3" fill="none"/>
+  </svg>`, anim:'walk', label:'Kalajengking'},
+  '🐛': {svg:`<svg width="54" height="32" viewBox="0 0 54 32">
+    <circle cx="8" cy="18" r="8" fill="#5a8a10"/>
+    <circle cx="20" cy="16" r="9" fill="#68a012"/>
+    <circle cx="32" cy="16" r="9" fill="#5a8a10"/>
+    <circle cx="44" cy="18" r="7" fill="#68a012"/>
+    <circle cx="52" cy="20" r="5" fill="#5a8a10"/>
+    <circle cx="8" cy="16" r="4" fill="#78c018" opacity="0.5"/>
+    <circle cx="20" cy="14" r="5" fill="#88d020" opacity="0.4"/>
+    <circle cx="32" cy="14" r="5" fill="#78c018" opacity="0.4"/>
+    <circle cx="10" cy="10" r="2" fill="#101010"/>
+    <circle cx="10.7" cy="9.3" r="0.8" fill="white"/>
+    <path d="M8,8 L4,4" stroke="#5a8a10" stroke-width="1.5" fill="none"/>
+    <path d="M12,8 L16,4" stroke="#5a8a10" stroke-width="1.5" fill="none"/>
+    <circle cx="4" cy="3" r="1.5" fill="#5a8a10"/>
+    <circle cx="16" cy="3" r="1.5" fill="#5a8a10"/>
+  </svg>`, anim:'wriggle', label:'Ulat'},
+  '🪱': {svg:`<svg width="60" height="24" viewBox="0 0 60 24">
+    <path d="M4,14 Q10,6 16,14 Q22,22 28,14 Q34,6 40,14 Q46,22 52,14 Q56,10 58,12" stroke="#c86040" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M4,14 Q10,6 16,14 Q22,22 28,14 Q34,6 40,14 Q46,22 52,14 Q56,10 58,12" stroke="#e07858" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="4" cy="14" r="5" fill="#c86040"/>
+    <circle cx="4" cy="12" r="2" fill="#101010"/>
+    <circle cx="4.6" cy="11.4" r="0.8" fill="white"/>
+  </svg>`, anim:'wriggle', label:'Cacing'},
+  '🐜': {svg:`<svg width="42" height="36" viewBox="0 0 42 36">
+    <ellipse cx="10" cy="22" rx="7" ry="6" fill="#181010"/>
+    <ellipse cx="22" cy="20" rx="7" ry="7" fill="#201818"/>
+    <ellipse cx="32" cy="22" rx="7" ry="6" fill="#181010"/>
+    <circle cx="10" cy="18" r="2" fill="#101010"/>
+    <path d="M6,14 L2,8" stroke="#181010" stroke-width="1.5" fill="none"/>
+    <path d="M10,12 L10,6" stroke="#181010" stroke-width="1.5" fill="none"/>
+    <path d="M14,14 L18,8" stroke="#181010" stroke-width="1.5" fill="none"/>
+    <path d="M2,20 Q-2,16 2,14" stroke="#181010" stroke-width="2" fill="none"/>
+    <path d="M18,22 Q16,26 18,28" stroke="#181010" stroke-width="2" fill="none"/>
+    <path d="M26,22 Q28,26 26,28" stroke="#181010" stroke-width="2" fill="none"/>
+    <path d="M38,20 Q42,16 38,14" stroke="#181010" stroke-width="2" fill="none"/>
+    <path d="M38,22 Q42,24 38,26" stroke="#181010" stroke-width="2" fill="none"/>
+    <path d="M14,20 Q16,16 18,20" stroke="#181010" stroke-width="2" fill="none"/>
+    <path d="M26,20 Q24,16 22,20" stroke="#181010" stroke-width="2" fill="none"/>
+    <ellipse cx="10" cy="21" rx="3" ry="2" fill="#f0c000"/>
+  </svg>`, anim:'walk', label:'Semut'},
+  '🍄': {svg:`<svg width="46" height="52" viewBox="0 0 46 52">
+    <rect x="19" y="32" width="8" height="20" rx="4" fill="#e8dcd0"/>
+    <ellipse cx="23" cy="32" rx="18" ry="14" fill="#e03020"/>
+    <ellipse cx="23" cy="26" rx="15" ry="11" fill="#e83828"/>
+    <circle cx="16" cy="22" r="4" fill="white"/>
+    <circle cx="26" cy="18" r="5" fill="white"/>
+    <circle cx="32" cy="24" r="3.5" fill="white"/>
+    <circle cx="12" cy="30" r="3" fill="white"/>
+    <ellipse cx="23" cy="34" rx="10" ry="4" fill="#d0c8c0"/>
+    <ellipse cx="23" cy="30" rx="16" ry="4" fill="#b83020" opacity="0.5"/>
+  </svg>`, anim:'pulse', label:'Jamur'},
+  '🦠': {svg:`<svg width="44" height="44" viewBox="0 0 44 44">
+    <circle cx="22" cy="22" r="14" fill="#60d8a0" opacity="0.85"/>
+    <circle cx="22" cy="22" r="9" fill="#40c080" opacity="0.7"/>
+    <circle cx="22" cy="22" r="5" fill="#20a060" opacity="0.6"/>
+    <circle cx="17" cy="18" r="2.5" fill="#10c070" opacity="0.6"/>
+    <circle cx="27" cy="26" r="2" fill="#10c070" opacity="0.5"/>
+    <path d="M22,8 Q18,4 16,6" stroke="#40c080" stroke-width="2" fill="none"/>
+    <path d="M22,8 Q26,4 28,6" stroke="#40c080" stroke-width="2" fill="none"/>
+    <path d="M34,16 Q38,14 38,18" stroke="#40c080" stroke-width="2" fill="none"/>
+    <path d="M36,28 Q40,28 38,32" stroke="#40c080" stroke-width="2" fill="none"/>
+    <path d="M22,36 Q18,40 20,42" stroke="#40c080" stroke-width="2" fill="none"/>
+    <path d="M22,36 Q26,40 24,42" stroke="#40c080" stroke-width="2" fill="none"/>
+    <path d="M10,28 Q6,30 6,26" stroke="#40c080" stroke-width="2" fill="none"/>
+    <path d="M10,18 Q6,16 8,12" stroke="#40c080" stroke-width="2" fill="none"/>
+    <circle cx="16" cy="5" r="2" fill="#20c060"/>
+    <circle cx="28" cy="5" r="2" fill="#20c060"/>
+    <circle cx="39" cy="18" r="2" fill="#20c060"/>
+    <circle cx="38" cy="32" r="2" fill="#20c060"/>
+  </svg>`, anim:'glow', label:'Mikroba'},
+  '🐿️': {svg:`<svg width="42" height="48" viewBox="0 0 42 48">
+    <ellipse cx="22" cy="34" rx="12" ry="10" fill="#a07030"/>
+    <ellipse cx="22" cy="24" rx="9" ry="10" fill="#a07030"/>
+    <circle cx="22" cy="18" r="8" fill="#b08040"/>
+    <ellipse cx="17" cy="17" rx="3" ry="4" fill="#e0b080"/>
+    <ellipse cx="27" cy="17" rx="3" ry="4" fill="#e0b080"/>
+    <circle cx="18" cy="15" r="2" fill="#201000"/>
+    <circle cx="26" cy="15" r="2" fill="#201000"/>
+    <circle cx="18.6" cy="14.4" r="0.8" fill="white"/>
+    <circle cx="26.6" cy="14.4" r="0.8" fill="white"/>
+    <ellipse cx="22" cy="20" rx="4" ry="3" fill="#d0a060"/>
+    <path d="M20,22 Q22,24 24,22" stroke="#a07030" stroke-width="1.2" fill="none"/>
+    <path d="M14,40 L12,46" stroke="#a07030" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22,42 L22,48" stroke="#a07030" stroke-width="4" stroke-linecap="round"/>
+    <path d="M30,40 L32,46" stroke="#a07030" stroke-width="4" stroke-linecap="round"/>
+    <path d="M34,32 Q40,28 40,34 Q40,40 34,38" fill="#a07030"/>
+    <path d="M36,36 Q40,40 38,42 Q36,40 36,36" fill="#8a6020"/>
+    <path d="M16,12 Q14,8 12,10 Q12,14 16,14" fill="#b08040"/>
+    <path d="M28,12 Q30,8 32,10 Q32,14 28,14" fill="#b08040"/>
+  </svg>`, anim:'walk', label:'Bajing'},
+  '🐻': {svg:`<svg width="58" height="56" viewBox="0 0 58 56">
+    <ellipse cx="30" cy="36" rx="20" ry="16" fill="#5a3a18"/>
+    <circle cx="30" cy="22" r="14" fill="#5a3a18"/>
+    <circle cx="16" cy="18" r="8" fill="#4a3010"/>
+    <circle cx="44" cy="18" r="8" fill="#4a3010"/>
+    <circle cx="22" cy="20" r="3" fill="#201010"/>
+    <circle cx="38" cy="20" r="3" fill="#201010"/>
+    <circle cx="22.8" cy="19.2" r="1.2" fill="white"/>
+    <circle cx="38.8" cy="19.2" r="1.2" fill="white"/>
+    <ellipse cx="30" cy="25" rx="7" ry="6" fill="#7a5028"/>
+    <circle cx="30" cy="24" r="3" fill="#281810"/>
+    <path d="M14,40 L12,48" stroke="#4a2e10" stroke-width="7" stroke-linecap="round"/>
+    <path d="M22,44 L22,52" stroke="#4a2e10" stroke-width="7" stroke-linecap="round"/>
+    <path d="M38,44 L38,52" stroke="#4a2e10" stroke-width="7" stroke-linecap="round"/>
+    <path d="M46,40 L48,48" stroke="#4a2e10" stroke-width="7" stroke-linecap="round"/>
+    <path d="M50,30 Q56,26 56,32 Q56,38 50,38" fill="#5a3a18"/>
+  </svg>`, anim:'walk', label:'Beruang'},
+  '🦡': {svg:`<svg width="56" height="44" viewBox="0 0 56 44">
+    <ellipse cx="30" cy="28" rx="20" ry="14" fill="#606060"/>
+    <ellipse cx="14" cy="28" rx="12" ry="10" fill="#606060"/>
+    <ellipse cx="12" cy="20" rx="6" ry="8" fill="#f0f0f0"/>
+    <rect x="10" y="18" width="4" height="12" rx="2" fill="#181818"/>
+    <circle cx="10" cy="22" r="2" fill="#101010"/>
+    <path d="M8,30 Q6,32 8,34" stroke="#606060" stroke-width="3" fill="none"/>
+    <path d="M12,40 L10,44" stroke="#505050" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22,40 L22,44" stroke="#505050" stroke-width="5" stroke-linecap="round"/>
+    <path d="M36,38 L36,44" stroke="#606060" stroke-width="5" stroke-linecap="round"/>
+    <path d="M46,36 L48,42" stroke="#606060" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50,26 Q56,22 56,28 Q56,34 50,32" fill="#606060"/>
+    <ellipse cx="42" cy="28" rx="6" ry="4" fill="#f0f0f0" opacity="0.5"/>
+  </svg>`, anim:'walk', label:'Musang'},
 
-  { t:"Level 3: Ekosistem Kolam", d:"Susun rantai makanan di kolam!", bg:"linear-gradient(135deg,#00c6ff,#0072ff)", b:"⭐ Pemula",
-    s:["Produsen","Konsumen I","Konsumen II"],
-    o:[{e:"🌿",n:"Ganggang"},{e:"🐟",n:"Ikan Kecil"},{e:"🦆",n:"Bebek"},{e:"💧",n:"Air"}],
-    a:["Ganggang","Ikan Kecil","Bebek"],
-    f:"Ganggang adalah produsen penting di ekosistem air tawar. Ikan kecil memakan ganggang, dan bebek memakan ikan kecil." },
+  // ---- OCEAN ANIMALS ----
+  '🦈': {svg:`<svg width="68" height="42" viewBox="0 0 68 42">
+    <path d="M2,24 Q20,16 40,20 Q55,22 64,24" fill="#6090c0"/>
+    <path d="M2,24 Q20,28 40,26 Q55,26 64,24" fill="#5080b0"/>
+    <path d="M2,24 Q20,22 40,23 Q55,24 64,24" fill="#4870a0"/>
+    <path d="M40,18 L48,8 L52,20 Z" fill="#6090c0"/>
+    <path d="M20,20 L22,14 L26,20 Z" fill="#6090c0"/>
+    <path d="M2,24 L-2,20 L-2,28 Z" fill="#5080b0"/>
+    <path d="M60,22 L68,18 L68,30 Z" fill="#5080b0"/>
+    <path d="M52,26 L48,32 L56,32 Z" fill="#4870a0"/>
+    <circle cx="58" cy="22" r="2.5" fill="#101010"/>
+    <circle cx="58.7" cy="21.3" r="1" fill="white"/>
+    <path d="M62,26 Q66,28 66,26" stroke="#f0f0f0" stroke-width="1.5" fill="none"/>
+  </svg>`, anim:'swim', label:'Hiu'},
+  '🐬': {svg:`<svg width="66" height="42" viewBox="0 0 66 42">
+    <path d="M4,24 Q20,14 40,18 Q55,20 62,22" fill="#4090d0"/>
+    <path d="M4,24 Q20,30 40,28 Q55,28 62,26" fill="#3080c0"/>
+    <path d="M38,14 L44,4 L48,16 Z" fill="#4090d0"/>
+    <path d="M18,18 L20,12 L24,18 Z" fill="#4090d0"/>
+    <path d="M62,22 L66,18 L66,30 Z" fill="#3080c0"/>
+    <path d="M50,28 L46,36 L54,36 Z" fill="#3080c0"/>
+    <path d="M4,24 Q0,20 0,24 Q0,28 4,24" fill="#3080c0"/>
+    <path d="M36,16 Q40,22 38,28 Q34,24 36,16" fill="#5aa0e0"/>
+    <circle cx="56" cy="22" r="2.5" fill="#101010"/>
+    <circle cx="56.7" cy="21.3" r="1" fill="white"/>
+    <path d="M60,26 Q64,28 64,26" stroke="#80d0f0" stroke-width="1.8" fill="none"/>
+    <ellipse cx="30" cy="22" rx="8" ry="3" fill="#5ab0f0" opacity="0.4"/>
+  </svg>`, anim:'swim', label:'Lumba-lumba'},
+  '🐋': {svg:`<svg width="72" height="44" viewBox="0 0 72 44">
+    <path d="M4,26 Q24,14 48,18 Q62,20 68,24" fill="#304870"/>
+    <path d="M4,26 Q24,34 48,30 Q62,28 68,24" fill="#283e60"/>
+    <path d="M44,14 L50,4 L54,16 Z" fill="#304870"/>
+    <path d="M68,24 L72,18 L72,32 Z" fill="#283e60"/>
+    <path d="M56,30 L52,38 L62,36 Z" fill="#203050"/>
+    <path d="M4,26 Q0,22 0,26 Q0,30 4,26" fill="#283e60"/>
+    <ellipse cx="64" cy="24" rx="5" ry="4" fill="#203050"/>
+    <circle cx="62" cy="22" r="2.5" fill="#101010"/>
+    <circle cx="62.7" cy="21.3" r="1" fill="white"/>
+    <ellipse cx="28" cy="22" rx="10" ry="5" fill="#405880" opacity="0.4"/>
+    <path d="M30,14 Q30,10 34,12" stroke="#80a0e0" stroke-width="2" fill="none" opacity="0.5"/>
+  </svg>`, anim:'swim', label:'Paus'},
+  '🦭': {svg:`<svg width="62" height="48" viewBox="0 0 62 48">
+    <ellipse cx="30" cy="30" rx="22" ry="16" fill="#808090"/>
+    <ellipse cx="30" cy="22" rx="14" ry="12" fill="#808090"/>
+    <path d="M4,30 Q0,26 0,30 Q0,36 4,34" fill="#707080"/>
+    <path d="M56,28 Q62,24 62,30 Q62,36 56,34" fill="#707080"/>
+    <path d="M20,44 Q18,50 16,48 Q14,46 16,44" fill="#707080"/>
+    <path d="M40,44 Q44,50 42,48 Q44,42 38,44" fill="#707080"/>
+    <path d="M30,46 Q28,52 32,52 Q36,50 32,46" fill="#606070"/>
+    <circle cx="24" cy="20" r="3" fill="#101010"/>
+    <circle cx="36" cy="20" r="3" fill="#101010"/>
+    <circle cx="24.8" cy="19.2" r="1.2" fill="white"/>
+    <circle cx="36.8" cy="19.2" r="1.2" fill="white"/>
+    <ellipse cx="30" cy="24" rx="6" ry="5" fill="#a0a0b0"/>
+    <path d="M26,26 Q30,28 34,26" stroke="#706070" stroke-width="1.5" fill="none"/>
+    <path d="M24,22 Q20,20 18,22" stroke="#706060" stroke-width="1.2" fill="none"/>
+    <path d="M36,22 Q40,20 42,22" stroke="#706060" stroke-width="1.2" fill="none"/>
+  </svg>`, anim:'swim', label:'Anjing Laut'},
+  '🐠': {svg:`<svg width="54" height="36" viewBox="0 0 54 36">
+    <path d="M6,18 Q18,8 34,14 Q46,18 50,18 Q46,22 34,22 Q18,26 6,18" fill="#f07010"/>
+    <line x1="16" y1="10" x2="16" y2="26" stroke="#fff" stroke-width="2"/>
+    <line x1="24" y1="9" x2="24" y2="27" stroke="#fff" stroke-width="2"/>
+    <line x1="32" y1="10" x2="32" y2="26" stroke="#fff" stroke-width="2"/>
+    <path d="M6,18 L0,10 L0,26 Z" fill="#e06010"/>
+    <path d="M50,16 Q54,12 54,18 Q54,24 50,20" fill="#e06010"/>
+    <path d="M34,10 L38,4 L40,12 Z" fill="#e06010"/>
+    <path d="M34,26 L38,32 L40,24 Z" fill="#e06010"/>
+    <circle cx="46" cy="17" r="2.5" fill="#101010"/>
+    <circle cx="46.7" cy="16.3" r="1" fill="white"/>
+    <path d="M42,20 Q46,22 48,20" stroke="#f0a000" stroke-width="1.5" fill="none"/>
+  </svg>`, anim:'swim', label:'Ikan Tropis'},
+  '🐟': {svg:`<svg width="52" height="32" viewBox="0 0 52 32">
+    <path d="M6,16 Q20,8 36,12 Q46,14 48,16 Q46,18 36,20 Q20,22 6,16" fill="#6090d0"/>
+    <path d="M6,16 L0,10 L0,22 Z" fill="#5080c0"/>
+    <path d="M48,14 Q52,10 52,16 Q52,22 48,18" fill="#5080c0"/>
+    <path d="M32,8 L36,3 L38,10 Z" fill="#5080c0"/>
+    <path d="M32,24 L36,29 L38,22 Z" fill="#5080c0"/>
+    <circle cx="44" cy="15" r="2" fill="#101010"/>
+    <circle cx="44.6" cy="14.4" r="0.8" fill="white"/>
+    <ellipse cx="22" cy="15" rx="6" ry="3" fill="#80b0f0" opacity="0.4"/>
+  </svg>`, anim:'swim', label:'Ikan'},
+  '🦑': {svg:`<svg width="48" height="60" viewBox="0 0 48 60">
+    <ellipse cx="24" cy="24" rx="16" ry="20" fill="#d060a0"/>
+    <ellipse cx="24" cy="20" rx="12" ry="14" fill="#e070b0"/>
+    <circle cx="18" cy="16" r="3" fill="#101010"/>
+    <circle cx="30" cy="16" r="3" fill="#101010"/>
+    <circle cx="18.8" cy="15.2" r="1.2" fill="white"/>
+    <circle cx="30.8" cy="15.2" r="1.2" fill="white"/>
+    <path d="M10,36 Q4,44 6,52 Q8,56 10,52 Q10,44 14,38" fill="#c050a0"/>
+    <path d="M16,38 Q14,48 14,56 Q16,58 18,56 Q18,48 20,40" fill="#c050a0"/>
+    <path d="M22,40 Q22,50 22,58 Q24,60 26,58 Q26,50 26,40" fill="#c050a0"/>
+    <path d="M28,38 Q30,48 30,56 Q32,58 34,56 Q32,48 32,38" fill="#c050a0"/>
+    <path d="M34,36 Q38,44 38,52 Q40,56 42,52 Q40,44 36,38" fill="#c050a0"/>
+    <path d="M38,30 Q44,26 44,20 Q44,14 40,14 Q38,16 38,22" fill="#e070b0"/>
+    <path d="M10,30 Q4,26 4,20 Q4,14 8,14 Q10,16 10,22" fill="#e070b0"/>
+    <path d="M24,4 L20,0 L24,6 L28,0 Z" fill="#c050a0"/>
+    <ellipse cx="24" cy="28" rx="8" ry="4" fill="#f090d0" opacity="0.4"/>
+  </svg>`, anim:'swim', label:'Cumi-cumi'},
+  '🐙': {svg:`<svg width="58" height="54" viewBox="0 0 58 54">
+    <circle cx="29" cy="22" r="16" fill="#a03060"/>
+    <circle cx="22" cy="16" r="3" fill="#101010"/>
+    <circle cx="36" cy="16" r="3" fill="#101010"/>
+    <circle cx="22.8" cy="15.2" r="1.2" fill="white"/>
+    <circle cx="36.8" cy="15.2" r="1.2" fill="white"/>
+    <path d="M24,22 Q26,26 29,24 Q32,26 34,22" stroke="#801840" stroke-width="2" fill="none"/>
+    <path d="M13,34 Q4,36 4,44 Q4,50 8,50 Q10,46 12,40" fill="#a03060"/>
+    <path d="M18,36 Q12,44 14,52 Q16,54 18,52 Q18,46 20,40" fill="#a03060"/>
+    <path d="M24,38 Q22,46 22,52 Q24,54 26,52 Q26,46 26,38" fill="#a03060"/>
+    <path d="M32,38 Q34,46 34,52 Q36,54 38,52 Q36,46 34,38" fill="#a03060"/>
+    <path d="M38,36 Q42,44 42,52 Q44,54 46,52 Q44,46 42,40" fill="#a03060"/>
+    <path d="M43,34 Q52,36 52,44 Q52,50 48,50 Q46,46 44,40" fill="#a03060"/>
+    <path d="M14,32 Q8,28 8,22 Q8,18 12,20" fill="#b04070"/>
+    <path d="M44,32 Q50,28 50,22 Q50,18 46,20" fill="#b04070"/>
+    <circle cx="12" cy="42" r="2" fill="#801840" opacity="0.6"/>
+    <circle cx="18" cy="48" r="2" fill="#801840" opacity="0.6"/>
+    <circle cx="25" cy="50" r="2" fill="#801840" opacity="0.6"/>
+    <circle cx="33" cy="50" r="2" fill="#801840" opacity="0.6"/>
+    <circle cx="40" cy="48" r="2" fill="#801840" opacity="0.6"/>
+    <circle cx="46" cy="42" r="2" fill="#801840" opacity="0.6"/>
+  </svg>`, anim:'swim', label:'Gurita'},
+  '🦐': {svg:`<svg width="52" height="32" viewBox="0 0 52 32">
+    <path d="M44,10 Q50,14 48,20 Q46,26 40,26 Q30,26 20,22 Q10,18 6,14 Q2,10 4,6 Q6,2 12,4 Q20,8 30,10 Z" fill="#f08060"/>
+    <path d="M30,10 Q22,8 14,6 Q10,8 10,12 Q12,16 18,18 Q28,22 38,24 Q44,22 46,18 Q46,12 40,10 Z" fill="#e87050"/>
+    <path d="M12,4 Q8,0 10,4 Q12,6 14,6" stroke="#f08060" stroke-width="2" fill="none"/>
+    <path d="M12,4 L6,2" stroke="#f08060" stroke-width="1.5" fill="none"/>
+    <path d="M44,10 L50,6" stroke="#f08060" stroke-width="1.5" fill="none"/>
+    <path d="M44,10 L50,12" stroke="#f08060" stroke-width="1.5" fill="none"/>
+    <path d="M20,22 L18,28" stroke="#f08060" stroke-width="2" fill="none"/>
+    <path d="M28,24 L28,30" stroke="#f08060" stroke-width="2" fill="none"/>
+    <path d="M36,24 L38,30" stroke="#f08060" stroke-width="2" fill="none"/>
+    <circle cx="12" cy="6" r="2" fill="#101010"/>
+    <circle cx="12.6" cy="5.4" r="0.8" fill="white"/>
+  </svg>`, anim:'swim', label:'Udang'},
+  '🦀': {svg:`<svg width="60" height="44" viewBox="0 0 60 44">
+    <ellipse cx="30" cy="24" rx="18" ry="14" fill="#e03010"/>
+    <ellipse cx="30" cy="20" rx="14" ry="10" fill="#e84020"/>
+    <circle cx="22" cy="16" r="3" fill="#101010"/>
+    <circle cx="38" cy="16" r="3" fill="#101010"/>
+    <circle cx="22.8" cy="15.2" r="1.2" fill="white"/>
+    <circle cx="38.8" cy="15.2" r="1.2" fill="white"/>
+    <path d="M14,22 Q4,16 2,10 Q0,4 4,4 Q8,4 10,10 Q12,16 14,22" fill="#e03010"/>
+    <path d="M14,22 Q8,22 6,28 Q4,34 8,34 Q12,34 12,28 L14,24" fill="#e84020"/>
+    <path d="M46,22 Q56,16 58,10 Q60,4 56,4 Q52,4 50,10 Q48,16 46,22" fill="#e03010"/>
+    <path d="M46,22 Q52,22 54,28 Q56,34 52,34 Q48,34 48,28 L46,24" fill="#e84020"/>
+    <path d="M18,34 L14,40" stroke="#c02000" stroke-width="4" stroke-linecap="round"/>
+    <path d="M24,36 L22,42" stroke="#c02000" stroke-width="4" stroke-linecap="round"/>
+    <path d="M30,36 L30,42" stroke="#c02000" stroke-width="4" stroke-linecap="round"/>
+    <path d="M36,36 L38,42" stroke="#c02000" stroke-width="4" stroke-linecap="round"/>
+    <path d="M42,34 L46,40" stroke="#c02000" stroke-width="4" stroke-linecap="round"/>
+    <path d="M24,20 Q26,24 30,22 Q34,24 36,20" stroke="#a01000" stroke-width="1.5" fill="none"/>
+  </svg>`, anim:'walk', label:'Kepiting'},
+  '🐢': {svg:`<svg width="60" height="46" viewBox="0 0 60 46">
+    <ellipse cx="30" cy="26" rx="22" ry="16" fill="#3a7820"/>
+    <path d="M10,26 Q8,20 10,16 Q14,12 20,14 Q16,18 16,26 Z" fill="#2a6010"/>
+    <path d="M50,26 Q52,20 50,16 Q46,12 40,14 Q44,18 44,26 Z" fill="#2a6010"/>
+    <path d="M10,26 Q8,32 10,36 Q14,40 20,38 Q16,34 16,26 Z" fill="#2a6010"/>
+    <path d="M50,26 Q52,32 50,36 Q46,40 40,38 Q44,34 44,26 Z" fill="#2a6010"/>
+    <ellipse cx="30" cy="26" rx="18" ry="13" fill="#4a9028"/>
+    <path d="M20,18 L30,14 L40,18 L44,26 L40,34 L30,38 L20,34 L16,26 Z" fill="#2a6010" opacity="0.4"/>
+    <line x1="30" y1="13" x2="30" y2="39" stroke="#2a6010" stroke-width="1.5" opacity="0.5"/>
+    <line x1="16" y1="22" x2="44" y2="22" stroke="#2a6010" stroke-width="1.5" opacity="0.5"/>
+    <line x1="16" y1="30" x2="44" y2="30" stroke="#2a6010" stroke-width="1.5" opacity="0.5"/>
+    <ellipse cx="30" cy="14" rx="7" ry="5" fill="#3a6018"/>
+    <circle cx="26" cy="12" r="2" fill="#101010"/>
+    <circle cx="34" cy="12" r="2" fill="#101010"/>
+    <path d="M30,16 Q28,18 26,16" stroke="#2a5010" stroke-width="1.5" fill="none"/>
+    <path d="M22,40 L18,44" stroke="#3a6018" stroke-width="4" stroke-linecap="round"/>
+    <path d="M38,40 L42,44" stroke="#3a6018" stroke-width="4" stroke-linecap="round"/>
+  </svg>`, anim:'swim', label:'Penyu'},
+  '🐡': {svg:`<svg width="52" height="42" viewBox="0 0 52 42">
+    <ellipse cx="26" cy="22" rx="20" ry="16" fill="#f09010"/>
+    <circle cx="26" cy="22" r="10" fill="#f0a020"/>
+    <path d="M6,22 L0,14 L0,30 Z" fill="#e08000"/>
+    <path d="M46,20 Q52,16 52,22 Q52,28 46,24" fill="#e08000"/>
+    <path d="M22,6 L22,0 L30,6" fill="#e08000"/>
+    <path d="M22,38 L22,42 L30,38" fill="#e08000"/>
+    <circle cx="38" cy="18" r="4" fill="#101010"/>
+    <circle cx="39" cy="17" r="1.8" fill="white"/>
+    <path d="M36,24 Q38,26 40,24" stroke="#c06000" stroke-width="2" fill="none"/>
+    <circle cx="20" cy="20" r="3" fill="#e07000" opacity="0.5"/>
+    <circle cx="28" cy="28" r="2.5" fill="#e07000" opacity="0.5"/>
+    <path d="M28,6 L34,0 L36,6" fill="#e08000"/>
+  </svg>`, anim:'swim', label:'Ikan Buntal'},
+  '🪸': {svg:`<svg width="52" height="56" viewBox="0 0 52 56">
+    <path d="M26,56 L26,30 Q22,20 16,14 Q10,8 12,4 Q14,0 18,4 Q22,8 24,20" fill="#e04060"/>
+    <path d="M26,56 L26,30 Q30,20 36,14 Q42,8 40,4 Q38,0 34,4 Q30,8 28,20" fill="#d03050"/>
+    <path d="M20,40 Q12,34 8,26 Q4,18 8,14 Q10,12 12,16 Q14,22 18,30 Q20,36 22,40" fill="#e85070"/>
+    <path d="M32,38 Q40,32 44,24 Q48,16 44,12 Q42,10 40,14 Q38,20 34,28 Q32,34 30,38" fill="#d04060"/>
+    <path d="M22,50 Q14,48 10,42 Q6,36 8,32 Q10,30 12,34 Q14,40 18,44 Q20,48 22,50" fill="#e06080"/>
+    <path d="M30,50 Q38,48 42,42 Q46,36 44,32 Q42,30 40,34 Q38,40 34,44 Q32,48 30,50" fill="#c84060"/>
+    <ellipse cx="26" cy="52" rx="10" ry="4" fill="#c03050"/>
+  </svg>`, anim:'sway', label:'Karang'},
+  '🐚': {svg:`<svg width="48" height="48" viewBox="0 0 48 48">
+    <path d="M8,36 Q4,24 10,14 Q16,4 26,4 Q36,4 42,12 Q48,20 44,32 Q40,44 28,46 Q16,48 8,36 Z" fill="#e0c090"/>
+    <path d="M12,34 Q10,24 14,16 Q18,8 26,8 Q34,8 38,14 Q42,20 40,30 Q38,40 28,42 Q18,44 12,34 Z" fill="#d4b070"/>
+    <path d="M24,8 Q20,16 18,28 Q16,38 22,42" stroke="#c0a050" stroke-width="2" fill="none"/>
+    <path d="M26,8 Q28,18 28,30 Q28,38 26,44" stroke="#b89040" stroke-width="1.5" fill="none"/>
+    <path d="M28,8 Q34,16 34,26 Q34,36 30,42" stroke="#c0a050" stroke-width="1.5" fill="none"/>
+    <circle cx="12" cy="36" r="5" fill="#e8c870"/>
+    <circle cx="12" cy="36" r="3" fill="#d4a840"/>
+    <circle cx="12" cy="36" r="1.5" fill="#c09030"/>
+  </svg>`, anim:'float', label:'Kerang'},
+  '💧': {svg:`<svg width="36" height="44" viewBox="0 0 36 44">
+    <path d="M18,2 Q24,12 30,22 Q34,30 32,36 Q30,42 22,44 Q14,44 8,40 Q2,36 4,28 Q6,20 12,12 Z" fill="#60b0f0"/>
+    <path d="M18,2 Q22,12 26,22 Q30,30 28,36 Q26,40 20,42 Q22,38 22,32 Q22,22 18,10 Z" fill="#80c8ff" opacity="0.5"/>
+    <ellipse cx="14" cy="28" rx="4" ry="6" fill="#a0d8ff" opacity="0.4"/>
+  </svg>`, anim:'float', label:'Air'},
+  '🌊': {svg:`<svg width="56" height="36" viewBox="0 0 56 36">
+    <path d="M0,28 Q10,16 20,24 Q30,32 40,20 Q50,8 56,18 L56,36 L0,36 Z" fill="#2070c0"/>
+    <path d="M0,24 Q8,14 18,20 Q28,28 38,16 Q46,8 56,14 L56,24 Q50,16 40,24 Q30,32 20,28 Q10,22 0,28 Z" fill="#3090e0"/>
+    <path d="M4,22 Q10,16 16,20" stroke="#60b8ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M26,16 Q32,10 38,14" stroke="#60b8ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>`, anim:'swim', label:'Ombak'},
 
-  { t:"Level 4: Padang Rumput", d:"Lengkapi rantai makanan savana!", bg:"linear-gradient(135deg,#f7971e,#ffd200)", b:"⭐ Pemula",
-    s:["Produsen","Herbivora","Karnivora"],
-    o:[{e:"🌾",n:"Rumput"},{e:"🦓",n:"Zebra"},{e:"🦁",n:"Singa"},{e:"🌵",n:"Kaktus"}],
-    a:["Rumput","Zebra","Singa"],
-    f:"Di savana Afrika, rumput memberi makan ribuan herbivora seperti zebra, gajah, dan rusa. Singa sebagai karnivora puncak menjaga keseimbangan populasi." },
+  // ---- SPECIAL / ENV ----
+  '☁️': {svg:`<svg width="58" height="36" viewBox="0 0 58 36">
+    <circle cx="22" cy="22" r="14" fill="#c8d8f0"/>
+    <circle cx="36" cy="20" r="16" fill="#d8e8ff"/>
+    <circle cx="48" cy="24" r="10" fill="#c8d8f0"/>
+    <circle cx="12" cy="26" r="8" fill="#b8c8e0"/>
+    <ellipse cx="32" cy="28" rx="26" ry="8" fill="#d0e0f8"/>
+  </svg>`, anim:'float', label:'Awan'},
+  '🌧️': {svg:`<svg width="58" height="52" viewBox="0 0 58 52">
+    <circle cx="22" cy="18" r="14" fill="#8090a8"/>
+    <circle cx="36" cy="16" r="16" fill="#9098b0"/>
+    <circle cx="48" cy="20" r="10" fill="#8090a8"/>
+    <circle cx="12" cy="22" r="8" fill="#707888"/>
+    <ellipse cx="32" cy="24" rx="26" ry="8" fill="#8898b0"/>
+    <line x1="20" y1="34" x2="16" y2="46" stroke="#5080c0" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="30" y1="36" x2="26" y2="48" stroke="#5080c0" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="40" y1="34" x2="36" y2="46" stroke="#5080c0" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="50" y1="32" x2="46" y2="44" stroke="#5080c0" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`, anim:'float', label:'Hujan'},
+  '☀️': {svg:`<svg width="52" height="52" viewBox="0 0 52 52">
+    <circle cx="26" cy="26" r="12" fill="#f0c000"/>
+    <line x1="26" y1="2" x2="26" y2="10" stroke="#f0c000" stroke-width="3" stroke-linecap="round"/>
+    <line x1="26" y1="42" x2="26" y2="50" stroke="#f0c000" stroke-width="3" stroke-linecap="round"/>
+    <line x1="2" y1="26" x2="10" y2="26" stroke="#f0c000" stroke-width="3" stroke-linecap="round"/>
+    <line x1="42" y1="26" x2="50" y2="26" stroke="#f0c000" stroke-width="3" stroke-linecap="round"/>
+    <line x1="9" y1="9" x2="15" y2="15" stroke="#f0c000" stroke-width="3" stroke-linecap="round"/>
+    <line x1="37" y1="37" x2="43" y2="43" stroke="#f0c000" stroke-width="3" stroke-linecap="round"/>
+    <line x1="43" y1="9" x2="37" y2="15" stroke="#f0c000" stroke-width="3" stroke-linecap="round"/>
+    <line x1="15" y1="37" x2="9" y2="43" stroke="#f0c000" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="26" cy="26" r="9" fill="#ffe040"/>
+  </svg>`, anim:'pulse', label:'Matahari'},
+  '❄️': {svg:`<svg width="46" height="46" viewBox="0 0 46 46">
+    <line x1="23" y1="2" x2="23" y2="44" stroke="#90d0f0" stroke-width="3" stroke-linecap="round"/>
+    <line x1="2" y1="23" x2="44" y2="23" stroke="#90d0f0" stroke-width="3" stroke-linecap="round"/>
+    <line x1="6" y1="6" x2="40" y2="40" stroke="#90d0f0" stroke-width="3" stroke-linecap="round"/>
+    <line x1="40" y1="6" x2="6" y2="40" stroke="#90d0f0" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="23" cy="23" r="5" fill="#c0e8ff"/>
+    <line x1="23" y1="2" x2="18" y2="10" stroke="#90d0f0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="23" y1="2" x2="28" y2="10" stroke="#90d0f0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="23" y1="44" x2="18" y2="36" stroke="#90d0f0" stroke-width="2" stroke-linecap="round"/>
+    <line x1="23" y1="44" x2="28" y2="36" stroke="#90d0f0" stroke-width="2" stroke-linecap="round"/>
+  </svg>`, anim:'float', label:'Es'},
+  '🌡️': {svg:`<svg width="32" height="52" viewBox="0 0 32 52">
+    <rect x="12" y="4" width="8" height="36" rx="4" fill="#c0c0c0"/>
+    <rect x="14" y="6" width="4" height="32" rx="2" fill="#f0f0f0"/>
+    <rect x="14.5" y="18" width="3" height="20" rx="1.5" fill="#e03020"/>
+    <circle cx="16" cy="42" r="8" fill="#e03020"/>
+    <circle cx="16" cy="42" r="5" fill="#f05040"/>
+    <line x1="22" y1="12" x2="26" y2="12" stroke="#a0a0a0" stroke-width="1.5"/>
+    <line x1="22" y1="18" x2="26" y2="18" stroke="#a0a0a0" stroke-width="1.5"/>
+    <line x1="22" y1="24" x2="26" y2="24" stroke="#a0a0a0" stroke-width="1.5"/>
+    <line x1="22" y1="30" x2="26" y2="30" stroke="#a0a0a0" stroke-width="1.5"/>
+  </svg>`, anim:'pulse', label:'Suhu'},
+  '🌰': {svg:`<svg width="40" height="40" viewBox="0 0 40 40">
+    <ellipse cx="20" cy="26" rx="14" ry="12" fill="#7a4a1a"/>
+    <ellipse cx="20" cy="22" rx="14" ry="9" fill="#9a6020"/>
+    <path d="M6,24 Q8,16 14,14 Q20,12 26,14 Q32,16 34,24" fill="#8a5010"/>
+    <ellipse cx="20" cy="22" rx="10" ry="6" fill="#b07030" opacity="0.6"/>
+    <path d="M20,14 Q18,8 16,4 Q18,6 20,8 Q22,6 24,4 Q22,8 20,14" fill="#3a8010"/>
+  </svg>`, anim:'float', label:'Biji'},
+  '🔥': {svg:`<svg width="36" height="48" viewBox="0 0 36 48">
+    <path d="M18,48 Q4,38 4,26 Q4,14 12,8 Q10,16 16,20 Q14,10 22,2 Q20,12 28,16 Q32,10 30,4 Q36,12 34,22 Q32,30 26,34 Q28,26 24,22 Q28,34 24,40 Q22,44 18,48 Z" fill="#f06010"/>
+    <path d="M18,48 Q8,38 8,28 Q8,18 14,12 Q12,20 18,24 Q16,16 22,8 Q20,18 26,22 Q30,16 28,10 Q34,18 32,28 Q30,36 24,40 Q26,32 22,28 Q24,38 20,44 Z" fill="#f0a020"/>
+    <path d="M18,48 Q12,40 12,32 Q12,24 16,20 Q15,26 18,28 Q17,22 22,18 Q20,24 24,28 Q26,24 24,20 Q28,26 26,34 Q22,40 18,48 Z" fill="#ffe060"/>
+  </svg>`, anim:'pulse', label:'Api'},
+  '🏭': {svg:`<svg width="56" height="52" viewBox="0 0 56 52">
+    <rect x="4" y="28" width="48" height="24" fill="#707070"/>
+    <rect x="4" y="28" width="48" height="24" fill="#606060"/>
+    <path d="M4,28 L4,16 L20,28 L20,16 L36,28 L36,16 L52,28" fill="#505050"/>
+    <rect x="8" y="34" width="8" height="10" fill="#404040"/>
+    <rect x="22" y="34" width="8" height="10" fill="#404040"/>
+    <rect x="36" y="34" width="8" height="10" fill="#404040"/>
+    <rect x="10" y="4" width="6" height="26" fill="#505050"/>
+    <rect x="24" y="8" width="6" height="22" fill="#505050"/>
+    <rect x="38" y="2" width="6" height="28" fill="#505050"/>
+    <ellipse cx="13" cy="4" rx="5" ry="6" fill="#909090" opacity="0.6"/>
+    <ellipse cx="27" cy="8" rx="5" ry="5" fill="#909090" opacity="0.5"/>
+    <ellipse cx="41" cy="2" rx="5" ry="7" fill="#808080" opacity="0.6"/>
+  </svg>`, anim:'pulse', label:'Pabrik'},
+  '💀': {svg:`<svg width="40" height="46" viewBox="0 0 40 46">
+    <ellipse cx="20" cy="20" rx="16" ry="18" fill="#d0d0d0"/>
+    <circle cx="13" cy="18" r="5" fill="#404040"/>
+    <circle cx="27" cy="18" r="5" fill="#404040"/>
+    <circle cx="13" cy="18" r="3" fill="#202020"/>
+    <circle cx="27" cy="18" r="3" fill="#202020"/>
+    <ellipse cx="20" cy="28" rx="8" ry="5" fill="#d0d0d0"/>
+    <path d="M14,28 Q14,36 12,38 Q14,40 16,38 Q16,36 16,32" fill="#d0d0d0"/>
+    <path d="M20,28 Q20,36 20,38 Q22,40 24,38 Q22,36 22,32" fill="#d0d0d0"/>
+    <path d="M26,28 Q26,36 28,38 Q30,40 32,38 Q30,36 28,32" fill="#d0d0d0"/>
+    <rect x="14" y="31" width="4" height="3" rx="1" fill="#404040"/>
+    <rect x="22" y="31" width="4" height="3" rx="1" fill="#404040"/>
+    <rect x="16" y="25" width="2" height="4" rx="1" fill="#404040"/>
+    <rect x="22" y="25" width="2" height="4" rx="1" fill="#404040"/>
+    <path d="M12,4 Q10,0 14,2 L16,8" fill="#d0d0d0"/>
+    <path d="M28,4 Q30,0 26,2 L24,8" fill="#d0d0d0"/>
+  </svg>`, anim:'float', label:'Tengkorak'},
+  '☠️': {svg:`<svg width="44" height="48" viewBox="0 0 44 48">
+    <ellipse cx="22" cy="20" rx="17" ry="18" fill="#c0c0c0"/>
+    <circle cx="15" cy="18" r="5" fill="#303030"/>
+    <circle cx="29" cy="18" r="5" fill="#303030"/>
+    <circle cx="15" cy="18" r="3" fill="#101010"/>
+    <circle cx="29" cy="18" r="3" fill="#101010"/>
+    <path d="M14,30 Q14,38 12,40 Q14,42 16,40 Q16,38 16,34" fill="#c0c0c0"/>
+    <path d="M22,30 Q22,38 22,40 Q24,42 26,40 Q24,38 24,34" fill="#c0c0c0"/>
+    <path d="M30,30 Q30,38 32,40 Q34,42 36,40 Q34,38 32,34" fill="#c0c0c0"/>
+    <line x1="4" y1="44" x2="40" y2="4" stroke="#c03030" stroke-width="3" stroke-linecap="round"/>
+    <line x1="4" y1="4" x2="40" y2="44" stroke="#c03030" stroke-width="3" stroke-linecap="round"/>
+  </svg>`, anim:'float', label:'Bahaya'},
+  '🪓': {svg:`<svg width="44" height="48" viewBox="0 0 44 48">
+    <rect x="20" y="16" width="6" height="32" rx="3" fill="#7a4a1a"/>
+    <path d="M8,4 Q4,8 6,16 Q8,24 16,26 Q22,22 24,16 Q24,8 18,4 Z" fill="#909090"/>
+    <path d="M16,4 Q20,8 22,16 Q22,22 18,24 Q16,14 10,8 Z" fill="#c0c0c0"/>
+    <path d="M8,4 Q4,8 8,16 L14,22 Q8,16 10,8 Z" fill="#808080"/>
+  </svg>`, anim:'pulse', label:'Kapak'},
+  '🌋': {svg:`<svg width="60" height="56" viewBox="0 0 60 56">
+    <polygon points="30,2 55,52 5,52" fill="#5a4030"/>
+    <polygon points="30,2 52,52 8,52" fill="#6a5038"/>
+    <polygon points="30,2 48,52 12,52" fill="#7a6040"/>
+    <path d="M22,20 Q25,14 30,12 Q35,14 38,20 Q34,22 30,18 Q26,22 22,20" fill="#e04010"/>
+    <path d="M26,16 Q28,10 30,8 Q32,10 34,16 Q32,14 30,12 Q28,14 26,16" fill="#f06020"/>
+    <ellipse cx="30" cy="12" rx="6" ry="8" fill="#f08010" opacity="0.7"/>
+    <rect x="0" y="50" width="60" height="6" fill="#3a2818"/>
+  </svg>`, anim:'pulse', label:'Gunung Berapi'},
+  '♻️': {svg:`<svg width="48" height="48" viewBox="0 0 48 48">
+    <path d="M24,4 L34,20 L28,20 L24,12 L20,20 L14,20 Z" fill="#2ea050"/>
+    <path d="M34,20 Q42,30 36,38 L28,32 L36,32 Q40,26 36,20 Z" fill="#2ea050"/>
+    <path d="M14,20 Q6,30 12,38 L20,32 L12,32 Q8,26 12,20 Z" fill="#2ea050"/>
+    <path d="M36,38 L14,38 L18,44 L22,40 L26,44 L30,40 L34,44 Z" fill="#2ea050"/>
+    <circle cx="24" cy="26" r="5" fill="#2ea050"/>
+    <circle cx="24" cy="26" r="3" fill="#3acc60"/>
+  </svg>`, anim:'pulse', label:'Daur Ulang'},
+  '🌱': {svg:`<svg width="36" height="42" viewBox="0 0 36 42">
+    <rect x="16" y="24" width="4" height="18" rx="2" fill="#6a9a28"/>
+    <path d="M18,28 Q10,18 4,16 Q8,26 16,30 Z" fill="#4a8a20"/>
+    <path d="M18,24 Q26,14 32,12 Q28,22 20,28 Z" fill="#5a9a24"/>
+    <circle cx="18" cy="22" r="3" fill="#90c840"/>
+  </svg>`, anim:'sway', label:'Bibit'},
+  '🟢': {svg:`<svg width="36" height="36" viewBox="0 0 36 36">
+    <circle cx="18" cy="18" r="15" fill="#40b040"/>
+    <circle cx="18" cy="18" r="10" fill="#50d050"/>
+    <circle cx="14" cy="14" r="4" fill="#70f070" opacity="0.5"/>
+  </svg>`, anim:'glow', label:'Alga'},
+  '🔵': {svg:`<svg width="36" height="36" viewBox="0 0 36 36">
+    <circle cx="18" cy="18" r="15" fill="#2060c0"/>
+    <circle cx="18" cy="18" r="10" fill="#3080e0"/>
+    <circle cx="14" cy="14" r="4" fill="#60a0ff" opacity="0.5"/>
+  </svg>`, anim:'glow', label:'Plankton'},
+};
 
-  { t:"Level 5: Hutan Hujan", d:"Siapa predator puncak hutan?", bg:"linear-gradient(135deg,#134e5e,#71b280)", b:"⭐ Pemula",
-    s:["Produsen","Konsumen I","Konsumen II","Puncak"],
-    o:[{e:"🌳",n:"Pohon"},{e:"🐿️",n:"Tupai"},{e:"🐆",n:"Macan"},{e:"🦅",n:"Elang"},{e:"🌱",n:"Lumut"}],
-    a:["Pohon","Tupai","Macan","Elang"],
-    f:"Predator puncak seperti elang tidak punya pemangsa alami. Mereka mengontrol populasi prey di bawahnya sehingga ekosistem tetap seimbang." },
+// Fallback for unknown sprites
+function getSprite(emoji) {
+  if (SPRITES[emoji]) return SPRITES[emoji];
+  // Fallback: show emoji as text-based SVG
+  return {
+    svg:`<svg width="44" height="44" viewBox="0 0 44 44"><text x="22" y="32" text-anchor="middle" font-size="30">${emoji}</text></svg>`,
+    anim:'float', label:emoji
+  };
+}
 
-  { t:"Level 6: Jaring Sawah", d:"Pilih 2 hewan yang makan padi!", bg:"linear-gradient(135deg,#f4d03f,#16a085)", b:"⭐⭐ Dasar",
-    s:["Pemakan Padi 1","Pemakan Padi 2"],
-    o:[{e:"🦗",n:"Belalang"},{e:"🐭",n:"Tikus"},{e:"🐍",n:"Ular"},{e:"🦅",n:"Elang"}],
-    a:["Belalang","Tikus"],
-    f:"Jaring-jaring makanan: satu produsen bisa dimakan banyak konsumen. Padi dimakan belalang DAN tikus. Ular dan elang bukan pemakan padi." },
+// ============================================================
+// BACKGROUND SCENES — Canvas-based layered ecosystem art
+// ============================================================
+const BG_SCENES = {
+  // Easy levels (1-10): Forest, meadow, tropical
+  forest: {
+    draw(ctx, W, H, t) {
+      // Sky
+      const sky = ctx.createLinearGradient(0,0,0,H*0.6);
+      sky.addColorStop(0,'#1a4a20'); sky.addColorStop(1,'#0d2810');
+      ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+      // Sun rays
+      ctx.save(); ctx.globalAlpha=0.07;
+      for(let i=0;i<8;i++){
+        ctx.fillStyle='#90ff70';
+        ctx.beginPath(); ctx.moveTo(W*0.8,0);
+        ctx.lineTo(W*0.8+Math.cos((i*45+t*3)*Math.PI/180)*200, Math.sin((i*45+t*3)*Math.PI/180)*200);
+        ctx.lineTo(W*0.8+Math.cos(((i+1)*45+t*3)*Math.PI/180)*200, Math.sin(((i+1)*45+t*3)*Math.PI/180)*200);
+        ctx.fill();
+      }
+      ctx.restore();
+      // Ground
+      const grd = ctx.createLinearGradient(0,H*0.7,0,H);
+      grd.addColorStop(0,'#2a5a10'); grd.addColorStop(1,'#1a3a08');
+      ctx.fillStyle=grd; ctx.fillRect(0,H*0.7,W,H*0.3);
+      // Grass tufts
+      ctx.strokeStyle='#3a7a18'; ctx.lineWidth=1.5;
+      for(let x=0;x<W;x+=15){
+        const h=8+Math.sin(x*0.3)*4;
+        const sw=Math.sin((t*0.5+x*0.1)*Math.PI/180)*2;
+        ctx.beginPath(); ctx.moveTo(x,H*0.7);
+        ctx.quadraticCurveTo(x+sw,H*0.7-h/2,x+sw*1.5,H*0.7-h);
+        ctx.stroke();
+      }
+      // Background trees
+      for(let i=0;i<8;i++){
+        const x=i*(W/7)-10; const ht=H*0.45+Math.sin(i*1.3)*30;
+        drawTree(ctx,x,H*0.7,ht,['#1a4a10','#2a6018','#358020'][i%3],t,i);
+      }
+      // Fireflies
+      ctx.fillStyle='#90ff70';
+      for(let i=0;i<6;i++){
+        const fx=50+i*100+Math.sin((t*2+i*60)*Math.PI/180)*30;
+        const fy=H*0.3+Math.cos((t*1.5+i*50)*Math.PI/180)*40;
+        const alpha=0.4+0.6*Math.sin((t*4+i*80)*Math.PI/180);
+        ctx.globalAlpha=alpha; ctx.beginPath();
+        ctx.arc(fx,fy,2.5,0,Math.PI*2); ctx.fill();
+        ctx.globalAlpha=alpha*0.3; ctx.beginPath();
+        ctx.arc(fx,fy,6,0,Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      // Mist
+      ctx.fillStyle='rgba(100,200,100,0.04)';
+      for(let i=0;i<3;i++){
+        const mx=(t*0.3+i*200)%W; 
+        ctx.beginPath(); ctx.ellipse(mx,H*0.72,80,15,0,0,Math.PI*2); ctx.fill();
+      }
+    }
+  },
+  savanna: {
+    draw(ctx, W, H, t) {
+      const sky=ctx.createLinearGradient(0,0,0,H);
+      sky.addColorStop(0,'#2a1800'); sky.addColorStop(0.5,'#3a2808'); sky.addColorStop(1,'#1a0c00');
+      ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
+      // Sun
+      const sx=W*0.75, sy=H*0.2;
+      ctx.fillStyle='#f0a020'; ctx.globalAlpha=0.6;
+      ctx.beginPath(); ctx.arc(sx,sy,28,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#ffe060'; ctx.globalAlpha=0.4;
+      ctx.beginPath(); ctx.arc(sx,sy,40,0,Math.PI*2); ctx.fill();
+      ctx.globalAlpha=1;
+      // Horizon haze
+      ctx.fillStyle='rgba(200,100,20,0.15)';
+      ctx.fillRect(0,H*0.45,W,H*0.1);
+      // Ground
+      const grd=ctx.createLinearGradient(0,H*0.55,0,H);
+      grd.addColorStop(0,'#7a5010'); grd.addColorStop(1,'#4a3008');
+      ctx.fillStyle=grd; ctx.fillRect(0,H*0.55,W,H*0.45);
+      // Dry grass
+      ctx.strokeStyle='#c8a030'; ctx.lineWidth=1.2;
+      for(let x=0;x<W;x+=12){
+        const sw=Math.sin((t*0.3+x*0.08)*Math.PI/180)*3;
+        const h=10+Math.sin(x*0.2)*5;
+        ctx.beginPath(); ctx.moveTo(x,H*0.55);
+        ctx.quadraticCurveTo(x+sw,H*0.55-h/2,x+sw*2,H*0.55-h);
+        ctx.stroke();
+      }
+      // Acacia trees
+      for(let i=0;i<4;i++){
+        const x=i*(W/3.5)+30; const y=H*0.55;
+        // trunk
+        ctx.fillStyle='#5a3010'; ctx.fillRect(x-3,y-50,6,50);
+        // canopy flat top
+        ctx.fillStyle='#3a6010';
+        ctx.beginPath(); ctx.ellipse(x,y-55,35,12,0,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle='#4a7a18';
+        ctx.beginPath(); ctx.ellipse(x,y-58,28,10,0,0,Math.PI*2); ctx.fill();
+      }
+      // Heat shimmer effect
+      ctx.fillStyle='rgba(255,150,50,0.03)';
+      for(let i=0;i<3;i++){
+        const wave=Math.sin((t*2+i*60)*Math.PI/180);
+        ctx.fillRect(0,H*0.5+wave*2,W,4);
+      }
+    }
+  },
+  ocean: {
+    draw(ctx, W, H, t) {
+      // Deep ocean gradient
+      const sea=ctx.createLinearGradient(0,0,0,H);
+      sea.addColorStop(0,'#041225'); sea.addColorStop(0.4,'#061830'); sea.addColorStop(1,'#02080f');
+      ctx.fillStyle=sea; ctx.fillRect(0,0,W,H);
+      // Caustic light rays from surface
+      ctx.save(); ctx.globalAlpha=0.05;
+      ctx.strokeStyle='#40a0f0'; ctx.lineWidth=8;
+      for(let i=0;i<6;i++){
+        const x=i*(W/5)+Math.sin((t*1.5+i*40)*Math.PI/180)*20;
+        const w=30+Math.sin((t*2+i*70)*Math.PI/180)*10;
+        const grad=ctx.createLinearGradient(x,0,x,H);
+        grad.addColorStop(0,'rgba(80,180,255,0.3)'); grad.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle=grad;
+        ctx.beginPath();
+        ctx.moveTo(x-w/2,0); ctx.lineTo(x+w/2,0);
+        ctx.lineTo(x+w*0.3,H); ctx.lineTo(x-w*0.3,H);
+        ctx.fill();
+      }
+      ctx.restore();
+      // Coral at bottom
+      for(let x=0;x<W;x+=40){
+        const h=20+Math.sin(x*0.2)*15;
+        ctx.fillStyle=['#d04060','#40a060','#f08020','#6060c0'][Math.floor(x/40)%4];
+        ctx.globalAlpha=0.7;
+        ctx.beginPath(); ctx.ellipse(x+20,H,8,h,-0.1,0,Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      // Bubbles
+      ctx.fillStyle='rgba(150,200,255,0.3)';
+      for(let i=0;i<8;i++){
+        const bx=(50+i*80+Math.sin((t*1+i*40)*Math.PI/180)*20)%W;
+        const by=(H-(t*0.5+i*50)%H);
+        ctx.beginPath(); ctx.arc(bx,by,2+i%3,0,Math.PI*2); ctx.fill();
+      }
+      // Sand bottom
+      const sand=ctx.createLinearGradient(0,H*0.85,0,H);
+      sand.addColorStop(0,'#1a0c04'); sand.addColorStop(1,'#0a0602');
+      ctx.fillStyle=sand; ctx.fillRect(0,H*0.85,W,H*0.15);
+    }
+  },
+  deepSea: {
+    draw(ctx, W, H, t) {
+      ctx.fillStyle='#010508'; ctx.fillRect(0,0,W,H);
+      // Bioluminescence patches
+      const glows=[
+        {x:0.2,y:0.3,r:80,c:'#002244'},{x:0.7,y:0.6,r:60,c:'#001a33'},
+        {x:0.5,y:0.8,r:100,c:'#001033'},
+      ];
+      glows.forEach(g=>{
+        const grd=ctx.createRadialGradient(g.x*W,g.y*H,0,g.x*W,g.y*H,g.r);
+        grd.addColorStop(0,g.c); grd.addColorStop(1,'transparent');
+        ctx.fillStyle=grd; ctx.fillRect(0,0,W,H);
+      });
+      // Floating particles (plankton)
+      for(let i=0;i<20;i++){
+        const px=(i*137+t*0.2)%W;
+        const py=(i*89+t*0.1)%H;
+        const a=0.2+0.5*Math.sin((t*3+i*50)*Math.PI/180);
+        ctx.fillStyle=`rgba(80,255,180,${a})`;
+        ctx.beginPath(); ctx.arc(px,py,1.5,0,Math.PI*2); ctx.fill();
+      }
+      // Abyssal floor
+      ctx.fillStyle='#050302'; ctx.fillRect(0,H*0.88,W,H*0.12);
+      // Vent plumes
+      for(let i=0;i<3;i++){
+        const vx=100+i*200;
+        ctx.fillStyle=`rgba(40,60,80,${0.4+0.2*Math.sin((t+i*40)*Math.PI/180*2)})`;
+        ctx.beginPath();
+        ctx.ellipse(vx,H*0.88,15+i*5,25+Math.sin((t*2+i*30)*Math.PI/180)*5,0,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+  },
+  volcanic: {
+    draw(ctx, W, H, t) {
+      ctx.fillStyle='#0a0200'; ctx.fillRect(0,0,W,H);
+      // Lava glow from bottom
+      const lava=ctx.createLinearGradient(0,H*0.6,0,H);
+      lava.addColorStop(0,'rgba(180,40,0,0)');
+      lava.addColorStop(0.6,'rgba(200,50,0,0.4)');
+      lava.addColorStop(1,'rgba(255,100,20,0.6)');
+      ctx.fillStyle=lava; ctx.fillRect(0,0,W,H);
+      // Volcanic rock
+      for(let x=0;x<W;x+=30){
+        const rh=20+Math.sin(x*0.15)*15;
+        ctx.fillStyle=['#1a0800','#220c00','#180600'][Math.floor(x/30)%3];
+        ctx.beginPath();
+        ctx.moveTo(x,H);
+        ctx.lineTo(x+10,H-rh);
+        ctx.lineTo(x+20,H-rh*0.7);
+        ctx.lineTo(x+30,H);
+        ctx.fill();
+      }
+      // Embers
+      for(let i=0;i<15;i++){
+        const ex=(i*97+t*0.3)%W;
+        const ey=H-(((t*0.4+i*60)%H));
+        const a=Math.max(0,0.8-ey/H);
+        ctx.fillStyle=`rgba(255,${80+Math.floor(i*15)},0,${a})`;
+        ctx.beginPath(); ctx.arc(ex,ey,1.5+i%3,0,Math.PI*2); ctx.fill();
+      }
+      // Smoke columns
+      ctx.fillStyle='rgba(30,20,10,0.5)';
+      for(let i=0;i<4;i++){
+        const sx=50+i*150; const sw=Math.sin((t*0.5+i*30)*Math.PI/180)*15;
+        ctx.beginPath();
+        ctx.ellipse(sx+sw,H*0.3,20+i*5,H*0.4,0,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+  },
+  cosmic: {
+    draw(ctx, W, H, t) {
+      ctx.fillStyle='#000005'; ctx.fillRect(0,0,W,H);
+      // Stars
+      for(let i=0;i<60;i++){
+        const sx=(i*137.5)%W; const sy=(i*89.3)%H;
+        const a=0.3+0.7*Math.sin((t*2+i*30)*Math.PI/180);
+        ctx.fillStyle=`rgba(200,220,255,${a})`;
+        ctx.beginPath(); ctx.arc(sx,sy,0.8+i%2*0.5,0,Math.PI*2); ctx.fill();
+      }
+      // Nebula
+      const neb=ctx.createRadialGradient(W*0.3,H*0.4,0,W*0.3,H*0.4,180);
+      neb.addColorStop(0,'rgba(80,0,120,0.15)');
+      neb.addColorStop(0.5,'rgba(0,40,100,0.08)');
+      neb.addColorStop(1,'transparent');
+      ctx.fillStyle=neb; ctx.fillRect(0,0,W,H);
+      const neb2=ctx.createRadialGradient(W*0.7,H*0.6,0,W*0.7,H*0.6,150);
+      neb2.addColorStop(0,'rgba(0,80,60,0.12)');
+      neb2.addColorStop(1,'transparent');
+      ctx.fillStyle=neb2; ctx.fillRect(0,0,W,H);
+      // Grid void floor
+      ctx.strokeStyle='rgba(40,60,100,0.2)'; ctx.lineWidth=0.5;
+      for(let x=0;x<W;x+=40){
+        ctx.beginPath(); ctx.moveTo(x,H*0.8); ctx.lineTo(x+20,H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x+40,H*0.8); ctx.lineTo(x+20,H); ctx.stroke();
+      }
+    }
+  },
+  meadow: {
+    draw(ctx, W, H, t) {
+      // Sky
+      const sky=ctx.createLinearGradient(0,0,0,H*0.55);
+      sky.addColorStop(0,'#3a7fb0'); sky.addColorStop(1,'#80c0e0');
+      ctx.fillStyle=sky; ctx.fillRect(0,0,W,H*0.55);
+      // Clouds
+      ctx.fillStyle='rgba(255,255,255,0.7)';
+      [[0.15,0.1,60,22],[0.55,0.08,80,26],[0.82,0.15,50,18]].forEach(([rx,ry,rw,rh])=>{
+        const cx=rx*W+Math.sin((t*0.5)*Math.PI/180)*15;
+        ctx.beginPath(); ctx.ellipse(cx,ry*H,rw,rh,0,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx-30,ry*H+8,rw*0.6,rh*0.7,0,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx+30,ry*H+5,rw*0.5,rh*0.6,0,0,Math.PI*2); ctx.fill();
+      });
+      // Ground
+      const grd=ctx.createLinearGradient(0,H*0.55,0,H);
+      grd.addColorStop(0,'#4a9a20'); grd.addColorStop(0.3,'#3a8018'); grd.addColorStop(1,'#2a5a10');
+      ctx.fillStyle=grd; ctx.fillRect(0,H*0.55,W,H*0.45);
+      // Flower patches
+      const flowerColors=['#f04080','#f0e040','#e040c0','#40a0f0','#f08020'];
+      for(let i=0;i<25;i++){
+        const fx=(i*97+30)%W; const fy=H*0.6+((i*67)%80);
+        ctx.fillStyle=flowerColors[i%5]; ctx.globalAlpha=0.85;
+        ctx.beginPath(); ctx.arc(fx,fy,4,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle='#f0f020'; ctx.globalAlpha=0.9;
+        ctx.beginPath(); ctx.arc(fx,fy,1.5,0,Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      // Grass
+      ctx.strokeStyle='#5abc28'; ctx.lineWidth=1.2;
+      for(let x=0;x<W;x+=8){
+        const sw=Math.sin((t*0.4+x*0.09)*Math.PI/180)*3;
+        const h=12+Math.sin(x*0.18)*6;
+        ctx.beginPath(); ctx.moveTo(x,H*0.55);
+        ctx.quadraticCurveTo(x+sw,H*0.55-h/2,x+sw*2,H*0.55-h); ctx.stroke();
+      }
+    }
+  },
+  wetland: {
+    draw(ctx, W, H, t) {
+      // Sky dusk
+      const sky=ctx.createLinearGradient(0,0,0,H*0.5);
+      sky.addColorStop(0,'#1a2a40'); sky.addColorStop(1,'#2a4060');
+      ctx.fillStyle=sky; ctx.fillRect(0,0,W,H*0.5);
+      // Water
+      const water=ctx.createLinearGradient(0,H*0.5,0,H);
+      water.addColorStop(0,'#102030'); water.addColorStop(1,'#081520');
+      ctx.fillStyle=water; ctx.fillRect(0,H*0.5,W,H*0.5);
+      // Water ripples
+      ctx.strokeStyle='rgba(80,140,180,0.25)'; ctx.lineWidth=1;
+      for(let i=0;i<5;i++){
+        const ry=H*0.6+(i*30+Math.sin((t*1.5+i*40)*Math.PI/180)*5);
+        const rw=40+i*20;
+        const rx=(i*120+t*0.2)%W;
+        ctx.beginPath(); ctx.ellipse(rx,ry,rw,6,0,0,Math.PI*2); ctx.stroke();
+      }
+      // Mangrove roots / reeds
+      ctx.strokeStyle='#3a5a18'; ctx.lineWidth=3;
+      for(let i=0;i<12;i++){
+        const x=i*(W/11); const h=H*0.35+Math.sin(i*0.8)*30;
+        ctx.beginPath(); ctx.moveTo(x,H); ctx.lineTo(x,H-h); ctx.stroke();
+        ctx.fillStyle='#4a8020'; ctx.globalAlpha=0.8;
+        ctx.beginPath(); ctx.ellipse(x,H-h,4,15,0,0,Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      // Moon reflection
+      ctx.fillStyle='rgba(200,220,255,0.1)';
+      ctx.beginPath(); ctx.ellipse(W*0.7,H*0.65,20,60,0,0,Math.PI*2); ctx.fill();
+    }
+  },
+};
 
-  { t:"Level 7: Jaring Hutan", d:"Siapa saja yang makan ulat?", bg:"linear-gradient(135deg,#134e5e,#71b280)", b:"⭐⭐ Dasar",
-    s:["Pemangsa 1","Pemangsa 2"],
-    o:[{e:"🐦",n:"Burung"},{e:"🐸",n:"Katak"},{e:"🌳",n:"Pohon"},{e:"🐒",n:"Monyet"}],
-    a:["Burung","Katak"],
-    f:"Dalam jaring makanan, satu hewan bisa jadi mangsa sekaligus predator. Ulat dimakan burung dan katak. Pohon bukan pemakan ulat, monyet makan buah." },
+function drawTree(ctx,x,y,h,color,t,seed) {
+  // Trunk
+  ctx.fillStyle='#5a3a10';
+  ctx.fillRect(x+8,y-h*0.35,8,h*0.35);
+  // Canopy layers
+  const sway=Math.sin((t*0.5+seed*30)*Math.PI/180)*3;
+  [0,1,2].forEach(i=>{
+    ctx.fillStyle=[color,'#3a7020','#4a9028'][i];
+    ctx.beginPath();
+    ctx.moveTo(x+12+sway,y-h*(0.35+i*0.22));
+    ctx.lineTo(x+12+24-i*6+sway,y-h*(0.13+i*0.22));
+    ctx.lineTo(x+12-24+i*6+sway,y-h*(0.13+i*0.22));
+    ctx.closePath(); ctx.fill();
+  });
+}
 
-  { t:"Level 8: Jaring Laut", d:"Pilih 2 pemakan plankton!", bg:"linear-gradient(135deg,#2193b0,#6dd5ed)", b:"⭐⭐ Dasar",
-    s:["Pemakan 1","Pemakan 2"],
-    o:[{e:"🐟",n:"Ikan Kecil"},{e:"🦐",n:"Udang"},{e:"🦈",n:"Hiu"},{e:"🐋",n:"Paus"}],
-    a:["Ikan Kecil","Udang"],
-    f:"Plankton adalah dasar dari hampir semua rantai makanan di laut. Ikan kecil dan udang langsung memakan plankton. Hiu dan paus memakan ikan, bukan plankton langsung." },
+// Map level to background scene
+function getBgScene(lvId) {
+  if(lvId<=3) return 'forest';
+  if(lvId<=5) return 'meadow';
+  if(lvId<=7) return 'savanna';
+  if(lvId<=10) return 'meadow';
+  if(lvId<=13) return 'ocean';
+  if(lvId<=16) return 'ocean';
+  if(lvId<=18) return 'wetland';
+  if(lvId<=20) return 'meadow';
+  if(lvId<=22) return 'wetland';
+  if(lvId<=25) return 'deepSea';
+  if(lvId<=27) return 'volcanic';
+  return 'cosmic';
+}
 
-  { t:"Level 9: Peran Pengurai", d:"Lengkapi: Produsen → Konsumen → ?", bg:"linear-gradient(135deg,#8e2de2,#4a00e0)", b:"⭐⭐ Dasar",
-    s:["Produsen","Herbivora","Karnivora","Pengurai"],
-    o:[{e:"🌿",n:"Daun"},{e:"🐰",n:"Kelinci"},{e:"🦊",n:"Rubah"},{e:"🍄",n:"Jamur"},{e:"☀️",n:"Sinar"}],
-    a:["Daun","Kelinci","Rubah","Jamur"],
-    f:"Pengurai menguraikan bangkai dan bahan organik mati menjadi zat hara sederhana yang dikembalikan ke tanah untuk dimanfaatkan produsen kembali." },
+// ============================================================
+// DATA LEVELS
+// ============================================================
+const LEVELS = [
+  {id:1,title:'Produsen Hutan',cat:'Darat',time:60,hearts:5,
+   instr:'Klik semua <strong>PRODUSEN</strong> (tumbuhan) yang kamu temukan!',
+   targets:['🌳','🌲','🌴','🌾','🌿'],decoys:['🐘','🦁','🐍','🦊','🐰'],minHit:5,
+   tip:'Produsen adalah organisme yang membuat makanannya sendiri melalui <strong>fotosintesis</strong>, seperti tumbuhan dan alga.'},
+  {id:2,title:'Herbivora Savana',cat:'Darat',time:55,hearts:5,
+   instr:'Klik semua <strong>HERBIVORA</strong> (pemakan tumbuhan)!',
+   targets:['🐘','🦒','🐃','🐰','🐑','🦓'],decoys:['🦁','🐆','🦅','🐊','🦈'],minHit:5,
+   tip:'Herbivora adalah <strong>konsumen tingkat 1</strong> yang memakan produsen secara langsung. Mereka menjadi mangsa konsumen tingkat 2.'},
+  {id:3,title:'Karnivora Puncak',cat:'Darat',time:55,hearts:4,
+   instr:'Klik <strong>KARNIVORA PUNCAK</strong> dalam rantai makanan!',
+   targets:['🦁','🐯','🐺','🦅','🐆'],decoys:['🐰','🦒','🌿','🐛','🦋'],minHit:4,
+   tip:'Karnivora puncak adalah predator tertinggi yang tidak memiliki musuh alami. Keberadaannya menjaga keseimbangan populasi mangsa.'},
+  {id:4,title:'Dekomposer Tanah',cat:'Darat',time:50,hearts:4,
+   instr:'Klik <strong>DEKOMPOSER</strong> yang mengurai bahan organik!',
+   targets:['🍄','🐛','🪱','🦠','🐜'],decoys:['🌸','🦋','🐦','🌻','🐿️'],minHit:4,
+   tip:'<strong>Dekomposer</strong> menguraikan sisa organisme mati menjadi mineral yang dikembalikan ke tanah untuk digunakan tumbuhan.'},
+  {id:5,title:'Hutan Hujan Tropis',cat:'Darat',time:50,hearts:4,
+   instr:'Klik makhluk yang hidup di <strong>HUTAN HUJAN TROPIS</strong>!',
+   targets:['🦜','🐒','🌴','🐍','🦎','🐛'],decoys:['🐧','🦭','🐠','🦀','🐪'],minHit:5,
+   tip:'Hutan hujan tropis adalah ekosistem paling kaya biodiversitas di Bumi, menampung lebih dari <strong>50% spesies dunia</strong>.'},
+  {id:6,title:'Simbiosis Mutualisme',cat:'Darat',time:45,hearts:4,
+   instr:'Klik organisme yang terlibat dalam <strong>MUTUALISME</strong>!',
+   targets:['🐝','🦋','🌸','🌺','🌻'],decoys:['🦈','🦁','🐊','🐺','🔥'],minHit:4,
+   tip:'<strong>Mutualisme</strong> adalah simbiosis di mana kedua organisme saling untung. Contoh: lebah mendapat nektar, bunga mendapat penyerbukan.'},
+  {id:7,title:'Adaptasi Gurun',cat:'Darat',time:45,hearts:3,
+   instr:'Klik organisme yang <strong>BERADAPTASI DI GURUN</strong>!',
+   targets:['🌵','🦎','🐪','🦂','🐍'],decoys:['🐟','🦈','🌊','🐧','🦭'],minHit:4,
+   tip:'Organisme gurun beradaptasi dengan menyimpan air (kaktus), aktif malam hari (kalajengking), atau memiliki punuk (unta).'},
+  {id:8,title:'Rantai Makanan Padang',cat:'Darat',time:45,hearts:3,
+   instr:'Klik rantai makanan dari <strong>PRODUSEN ke PUNCAK</strong> berurutan!',
+   targets:['🌾','🐰','🐍','🦅'],decoys:['🦁','🐋','🐠','🌊','🦀'],minHit:4,
+   tip:'Rantai makanan menunjukkan aliran energi. Energi berkurang ~90% di setiap tingkat trofik (piramida energi).'},
+  {id:9,title:'Ekosistem Pegunungan',cat:'Darat',time:40,hearts:3,
+   instr:'Klik makhluk hidup di <strong>EKOSISTEM PEGUNUNGAN</strong>!',
+   targets:['🦅','🐻','🦙','🌲','🐐'],decoys:['🐊','🦈','🌴','🐠','🦀'],minHit:4,
+   tip:'Ekosistem pegunungan memiliki <strong>zonasi altitudinal</strong>: zona vegetasi berubah seiring ketinggian, mirip dengan perubahan dari khatulistiwa ke kutub.'},
+  {id:10,title:'Piramida Ekologi',cat:'Darat',time:40,hearts:3,
+   instr:'Klik organisme di tingkat <strong>ENERGI TERBANYAK</strong> (produsen)!',
+   targets:['🌿','🌾','🍃','🌱','🌲'],decoys:['🦁','🐯','🦅','🐋','🐺'],minHit:4,
+   tip:'Piramida energi menggambarkan penurunan energi ~90% di setiap tingkat. Produsen memiliki energi terbanyak, puncak paling sedikit.'},
 
-  { t:"Level 10: Mengenal Omnivora", d:"Mana yang omnivora?", bg:"linear-gradient(135deg,#a8e063,#56ab2f)", b:"⭐⭐ Dasar",
-    s:["Produsen","Herbivora","Omnivora"],
-    o:[{e:"🌽",n:"Jagung"},{e:"🐛",n:"Ulat"},{e:"🐔",n:"Ayam"},{e:"🦁",n:"Singa"}],
-    a:["Jagung","Ulat","Ayam"],
-    f:"Ayam adalah omnivora: makan biji-bijian, serangga, cacing, dan sisa makanan. Singa adalah karnivora murni. Ulat adalah herbivora. Jagung adalah produsen." },
+  {id:11,title:'Zona Laut Dalam',cat:'Laut',time:45,hearts:4,
+   instr:'Klik organisme <strong>LAUT DALAM</strong> (zona abisal)!',
+   targets:['🦑','🐙','🦐','🐟','🦈'],decoys:['🌴','🐘','🦁','🌵','🐺'],minHit:4,
+   tip:'Zona abisal (>4000m) gelap total, bertekanan tinggi. Penghuninya sering menghasilkan cahaya sendiri: <strong>bioluminesensi</strong>.'},
+  {id:12,title:'Produsen Laut',cat:'Laut',time:42,hearts:4,
+   instr:'Klik <strong>FITOPLANKTON</strong> dan produsen laut lainnya!',
+   targets:['🦠','💧','🌿','🟢','🔵'],decoys:['🦈','🐬','🦑','🐊','🦁'],minHit:3,
+   tip:'<strong>Fitoplankton</strong> menghasilkan sekitar 50% oksigen di Bumi dan menjadi dasar seluruh rantai makanan laut.'},
+  {id:13,title:'Terumbu Karang',cat:'Laut',time:40,hearts:3,
+   instr:'Klik makhluk penghuni <strong>TERUMBU KARANG</strong>!',
+   targets:['🐠','🐟','🦀','🦑','🪸','🐙'],decoys:['🐘','🦁','🌵','🐺','🦅'],minHit:5,
+   tip:'Terumbu karang = "hutan hujan laut". Hanya <1% luas laut, tetapi mendukung <strong>25% biodiversitas laut</strong>.'},
+  {id:14,title:'Predator Laut',cat:'Laut',time:38,hearts:3,
+   instr:'Klik <strong>PREDATOR PUNCAK</strong> ekosistem laut!',
+   targets:['🦈','🐬','🐋','🦭','🦅'],decoys:['🐠','🦐','🦀','🌿','🦠'],minHit:4,
+   tip:'Tanpa predator puncak seperti hiu, populasi mangsa meledak dan merusak keseimbangan. Hiu memangsa hewan sakit/tua.'},
+  {id:15,title:'Siklus Karbon Laut',cat:'Laut',time:38,hearts:3,
+   instr:'Klik organisme yang berperan dalam <strong>SIKLUS KARBON LAUT</strong>!',
+   targets:['🌿','🦠','🐚','🪸','🌊'],decoys:['🔥','🏭','💀','☠️','🪓'],minHit:4,
+   tip:'Laut menyerap ~25% CO₂ yang dihasilkan manusia. Fitoplankton menyerap CO₂ melalui fotosintesis dan menyimpannya di dasar laut saat mati.'},
+  {id:16,title:'Migrasi Laut',cat:'Laut',time:35,hearts:3,
+   instr:'Klik hewan yang melakukan <strong>MIGRASI LAUT</strong> jarak jauh!',
+   targets:['🐋','🦭','🐢','🦈','🐟'],decoys:['🐚','🪸','🌿','🦀','🐡'],minHit:4,
+   tip:'Penyu belimbing bermigrasi >10.000 km menyeberangi Pasifik untuk bertelur di <strong>pantai tempat menetas</strong> dulu!'},
+  {id:17,title:'Hutan Mangrove',cat:'Laut',time:35,hearts:3,
+   instr:'Klik organisme yang hidup di <strong>HUTAN MANGROVE</strong>!',
+   targets:['🦀','🐟','🦅','🌿','🐚'],decoys:['🐧','🦁','🌵','🦊','🐪'],minHit:4,
+   tip:'Mangrove adalah benteng alami tsunami, menyerap karbon 5× lebih banyak dari hutan biasa, dan tempat pemijahan ikan.'},
+  {id:18,title:'Endemik Indonesia',cat:'Laut',time:33,hearts:2,
+   instr:'Klik hanya organisme <strong>ENDEMIK INDONESIA</strong>!',
+   targets:['🦜','🐒','🦎','🐠','🌺'],decoys:['🐧','🐻','🦁','🦬','🐑'],minHit:4,
+   tip:'Indonesia adalah negara <strong>megabiodiversitas</strong>: 17% spesies dunia, termasuk komodo, cenderawasih, dan harimau sumatera.'},
+  {id:19,title:'Ancaman Ekosistem',cat:'Konservasi',time:33,hearts:2,
+   instr:'Klik yang <strong>BUKAN ancaman</strong> terhadap ekosistem!',
+   targets:['🌿','🌊','☀️','🌧️','💧'],decoys:['🏭','🔥','💀','☠️','🪓'],minHit:4,
+   tip:'Ancaman ekosistem: <strong>deforestasi</strong>, polusi, perubahan iklim, spesies invasif, dan pemburuan liar.'},
+  {id:20,title:'Konservasi Alam',cat:'Konservasi',time:33,hearts:2,
+   instr:'Klik upaya yang mendukung <strong>KONSERVASI</strong> alam!',
+   targets:['🌱','♻️','🌿','💧','☀️'],decoys:['🔥','🪓','🏭','💀','☠️'],minHit:4,
+   tip:'Konservasi mencakup perlindungan habitat, penanaman kembali, pengelolaan spesies terancam, dan edukasi lingkungan.'},
 
-  { t:"Level 11: Pengurai Sejati", d:"Pilih 2 pengurai sejati!", bg:"linear-gradient(135deg,#603813,#b29f94)", b:"⭐⭐⭐ Menengah",
-    s:["Pengurai 1","Pengurai 2"],
-    o:[{e:"🍄",n:"Jamur"},{e:"🦠",n:"Bakteri"},{e:"🐛",n:"Ulat"},{e:"🐟",n:"Ikan"}],
-    a:["Jamur","Bakteri"],
-    f:"Jamur dan bakteri menguraikan bahan organik kompleks (bangkai, daun busuk) menjadi senyawa sederhana. Ulat dan ikan bukan pengurai, mereka konsumen." },
+  {id:21,title:'Daur Nitrogen',cat:'Biogeokimia',time:35,hearts:3,moving:true,
+   instr:'Klik organisme yang berperan dalam <strong>DAUR NITROGEN</strong>!',
+   targets:['🦠','🌿','🐛','🌰','🍄'],decoys:['🦁','🐊','🦈','🔥','🌋'],minHit:4,
+   tip:'Bakteri <strong>Rhizobium</strong> di akar kacang-kacangan mengikat nitrogen atmosfer menjadi nitrat yang bisa diserap tumbuhan.'},
+  {id:22,title:'Daur Hidrologi',cat:'Biogeokimia',time:32,hearts:3,moving:true,
+   instr:'Klik komponen <strong>SIKLUS HIDROLOGI</strong>!',
+   targets:['☁️','🌧️','💧','🌊','🌿'],decoys:['🦁','🔥','🏭','☠️','🪓'],minHit:4,
+   tip:'Siklus hidrologi: <strong>evaporasi → kondensasi → presipitasi → infiltrasi/limpasan</strong> — air terus berputar tanpa habis.'},
+  {id:23,title:'Konsumen Primer',cat:'Rantai Makanan',time:30,hearts:2,moving:true,
+   instr:'Klik hewan pada <strong>TINGKAT TROFIK 2</strong> (konsumen primer)!',
+   targets:['🐰','🦗','🐛','🦬','🐑'],decoys:['🦅','🐺','🦁','🌿','🌾'],minHit:4,
+   tip:'Konsumen primer = herbivora yang memakan produsen. Mereka menjadi penghubung energi dari produsen ke konsumen tingkat atas.'},
+  {id:24,title:'Spesies Kunci',cat:'Ekologi',time:30,hearts:2,moving:true,
+   instr:'Klik <strong>SPESIES KUNCI</strong> penjaga keseimbangan ekosistem!',
+   targets:['🐺','🦈','🦁','🐘','🦋'],decoys:['🐛','🦠','🌿','🌾','🍄'],minHit:4,
+   tip:'Spesies kunci punya dampak tak proporsional. Saat serigala dihapus dari Yellowstone, populasi rusa meledak dan menghancurkan vegetasi.'},
+  {id:25,title:'Suksesi Ekologis',cat:'Ekologi',time:28,hearts:2,moving:true,
+   instr:'Klik organisme <strong>PIONER</strong> dalam suksesi primer!',
+   targets:['🌱','🦠','🍄','🌿','🌾'],decoys:['🌳','🦁','🐘','🌴','🌲'],minHit:4,
+   tip:'Suksesi primer dimulai di area tanpa tanah (lava). Dimulai oleh lumut kerak (lichen) yang mengikis batuan menjadi tanah pertama.'},
+  {id:26,title:'Dampak Perubahan Iklim',cat:'Konservasi',time:28,hearts:2,moving:true,
+   instr:'Klik komponen yang menunjukkan <strong>DAMPAK PERUBAHAN IKLIM</strong>!',
+   targets:['❄️','🌡️','🌊','🔥','☁️'],decoys:['🌿','💧','🌱','🦋','🐝'],minHit:4,
+   tip:'Pemanasan global menyebabkan pemutihan terumbu karang, mencairnya es kutub, perubahan musim migrasi, dan meningkatnya kejadian cuaca ekstrem.'},
+  {id:27,title:'Extremophile',cat:'Ekologi',time:26,hearts:2,moving:true,
+   instr:'Klik makhluk yang mampu hidup di <strong>KONDISI EKSTREM</strong>!',
+   targets:['🦠','🪱','🐛','🌿','🦐'],decoys:['🐘','🦁','🌴','🐟','🦅'],minHit:4,
+   tip:'<strong>Tardigrade</strong> bisa bertahan di -272°C, 150°C, radiasi 1000× mematikan, dan vakum luar angkasa — makhluk paling tangguh di Bumi!'},
 
-  { t:"Level 12: Daur Materi", d:"Setelah konsumen mati, siapa yang bekerja?", bg:"linear-gradient(135deg,#134e5e,#71b280)", b:"⭐⭐⭐ Menengah",
-    s:["Pengurai"],
-    o:[{e:"🍄",n:"Jamur"},{e:"☀️",n:"Matahari"},{e:"🌧️",n:"Hujan"}],
-    a:["Jamur"],
-    f:"Tanpa pengurai, bangkai dan sampah organik akan menumpuk dan nutrisi tidak kembali ke ekosistem. Matahari dan hujan bukan pengurai." },
-
-  { t:"Level 13: Pengurai Laut", d:"Susun rantai makanan + pengurai laut!", bg:"linear-gradient(135deg,#2193b0,#6dd5ed)", b:"⭐⭐⭐ Menengah",
-    s:["Produsen","Konsumen","Pengurai"],
-    o:[{e:"🦠",n:"Fitoplankton"},{e:"🐟",n:"Ikan"},{e:"🦠",n:"Bakteri Laut"},{e:"🌊",n:"Ombak"}],
-    a:["Fitoplankton","Ikan","Bakteri Laut"],
-    f:"Bakteri laut menguraikan bangkai di dasar laut menjadi nutrisi yang diserap fitoplankton kembali. Siklus yang sangat efisien!" },
-
-  { t:"Level 14: Siklus Air", d:"Urutkan siklus air dengan benar!", bg:"linear-gradient(135deg,#00c6ff,#0072ff)", b:"⭐⭐⭐ Menengah",
-    s:["Tahap 1","Tahap 2","Tahap 3","Tahap 4"],
-    o:[{e:"☀️",n:"Evaporasi"},{e:"☁️",n:"Kondensasi"},{e:"🌧️",n:"Presipitasi"},{e:"🏞️",n:"Infiltrasi"}],
-    a:["Evaporasi","Kondensasi","Presipitasi","Infiltrasi"],
-    f:"Matahari menguapkan air (Evaporasi) → uap terkumpul jadi awan (Kondensasi) → turun hujan (Presipitasi) → masuk tanah (Infiltrasi). Siklus berulang!" },
-
-  { t:"Level 15: Siklus Karbon", d:"Urutkan proses siklus karbon!", bg:"linear-gradient(135deg,#333333,#dd1818)", b:"⭐⭐⭐ Menengah",
-    s:["Ambil CO₂","Lepas CO₂","Urai CO₂","Hasilkan CO₂"],
-    o:[{e:"🌳",n:"Fotosintesis"},{e:"🐄",n:"Respirasi"},{e:"🍄",n:"Dekomposisi"},{e:"🏭",n:"Pembakaran"}],
-    a:["Fotosintesis","Respirasi","Dekomposisi","Pembakaran"],
-    f:"Tumbuhan ambil CO₂ (fotosintesis), hewan lepas CO₂ (respirasi), pengurai urai bahan mati (dekomposisi), pabrik tambahkan CO₂ (pembakaran bahan bakar fosil)." },
-
-  { t:"Level 16: Siklus Nitrogen", d:"Siapa yang melakukan fiksasi nitrogen?", bg:"linear-gradient(135deg,#8e2de2,#4a00e0)", b:"⭐⭐⭐ Menengah",
-    s:["Bakteri Fiksasi"],
-    o:[{e:"🦠",n:"Rhizobium"},{e:"☀️",n:"Matahari"},{e:"🌧️",n:"Hujan"}],
-    a:["Rhizobium"],
-    f:"Bakteri Rhizobium hidup di bintil akar tanaman kacang-kacangan. Mereka mengubah N₂ di udara menjadi amonia (NH₃) yang bisa diserap tumbuhan sebagai pupuk alami." },
-
-  { t:"Level 17: Penghasil Oksigen", d:"Pilih 2 penghasil O₂ terbesar di bumi!", bg:"linear-gradient(135deg,#00b09b,#96c93d)", b:"⭐⭐⭐ Menengah",
-    s:["Penghasil #1","Penghasil #2"],
-    o:[{e:"🌳",n:"Hutan Amazon"},{e:"🦠",n:"Fitoplankton"},{e:"🐄",n:"Sapi"},{e:"🏭",n:"Pabrik"}],
-    a:["Hutan Amazon","Fitoplankton"],
-    f:"Fitoplankton menghasilkan 50–80% oksigen bumi! Hutan hujan tropis sekitar 20%. Sapi dan pabrik justru menghasilkan CO₂ dan gas rumah kaca." },
-
-  { t:"Level 18: Daur Fosfor", d:"Dari mana fosfor berasal untuk ekosistem?", bg:"linear-gradient(135deg,#f953c6,#b91d73)", b:"⭐⭐⭐ Menengah",
-    s:["Sumber Fosfor"],
-    o:[{e:"🪨",n:"Pelapukan Batuan"},{e:"☁️",n:"Udara"},{e:"☀️",n:"Matahari"}],
-    a:["Pelapukan Batuan"],
-    f:"Fosfor tidak ada di atmosfer (tidak seperti nitrogen atau karbon). Fosfor hanya bisa berasal dari pelapukan batuan fosfat selama ribuan hingga jutaan tahun." },
-
-  { t:"Level 19: Adaptasi Gurun", d:"Pilih hewan yang beradaptasi di gurun! Timer 20 detik!", bg:"linear-gradient(135deg,#f7971e,#ffd200)", b:"⭐⭐⭐ Menengah",
-    s:["Hewan Gurun"],
-    o:[{e:"🐪",n:"Unta"},{e:"🐧",n:"Penguin"},{e:"🐟",n:"Ikan"}],
-    a:["Unta"],
-    f:"Unta punya punuk berisi lemak (bukan air!), bisa menutup lubang hidung saat badai pasir, menghasilkan kencing sangat sedikit, dan tahan suhu 40°C+.",
-    timer:true, time:20 },
-
-  { t:"Level 20: Adaptasi Kutub", d:"Siapa yang hidup di kutub? Timer 20 detik!", bg:"linear-gradient(135deg,#bdc3c7,#2c3e50)", b:"⭐⭐⭐ Menengah",
-    s:["Kutub Utara","Kutub Selatan"],
-    o:[{e:"🐻‍❄️",n:"Beruang Kutub"},{e:"🐧",n:"Penguin"},{e:"🦁",n:"Singa"}],
-    a:["Beruang Kutub","Penguin"],
-    f:"Beruang kutub hanya hidup di Arktik (kutub utara). Penguin hanya di Antartika (kutub selatan). Mereka tidak pernah bertemu di alam liar!",
-    timer:true, time:20 },
-
-  { t:"Level 21: Bioma Hutan Hujan", d:"Pilih 2 ciri khas hutan hujan tropis!", bg:"linear-gradient(135deg,#134e5e,#71b280)", b:"⭐⭐⭐⭐ Sulit",
-    s:["Curah Hujan","Keanekaragaman"],
-    o:[{e:"🌧️",n:"Sangat Tinggi"},{e:"🌵",n:"Sangat Rendah"},{e:"🦋",n:"Sangat Tinggi"},{e:"🏜️",n:"Sangat Rendah"}],
-    a:["Sangat Tinggi","Sangat Tinggi"],
-    f:"Hutan hujan tropis: curah hujan >2000mm/tahun dan memiliki 50% spesies seluruh dunia. Keanekaragaman hayati tertinggi di planet ini!" },
-
-  { t:"Level 22: Bioma Gurun", d:"Pilih 2 ciri khas gurun!", bg:"linear-gradient(135deg,#f7971e,#ffd200)", b:"⭐⭐⭐⭐ Sulit",
-    s:["Curah Hujan","Suhu"],
-    o:[{e:"🌵",n:"<250mm/tahun"},{e:"🌧️",n:">2000mm/tahun"},{e:"🔥",n:"Ekstrem Siang-Malam"},{e:"❄️",n:"Selalu Dingin"}],
-    a:["<250mm/tahun","Ekstrem Siang-Malam"],
-    f:"Gurun bisa mencapai 45°C di siang hari dan -5°C di malam hari! Curah hujan sangat rendah (<250mm/tahun). Tumbuhan punya daun kecil atau duri untuk kurangi penguapan." },
-
-  { t:"Level 23: Bioma Tundra", d:"Pilih 2 ciri khas tundra!", bg:"linear-gradient(135deg,#bdc3c7,#2c3e50)", b:"⭐⭐⭐⭐ Sulit",
-    s:["Vegetasi","Tanah"],
-    o:[{e:"🌳",n:"Tidak Ada Pohon"},{e:"🌲",n:"Hutan Lebat"},{e:"🧊",n:"Permafrost"},{e:"🏜️",n:"Pasir Kering"}],
-    a:["Tidak Ada Pohon","Permafrost"],
-    f:"Tundra: tanah beku permanen (permafrost) yang hanya mencair tipis di musim panas. Tidak ada pohon, hanya lumut, semak kerdil, dan rerumputan." },
-
-  { t:"Level 24: Pencemaran Air", d:"Pilih 2 dampak limbah pabrik ke sungai! Timer 25 detik!", bg:"linear-gradient(135deg,#cb2d3e,#ef473a)", b:"⭐⭐⭐⭐ Sulit",
-    s:["Dampak 1","Dampak 2"],
-    o:[{e:"🐟",n:"Ikan Mati"},{e:"🌿",n:"Alga Bloom"},{e:"🌳",n:"Hutan Lebat"},{e:"🦅",n:"Elang Sehat"}],
-    a:["Ikan Mati","Alga Bloom"],
-    f:"Eutrofikasi: limbah pupuk/industri kaya nitrogen bikin alga meledak populasinya (alga bloom). Alga habiskan oksigen terlarut → ikan mati massal.",
-    timer:true, time:25 },
-
-  { t:"Level 25: Suksesi Sekunder", d:"Setelah kebakaran hutan, urutkan suksesi!", bg:"linear-gradient(135deg,#f12711,#f5af19)", b:"⭐⭐⭐⭐ Sulit",
-    s:["Tahap 1","Tahap 2","Klimaks"],
-    o:[{e:"🌱",n:"Rumput Pioner"},{e:"🌿",n:"Semak"},{e:"🌳",n:"Hutan"},{e:"🏜️",n:"Gurun"}],
-    a:["Rumput Pioner","Semak","Hutan"],
-    f:"Suksesi sekunder: bekas kebakaran → rumput pioner (1-5 tahun) → semak belukar (5-20 tahun) → pohon muda → hutan klimaks (50-100+ tahun)." },
-
-  { t:"Level 26: Pemanasan Global", d:"Pilih 2 penyebab utama pemanasan global!", bg:"linear-gradient(135deg,#ed213a,#93291e)", b:"⭐⭐⭐⭐ Sulit",
-    s:["Penyebab 1","Penyebab 2"],
-    o:[{e:"🏭",n:"CO₂ Industri"},{e:"🚗",n:"Emisi Kendaraan"},{e:"🌳",n:"Reboisasi"},{e:"♻️",n:"Daur Ulang"}],
-    a:["CO₂ Industri","Emisi Kendaraan"],
-    f:"Gas rumah kaca (CO₂, CH₄, N₂O) memerangkap panas matahari di atmosfer. Suhu bumi naik 1.2°C sejak 1880. Reboisasi dan daur ulang justru solusinya." },
-
-  { t:"Level 27: Kepunahan Lebah", d:"Jika lebah punah, pilih 2 dampak! Timer 25 detik!", bg:"linear-gradient(135deg,#000000,#434343)", b:"⭐⭐⭐⭐ Sulit",
-    s:["Dampak 1","Dampak 2"],
-    o:[{e:"🍎",n:"Buah Berkurang 70%"},{e:"🌾",n:"Padi Gagal Panen"},{e:"🐟",n:"Ikan Mati"},{e:"☀️",n:"Matahari Padam"}],
-    a:["Buah Berkurang 70%","Padi Gagal Panen"],
-    f:"Lebah menyerbuki 70% tanaman pangan manusia. Tanpa lebah, buah-buahan dan sayuran akan sangat berkurang. Einstein pernah berkata jika lebah punah, manusia tersisa 4 tahun.",
-    timer:true, time:25 },
-
-  { t:"Level 28: Konservasi In-Situ", d:"Pilih 2 contoh konservasi in-situ!", bg:"linear-gradient(135deg,#11998e,#38ef7d)", b:"⭐⭐⭐⭐⭐ Expert",
-    s:["In-Situ 1","In-Situ 2"],
-    o:[{e:"🏞️",n:"Taman Nasional"},{e:"🦏",n:"Suaka Margasatwa"},{e:"🦁",n:"Kebun Binatang"},{e:"🌱",n:"Bank Benih"}],
-    a:["Taman Nasional","Suaka Margasatwa"],
-    f:"In-situ = konservasi di habitat asli hewan/tumbuhan. Taman Nasional dan Suaka Margasatwa menjaga ekosistem utuh beserta semua spesies di dalamnya." },
-
-  { t:"Level 29: Konservasi Ex-Situ", d:"Pilih 2 contoh konservasi ex-situ!", bg:"linear-gradient(135deg,#8e2de2,#4a00e0)", b:"⭐⭐⭐⭐⭐ Expert",
-    s:["Ex-Situ 1","Ex-Situ 2"],
-    o:[{e:"🦁",n:"Kebun Binatang"},{e:"🌱",n:"Bank Benih"},{e:"🏞️",n:"Cagar Alam"},{e:"🌊",n:"Laut Lindung"}],
-    a:["Kebun Binatang","Bank Benih"],
-    f:"Ex-situ = konservasi di LUAR habitat asli. Kebun binatang dan bank benih digunakan untuk spesies yang habitatnya sudah rusak parah atau terancam punah kritis." },
-
-  { t:"Level 30: FINAL — Selamatkan Bumi!", d:"Pilih 6 komponen ekosistem bumi yang lestari! (Jangan pilih Polusi!)", bg:"linear-gradient(135deg,#00b09b,#96c93d)", b:"⭐⭐⭐⭐⭐ MASTER",
-    s:["Slot 1","Slot 2","Slot 3","Slot 4","Slot 5","Slot 6"],
-    o:[{e:"🌳",n:"Hutan"},{e:"🦠",n:"Plankton"},{e:"🐝",n:"Lebah"},{e:"🐺",n:"Predator"},{e:"🍄",n:"Pengurai"},{e:"♻️",n:"Daur Ulang"},{e:"🏭",n:"Polusi"}],
-    a:"master",
-    f:"Bumi seimbang = Produsen darat (Hutan) + Produsen laut (Plankton) + Penyerbuk (Lebah) + Predator pengontrol populasi + Pengurai daur nutrisi + Aksi bijak manusia (Daur Ulang) — tanpa Polusi!" }
+  {id:28,title:'Omnivora Master',cat:'Rantai Makanan',time:25,hearts:1,moving:true,fast:true,
+   instr:'⚡ CEPAT! Klik hanya <strong>OMNIVORA</strong> dalam 25 detik!',
+   targets:['🐻','🐒','🐗','🦡','🐓'],decoys:['🌿','🦁','🦈','🐛','🌾'],minHit:4,
+   tip:'Omnivora memiliki fleksibilitas diet tertinggi. Kemampuan makan tumbuhan dan hewan membuat mereka paling adaptif terhadap perubahan lingkungan.'},
+  {id:29,title:'Bioakumulasi',cat:'Ekologi',time:22,hearts:1,moving:true,fast:true,
+   instr:'⚡ Klik organisme dengan <strong>BIOAKUMULASI</strong> TERTINGGI!',
+   targets:['🦈','🐋','🦅','🐊','🐬'],decoys:['🦠','🌿','🦐','🐛','🌾'],minHit:4,
+   tip:'<strong>Bioakumulasi DDT</strong> pada elang botak mencapai 10 juta× konsentrasi di air. Predator puncak paling terpapar racun yang menumpuk di rantai makanan.'},
+  {id:30,title:'GRAND MASTER EKOSISTEM',cat:'Master',time:20,hearts:1,moving:true,fast:true,
+   instr:'🔥 TANTANGAN AKHIR! Klik semua <strong>KOMPONEN EKOSISTEM SEIMBANG</strong>!',
+   targets:['🌿','🐛','🦅','🍄','💧','☀️'],decoys:['🔥','🏭','💀','☠️','🪓','🌋'],minHit:5,
+   tip:'Ekosistem seimbang membutuhkan semua komponen: <strong>produsen, konsumen, dekomposer</strong>, dan faktor abiotik (air, cahaya, udara, tanah).'},
 ];
 
-// ===== STATE =====
-let currentLevel = 0;
-let score = 0;
-let totalStars = 0;
-let unlockedLevels = 1;
-let timerInterval = null;
-let timeLeft = 0;
+const CAT_COLORS = {Darat:'#2d8a3e',Laut:'#1565c0',Biogeokimia:'#6a1b9a',
+  'Rantai Makanan':'#558b2f',Ekologi:'#00838f',Konservasi:'#c62828',Master:'#ffd700'};
 
-// ===== LOAD/SAVE =====
-function loadProgress() {
-  try {
-    const saved = localStorage.getItem('ekosistem30_v2');
-    if (saved) {
-      const d = JSON.parse(saved);
-      currentLevel = d.currentLevel || 0;
-      score = d.score || 0;
-      totalStars = d.totalStars || 0;
-      unlockedLevels = d.unlockedLevels || 1;
+// ============================================================
+// STATE
+// ============================================================
+let st = {
+  lvIdx:0, score:0, hearts:5, combo:0, maxCombo:0,
+  timerVal:60, timerMax:60, timerInt:null, items:[],
+  found:0, needed:0, paused:false, active:false,
+  moveRaf:null, bgRaf:null, bgT:0,
+  completed: safeGet('eq_done',{}),
+  scores:     safeGet('eq_scores',{}),
+  stars:      safeGet('eq_stars',{}),
+  totalScore: parseInt(localStorage.getItem('eq_total')||'0'),
+};
+
+function safeGet(k,def){try{return JSON.parse(localStorage.getItem(k)||'null')||def}catch(e){return def}}
+function save(){
+  try{
+    localStorage.setItem('eq_done',JSON.stringify(st.completed));
+    localStorage.setItem('eq_scores',JSON.stringify(st.scores));
+    localStorage.setItem('eq_stars',JSON.stringify(st.stars));
+    localStorage.setItem('eq_total',st.totalScore);
+  }catch(e){}
+}
+
+// ============================================================
+// TITLE FOREST ANIMATION
+// ============================================================
+function buildForest(){
+  const sc = document.getElementById('forest-scene');
+  if(!sc)return;
+  const trees = [
+    {l:'4%',w:50,h:120,delay:0},{l:'14%',w:70,h:145,delay:0.4},
+    {l:'28%',w:42,h:100,delay:0.8},{l:'70%',w:65,h:138,delay:0.6},
+    {l:'82%',w:48,h:110,delay:1.1},{l:'90%',w:55,h:125,delay:0.2}
+  ];
+  trees.forEach(t=>{
+    const d=document.createElement('div'); d.className='tree-svg';
+    d.style.cssText=`left:${t.l};width:${t.w}px;animation-delay:${t.delay}s`;
+    d.innerHTML=makeSVGTree(t.w,t.h); sc.appendChild(d);
+  });
+  for(let i=0;i<12;i++){
+    const f=document.createElement('div'); f.className='firefly';
+    f.style.cssText=`left:${10+Math.random()*80}%;top:${20+Math.random()*60}%;
+      animation-delay:${Math.random()*4}s;animation-duration:${3+Math.random()*3}s;
+      --dx:${(Math.random()-0.5)*80}px;--dy:${(Math.random()-0.5)*60}px`;
+    sc.appendChild(f);
+  }
+}
+function makeSVGTree(w,h){
+  const m=w/2,g=['#1a5c2a','#2d8a3e','#3dac50'];
+  const sl=h*0.08,s1=h*0.42,s2=h*0.65,s3=h*0.85;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    <polygon points="${m},${sl} ${w*.9},${s1} ${w*.1},${s1}" fill="${g[0]}"/>
+    <polygon points="${m},${s1*.55} ${w*.95},${s2} ${w*.05},${s2}" fill="${g[1]}"/>
+    <polygon points="${m},${s2*.7} ${w},${s3} 0,${s3}" fill="${g[2]}"/>
+    <rect x="${m-w*.12}" y="${s3}" width="${w*.24}" height="${h-s3}" fill="#5c3d1a"/>
+  </svg>`;
+}
+
+// ============================================================
+// SCREENS
+// ============================================================
+function showScreen(id){
+  clearInterval(st.timerInt);
+  if(st.moveRaf) cancelAnimationFrame(st.moveRaf);
+  if(st.bgRaf) cancelAnimationFrame(st.bgRaf);
+  st.active=false;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='level-screen') buildGrid();
+}
+
+// ============================================================
+// LEVEL GRID
+// ============================================================
+function buildGrid(){
+  const done=Object.keys(st.completed).length;
+  document.getElementById('done-count').textContent=done;
+  const grid=document.getElementById('level-grid');
+  grid.innerHTML=LEVELS.map(lv=>{
+    const unlocked=lv.id===1||st.completed[lv.id-1];
+    const isDone=st.completed[lv.id];
+    const stars=st.stars[lv.id]||0;
+    let cls='lv-btn ';
+    if(!unlocked) cls+='locked';
+    else if(lv.id<=10) cls+='easy';
+    else if(lv.id<=20) cls+='medium';
+    else if(lv.id<=27) cls+='hard';
+    else cls+='expert';
+    const starStr=isDone?'⭐'.repeat(stars):'';
+    return `<button class="${cls}" onclick="${unlocked?`startLevel(${lv.id-1})`:''}" title="${lv.title}">
+      <span class="lv-num">${lv.id}</span>
+      <span class="lv-star">${starStr||(unlocked?'':' 🔒')}</span>
+    </button>`;
+  }).join('');
+}
+
+// ============================================================
+// BACKGROUND ANIMATION LOOP
+// ============================================================
+function startBgLoop(lvId) {
+  if(st.bgRaf) cancelAnimationFrame(st.bgRaf);
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  const sceneName = getBgScene(lvId);
+  const scene = BG_SCENES[sceneName] || BG_SCENES.forest;
+  
+  function loop() {
+    st.bgT += 0.5;
+    ctx.clearRect(0,0,700,400);
+    scene.draw(ctx, 700, 400, st.bgT);
+    st.bgRaf = requestAnimationFrame(loop);
+  }
+  st.bgRaf = requestAnimationFrame(loop);
+}
+
+// ============================================================
+// START LEVEL
+// ============================================================
+function startLevel(idx){
+  const lv=LEVELS[idx];
+  st.lvIdx=idx; st.score=0; st.hearts=lv.hearts; st.combo=0;
+  st.maxCombo=0; st.timerVal=lv.time; st.timerMax=lv.time;
+  st.found=0; st.needed=lv.minHit; st.paused=false; st.items=[];
+  clearInterval(st.timerInt);
+  if(st.moveRaf) cancelAnimationFrame(st.moveRaf);
+  if(st.bgRaf) cancelAnimationFrame(st.bgRaf);
+
+  showScreen('game-screen');
+
+  document.getElementById('hud-level').textContent=`${lv.id}/30`;
+  document.getElementById('hud-score').textContent='0';
+  document.getElementById('instr-bar').innerHTML=lv.instr;
+  document.getElementById('combo-badge').style.display='none';
+
+  buildHearts(lv);
+  buildLPTrack(idx);
+  refreshTimer();
+  
+  // Start animated background
+  startBgLoop(lv.id);
+  
+  spawnItems(lv);
+
+  // Crosshair
+  const pa=document.getElementById('play-area');
+  let ch=pa.querySelector('.crosshair');
+  if(!ch){
+    ch=document.createElement('div'); ch.className='crosshair';
+    ch.innerHTML=`<svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="13" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="3" fill="rgba(255,255,255,0.9)"/>
+      <line x1="20" y1="0" x2="20" y2="9" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+      <line x1="20" y1="31" x2="20" y2="40" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+      <line x1="0" y1="20" x2="9" y2="20" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+      <line x1="31" y1="20" x2="40" y2="20" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+    </svg>`;
+    pa.appendChild(ch);
+  }
+
+  st.active=true;
+  st.timerInt=setInterval(tickTimer,1000);
+}
+
+function buildHearts(lv){
+  document.getElementById('hearts-row').innerHTML=
+    Array.from({length:lv.hearts},(_,i)=>`<span class="heart" id="h${i}">❤️</span>`).join('');
+}
+function buildLPTrack(cur){
+  document.getElementById('lp-track').innerHTML=
+    LEVELS.map((_,i)=>`<div class="lp-dot${st.completed[i+1]?' done':i===cur?' cur':''}"></div>`).join('');
+}
+
+// ============================================================
+// SPAWN ITEMS — using SVG sprites
+// ============================================================
+function spawnItems(lv){
+  const pa=document.getElementById('play-area');
+  pa.querySelectorAll('.item').forEach(e=>e.remove());
+  st.items=[];
+  const pool=[...lv.targets.map(e=>({e,t:true})),...lv.decoys.map(e=>({e,t:false}))];
+  const count=Math.min(pool.length, 8+((st.lvIdx*0.5)|0));
+  
+  shuffle(pool).slice(0,count).forEach(it=>{
+    const sprite = getSprite(it.e);
+    const el=document.createElement('div');
+    el.className=`item anim-${sprite.anim}`;
+    el.innerHTML = sprite.svg;
+    
+    const scale = 0.7 + Math.random()*0.6;
+    const x=40+Math.random()*560, y=20+Math.random()*320;
+    el.style.cssText=`left:${x}px;top:${y}px;transform:scale(${scale});`;
+    // Random flip for animals facing left
+    if(Math.random()>0.5 && ['🦁','🐯','🐺','🐘','🦒','🐃','🦓','🦅','🐬','🦈','🐋'].includes(it.e)){
+      el.style.transform=`scale(${scale}) scaleX(-1)`;
     }
-  } catch(e) { /* ignore */ }
-}
-function saveProgress() {
-  try {
-    localStorage.setItem('ekosistem30_v2', JSON.stringify({
-      currentLevel, score, totalStars,
-      unlockedLevels: Math.max(unlockedLevels, currentLevel + 2)
-    }));
-  } catch(e) { /* ignore */ }
+    
+    el.addEventListener('click',ev=>onItemClick(ev,it.t,el,it.e));
+    pa.appendChild(el);
+    st.items.push({el,t:it.t,x,y,vx:(Math.random()-0.5)*3,vy:(Math.random()-0.5)*3,e:it.e});
+  });
+  
+  if(lv.moving||lv.id>14) startMovement(lv);
 }
 
-// ===== RENDER LEVEL =====
-function loadLevel() {
-  clearInterval(timerInterval);
-  const lv = levels[currentLevel];
+let RAF=null;
+function startMovement(lv){
+  if(RAF) cancelAnimationFrame(RAF);
+  const spd=lv.fast?3:(lv.id>20?2:1.4);
+  function loop(){
+    if(!st.active){RAF=requestAnimationFrame(loop);return;}
+    if(st.paused){RAF=requestAnimationFrame(loop);return;}
+    st.items.forEach(it=>{
+      if(!it.el.parentNode) return;
+      it.x+=it.vx*spd; it.y+=it.vy*spd;
+      if(it.x<5){it.x=5;it.vx=Math.abs(it.vx);}
+      if(it.x>580){it.x=580;it.vx=-Math.abs(it.vx);}
+      if(it.y<5){it.y=5;it.vy=Math.abs(it.vy);}
+      if(it.y>350){it.y=350;it.vy=-Math.abs(it.vy);}
+      it.el.style.left=it.x+'px';
+      it.el.style.top=it.y+'px';
+      // Flip direction
+      const s=it.el.style;
+      const scale=0.7+((it.e.length)%6)*0.1;
+      if(it.vx<0) s.transform=`scale(${scale})`;
+      else s.transform=`scale(${scale}) scaleX(-1)`;
+    });
+    RAF=requestAnimationFrame(loop);
+  }
+  RAF=requestAnimationFrame(loop);
+  st.moveRaf=RAF;
+}
 
-  document.getElementById('levelText').textContent = `${currentLevel+1}/30`;
-  document.getElementById('progressFill').style.width = `${(currentLevel+1)/30*100}%`;
-  document.getElementById('score').textContent = score;
-  document.getElementById('totalStars').textContent = totalStars;
+// ============================================================
+// CLICK HANDLER
+// ============================================================
+function onItemClick(ev,isTarget,el,emoji){
+  if(!st.active||st.paused) return;
+  ev.stopPropagation();
+  const pa=document.getElementById('play-area');
+  const r=pa.getBoundingClientRect();
+  const px=ev.clientX-r.left, py=ev.clientY-r.top;
 
-  let slotsHtml = lv.s.map((s, i) =>
-    `<div class="slot" data-index="${i}" id="slot-${i}">
-       <span class="slot-label">${s}</span>
-     </div>`
-  ).join('');
+  const sprite = getSprite(emoji);
+  
+  if(isTarget){
+    st.found++; st.combo++;
+    if(st.combo>st.maxCombo) st.maxCombo=st.combo;
+    const pts=10*st.combo;
+    st.score+=pts;
+    document.getElementById('hud-score').textContent=st.score;
+    showComboUI();
+    spawnFX(pa,px,py,'pop',sprite.label||'✓');
+    spawnFX(pa,px,py,'score','+'+pts);
+    el.style.transition='transform 0.3s, opacity 0.3s';
+    el.style.transform='scale(2.5) rotate(20deg)';
+    el.style.opacity='0';
+    setTimeout(()=>{
+      el.remove();
+      st.items=st.items.filter(i=>i.el!==el);
+      if(st.items.filter(i=>i.t).length===0) respawn();
+    },300);
+    if(st.found>=st.needed) setTimeout(()=>endLevel(true),450);
+  } else {
+    st.combo=0;
+    document.getElementById('combo-badge').style.display='none';
+    st.hearts--;
+    updateHearts();
+    spawnFX(pa,px,py,'miss','✗ Salah!');
+    pa.classList.add('fx-shake');
+    setTimeout(()=>pa.classList.remove('fx-shake'),300);
+    if(st.hearts<=0) setTimeout(()=>endLevel(false),450);
+  }
+}
 
-  let orgsHtml = lv.o.map((o, i) =>
-    `<div class="organism" draggable="true" data-name="${o.n}" data-index="${i}" id="org-${i}">
-       <div class="organism-emoji">${o.e}</div>
-       <div class="organism-name">${o.n}</div>
-     </div>`
-  ).join('');
+function respawn(){
+  const lv=LEVELS[st.lvIdx];
+  const pa=document.getElementById('play-area');
+  const lv_targets = shuffle([...lv.targets]).slice(0,3);
+  lv_targets.forEach(e=>{
+    const sprite=getSprite(e);
+    const el=document.createElement('div');
+    el.className=`item anim-${sprite.anim}`;
+    el.innerHTML=sprite.svg;
+    const scale=0.7+Math.random()*0.6;
+    const x=40+Math.random()*560, y=20+Math.random()*320;
+    el.style.cssText=`left:${x}px;top:${y}px;transform:scale(${scale})`;
+    el.addEventListener('click',ev=>onItemClick(ev,true,el,e));
+    pa.appendChild(el);
+    st.items.push({el,t:true,x,y,vx:(Math.random()-0.5)*3,vy:(Math.random()-0.5)*3,e});
+  });
+}
 
-  document.getElementById('gameArea').innerHTML = `
-    <div class="level-title">${lv.t}</div>
-    <div class="level-desc">${lv.d}</div>
-    <div class="ecosystem-bg" style="background:${lv.bg}">
-      <div class="badge">${lv.b}</div>
-      <div class="timer" id="timerEl"></div>
-      <div class="slots" id="slots">${slotsHtml}</div>
-    </div>
-    <div class="organisms" id="organisms">${orgsHtml}</div>
-    <div class="controls">
-      <button class="btn btn-check" onclick="checkAnswer()">✅ Cek Jawaban</button>
-      <button class="btn btn-reset" onclick="resetLevel()">🔄 Ulang</button>
-      <button class="btn btn-help" onclick="showHelp()">💡 Bantuan</button>
+// ============================================================
+// FX
+// ============================================================
+function spawnFX(parent,x,y,type,text){
+  const el=document.createElement('div');
+  el.className=`fx fx-${type}`; el.textContent=text;
+  el.style.left=x+'px'; el.style.top=y+'px';
+  parent.appendChild(el);
+  setTimeout(()=>el.remove(),type==='score'?800:600);
+}
+function showComboUI(){
+  const b=document.getElementById('combo-badge');
+  if(st.combo>=2){
+    b.style.display='block';
+    document.getElementById('combo-num').textContent='x'+st.combo;
+    b.style.transform='scale(1.3)';
+    setTimeout(()=>b.style.transform='scale(1)',200);
+  } else { b.style.display='none'; }
+}
+function updateHearts(){
+  const lv=LEVELS[st.lvIdx];
+  for(let i=0;i<lv.hearts;i++){
+    const h=document.getElementById('h'+i);
+    if(h) h.className='heart'+(i>=st.hearts?' lost':'');
+  }
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function tickTimer(){
+  if(st.paused) return;
+  st.timerVal--;
+  refreshTimer();
+  if(st.timerVal<=0) endLevel(st.found>=st.needed);
+}
+function refreshTimer(){
+  const pct=(st.timerVal/st.timerMax)*100;
+  document.getElementById('hud-timer').textContent=st.timerVal;
+  const f=document.getElementById('timer-fill');
+  f.style.width=pct+'%';
+  f.style.background=pct<25?'#f44336':pct<50?'#ffc107':'#7dff6e';
+}
+
+// ============================================================
+// PAUSE / RESUME
+// ============================================================
+function pauseGame(){st.paused=true;document.getElementById('pause-over').classList.add('show')}
+function resumeGame(){st.paused=false;document.getElementById('pause-over').classList.remove('show')}
+
+// ============================================================
+// END LEVEL
+// ============================================================
+function endLevel(success){
+  clearInterval(st.timerInt);
+  st.active=false;
+  if(RAF) cancelAnimationFrame(RAF);
+  if(st.bgRaf) cancelAnimationFrame(st.bgRaf);
+  const lv=LEVELS[st.lvIdx];
+  const stars=success?(st.hearts===lv.hearts?3:st.hearts>0?2:1):0;
+  if(success){
+    st.completed[lv.id]=true;
+    st.scores[lv.id]=Math.max(st.scores[lv.id]||0,st.score);
+    st.stars[lv.id]=Math.max(st.stars[lv.id]||0,stars);
+    st.totalScore+=st.score;
+    save();
+  }
+  showScreen('result-screen');
+  const emoji=success?(stars===3?'🌟':'⭐'):'😿';
+  document.getElementById('res-emoji').textContent=emoji;
+  document.getElementById('res-title').textContent=success?(stars===3?'Luar Biasa!':'Level Selesai!'):'Coba Lagi!';
+  document.getElementById('res-title').style.color=success?'var(--green-glow)':'#f44336';
+  document.getElementById('res-stars').innerHTML=[1,2,3].map(s=>
+    `<span class="star-i" style="animation-delay:${s*0.2}s">${s<=stars?'⭐':'☆'}</span>`).join('');
+  document.getElementById('res-stats').innerHTML=`
+    <div class="stat-box"><div class="stat-val">${st.score}</div><div class="stat-lab">Skor</div></div>
+    <div class="stat-box"><div class="stat-val">${st.found}/${lv.targets.length}</div><div class="stat-lab">Target</div></div>
+    <div class="stat-box"><div class="stat-val">${st.maxCombo}x</div><div class="stat-lab">Max Combo</div></div>`;
+  document.getElementById('eco-fact').innerHTML=`<strong>💡 Fakta Ekosistem:</strong><br>${lv.tip}`;
+  const nb=document.getElementById('next-btn');
+  if(!success){nb.textContent='Coba Lagi';nb.onclick=()=>startLevel(st.lvIdx);}
+  else if(st.lvIdx<LEVELS.length-1){nb.textContent='Berikutnya ▶';nb.onclick=nextLevel;}
+  else{nb.textContent='🏆 Hasil Akhir';nb.onclick=showFinalResult;}
+}
+function nextLevel(){
+  if(st.lvIdx<LEVELS.length-1) startLevel(st.lvIdx+1);
+  else showFinalResult();
+}
+
+// ============================================================
+// FINAL RESULT
+// ============================================================
+function showFinalResult(){
+  showScreen('final-screen');
+  const done=Object.keys(st.completed).length;
+  const pct=(done/30*100)|0;
+  const totalStars=Object.values(st.stars).reduce((a,b)=>a+b,0);
+  const grade=pct>=90?'A+':pct>=80?'A':pct>=70?'B':pct>=60?'C':pct>=40?'D':'F';
+  document.getElementById('final-grade').textContent=grade;
+  document.getElementById('fp-text').textContent=`${done}/30`;
+  setTimeout(()=>document.getElementById('fp-bar').style.width=pct+'%',100);
+  document.getElementById('final-stats').innerHTML=`
+    <div class="stat-box"><div class="stat-val">${done}/30</div><div class="stat-lab">Level Selesai</div></div>
+    <div class="stat-box"><div class="stat-val">${totalStars}/90</div><div class="stat-lab">Total Bintang</div></div>
+    <div class="stat-box"><div class="stat-val">${st.totalScore.toLocaleString()}</div><div class="stat-lab">Total Skor</div></div>`;
+
+  const cats=['Darat','Laut','Biogeokimia','Rantai Makanan','Ekologi','Konservasi','Master'];
+  document.getElementById('cat-prog').innerHTML=cats.map(cat=>{
+    const lvs=LEVELS.filter(l=>l.cat===cat);
+    const d=lvs.filter(l=>st.completed[l.id]).length;
+    const p=lvs.length>0?(d/lvs.length*100|0):0;
+    const col=CAT_COLORS[cat]||'#2d8a3e';
+    return `<div class="cat-row">
+      <div class="cat-row-label"><span>${cat}</span><span>${d}/${lvs.length}</span></div>
+      <div class="prog-track"><div class="cat-prog-fill" style="width:0%;background:${col}" data-w="${p}"></div></div>
     </div>`;
+  }).join('');
+  setTimeout(()=>document.querySelectorAll('.cat-prog-fill').forEach(e=>{
+    e.style.width=e.dataset.w+'%';
+  }),150);
 
-  setupInteractions();
-  if (lv.timer) startTimer(lv.time || 25);
+  const achs=[
+    {icon:'🌱',t:'Pemula Ekologi',d:'Selesaikan level 1',u:!!st.completed[1]},
+    {icon:'🌊',t:'Penjelajah Laut',d:'Selesaikan level 11',u:!!st.completed[11]},
+    {icon:'💥',t:'Combo Master',d:'Capai skor >500',u:st.totalScore>500},
+    {icon:'⭐',t:'Kolektor Bintang',d:'Kumpulkan 30 bintang',u:totalStars>=30},
+    {icon:'🏆',t:'Master Ekosistem',d:'Selesaikan semua 30 level',u:done===30},
+    {icon:'🌿',t:'Ahli Konservasi',d:'Selesaikan level Konservasi',u:!!st.completed[19]&&!!st.completed[20]},
+    {icon:'🦠',t:'Ahli Biogeokimia',d:'Selesaikan siklus nutrisi',u:!!st.completed[21]&&!!st.completed[22]},
+    {icon:'💎',t:'Perfect Run',d:'3 bintang di 10 level',u:Object.values(st.stars).filter(s=>s===3).length>=10},
+  ];
+  document.getElementById('ach-grid').innerHTML=achs.map(a=>`
+    <div class="ach-card ${a.u?'unlocked':''}">
+      <span class="ach-icon">${a.icon}</span>
+      <div><div class="ach-text">${a.t}</div><div class="ach-desc">${a.d}</div></div>
+    </div>`).join('');
 }
 
-// ===== DRAG & DROP + TOUCH =====
-function setupInteractions() {
-  const organisms = document.querySelectorAll('.organism');
-  const slots = document.querySelectorAll('.slot');
-
-  // Desktop drag
-  organisms.forEach(org => {
-    org.addEventListener('dragstart', e => {
-      if (org.classList.contains('used')) { e.preventDefault(); return; }
-      e.dataTransfer.setData('text/plain', org.dataset.index);
-      setTimeout(() => org.classList.add('dragging'), 0);
-    });
-    org.addEventListener('dragend', () => org.classList.remove('dragging'));
-  });
-
-  slots.forEach(slot => {
-    slot.addEventListener('dragover', e => {
-      e.preventDefault();
-      slot.classList.add('drag-over');
-    });
-    slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
-    slot.addEventListener('drop', e => {
-      e.preventDefault();
-      slot.classList.remove('drag-over');
-      if (slot.querySelector('.organism')) return; // slot already filled
-      const idx = e.dataTransfer.getData('text/plain');
-      const org = document.getElementById(`org-${idx}`);
-      if (!org || org.classList.contains('used')) return;
-      placeOrganism(org, slot);
-    });
-  });
-
-  // Touch support
-  let touchOrg = null, touchClone = null;
-  organisms.forEach(org => {
-    org.addEventListener('touchstart', e => {
-      if (org.classList.contains('used')) return;
-      touchOrg = org;
-      const t = e.touches[0];
-      touchClone = org.cloneNode(true);
-      touchClone.style.cssText = `position:fixed;top:${t.clientY-40}px;left:${t.clientX-40}px;width:80px;height:80px;opacity:0.8;pointer-events:none;z-index:9999;border-radius:14px;`;
-      document.body.appendChild(touchClone);
-      org.style.opacity = '0.4';
-    }, {passive:true});
-
-    org.addEventListener('touchmove', e => {
-      e.preventDefault();
-      if (!touchClone) return;
-      const t = e.touches[0];
-      touchClone.style.left = `${t.clientX-40}px`;
-      touchClone.style.top = `${t.clientY-40}px`;
-    }, {passive:false});
-
-    org.addEventListener('touchend', e => {
-      if (!touchOrg || !touchClone) return;
-      const t = e.changedTouches[0];
-      touchClone.remove(); touchClone = null;
-      touchOrg.style.opacity = '';
-      const el = document.elementFromPoint(t.clientX, t.clientY);
-      const targetSlot = el?.closest('.slot');
-      if (targetSlot && !targetSlot.querySelector('.organism')) {
-        placeOrganism(touchOrg, targetSlot);
-      }
-      touchOrg = null;
-    });
-  });
-}
-
-function placeOrganism(org, slot) {
-  // Remove from previous slot if any
-  const prevSlot = org.parentElement;
-  if (prevSlot && prevSlot.classList.contains('slot')) {
-    prevSlot.classList.remove('filled');
-    document.getElementById('organisms').appendChild(org);
+// ============================================================
+// MOUSE TRACKING
+// ============================================================
+document.getElementById('play-area').addEventListener('mousemove',e=>{
+  const pa=document.getElementById('play-area');
+  const r=pa.getBoundingClientRect();
+  const ch=pa.querySelector('.crosshair');
+  if(ch){ch.style.left=(e.clientX-r.left)+'px';ch.style.top=(e.clientY-r.top)+'px';}
+});
+document.getElementById('play-area').addEventListener('mouseleave',()=>{
+  const ch=document.getElementById('play-area').querySelector('.crosshair');
+  if(ch){ch.style.left='-100px';}
+});
+document.getElementById('play-area').addEventListener('click',e=>{
+  if(e.target===document.getElementById('bg-canvas')||e.target.id==='play-area'){
+    if(!st.active||st.paused) return;
+    st.combo=0;
+    document.getElementById('combo-badge').style.display='none';
+    const r=e.currentTarget.getBoundingClientRect();
+    spawnFX(document.getElementById('play-area'),e.clientX-r.left,e.clientY-r.top,'miss','miss!');
   }
+});
 
-  slot.appendChild(org);
-  slot.classList.add('filled');
-  org.classList.add('used');
-  playDrop();
-}
+// ============================================================
+// UTILS
+// ============================================================
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
 
-// ===== TIMER =====
-function startTimer(seconds) {
-  timeLeft = seconds;
-  const el = document.getElementById('timerEl');
-  el.style.display = 'block';
-  el.textContent = `⏱ ${timeLeft}s`;
-  timerInterval = setInterval(() => {
-    timeLeft--;
-    el.textContent = `⏱ ${timeLeft}s`;
-    if (timeLeft <= 5) el.classList.add('warning');
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      timeUp();
-    }
-  }, 1000);
-}
-
-function timeUp() {
-  const lv = levels[currentLevel];
-  showModal(false, lv.f, true);
-}
-
-// ===== CHECK ANSWER =====
-function checkAnswer() {
-  clearInterval(timerInterval);
-  const lv = levels[currentLevel];
-  const slots = document.querySelectorAll('.slot');
-  let allFilled = true;
-
-  // Check all slots filled
-  slots.forEach(s => { if (!s.querySelector('.organism')) allFilled = false; });
-  if (!allFilled) {
-    showNotif('⚠️ Isi semua slot terlebih dahulu!');
-    return;
-  }
-
-  if (lv.a === "master") {
-    // Level 30 special check
-    const placed = Array.from(slots).map(s => s.querySelector('.organism')?.dataset.name).filter(Boolean);
-    const hasHutan = placed.includes("Hutan");
-    const hasPlankton = placed.includes("Plankton");
-    const hasLebah = placed.includes("Lebah");
-    const hasPredator = placed.includes("Predator");
-    const hasPengurai = placed.includes("Pengurai");
-    const hasDaurUlang = placed.includes("Daur Ulang");
-    const hasPolusi = placed.includes("Polusi");
-
-    if (hasHutan && hasPlankton && hasLebah && hasPredator && hasPengurai && hasDaurUlang && !hasPolusi) {
-      markAllCorrect(slots);
-      addScore(300);
-      setTimeout(() => showModal(true, lv.f), 600);
-    } else {
-      let missing = [];
-      if (!hasHutan) missing.push("🌳 Hutan");
-      if (!hasPlankton) missing.push("🦠 Plankton");
-      if (!hasLebah) missing.push("🐝 Lebah");
-      if (!hasPredator) missing.push("🐺 Predator");
-      if (!hasPengurai) missing.push("🍄 Pengurai");
-      if (!hasDaurUlang) missing.push("♻️ Daur Ulang");
-      if (hasPolusi) missing.push("❌ Jangan pilih Polusi!");
-      showModal(false, "Ekosistem belum seimbang! " + (missing.length ? "Perlu: " + missing.join(", ") : ""), false);
-    }
-    return;
-  }
-
-  // Normal answer check
-  let correctCount = 0;
-  slots.forEach((slot, i) => {
-    const org = slot.querySelector('.organism');
-    if (!org) return;
-    const name = org.dataset.name;
-    if (name === lv.a[i]) {
-      slot.classList.add('correct');
-      correctCount++;
-    } else {
-      slot.classList.add('wrong');
-    }
-  });
-
-  const total = lv.s.length;
-  if (correctCount === total) {
-    addScore(100 + total * 10);
-    setTimeout(() => showModal(true, lv.f), 600);
-  } else {
-    setTimeout(() => showModal(false, lv.f), 500);
-  }
-}
-
-function markAllCorrect(slots) {
-  slots.forEach(s => s.classList.add('correct'));
-}
-
-function addScore(pts) {
-  score += pts;
-  totalStars++;
-  document.getElementById('score').textContent = score;
-  document.getElementById('totalStars').textContent = totalStars;
-  showScorePop(`+${pts}`);
-  if (score > 0 && totalStars % 5 === 0) launchConfetti();
-}
-
-// ===== MODAL =====
-function showModal(success, fact, timedOut = false) {
-  const lv = levels[currentLevel];
-  const isLast = currentLevel === levels.length - 1;
-  const modal = document.getElementById('modal');
-  const content = document.getElementById('modalContent');
-
-  if (success) {
-    unlockedLevels = Math.max(unlockedLevels, currentLevel + 2);
-    saveProgress();
-    launchConfetti();
-    content.innerHTML = `
-      <div style="font-size:4rem">${isLast ? '🏆' : '🎉'}</div>
-      <h2 style="color:#27ae60">${isLast ? 'SELAMAT! KAMU MASTER EKOSISTEM!' : 'Luar Biasa! Benar Semua!'}</h2>
-      <div class="stars">⭐⭐⭐</div>
-      <div class="fact-box">${fact}</div>
-      ${isLast
-        ? `<button class="modal-btn modal-btn-next" onclick="restartGame()">🔄 Main Ulang dari Awal</button>`
-        : `<button class="modal-btn modal-btn-next" onclick="nextLevel()">▶ Level Berikutnya</button>`
-      }
-      <button class="modal-btn modal-btn-close" onclick="closeModal()">✕ Tutup</button>`;
-  } else {
-    content.innerHTML = `
-      <div style="font-size:3.5rem">${timedOut ? '⏰' : '🤔'}</div>
-      <h2 style="color:#e74c3c">${timedOut ? 'Waktu Habis!' : 'Belum Tepat!'}</h2>
-      <p style="color:#555;margin:8px 0;font-weight:600">${timedOut ? 'Kamu kehabisan waktu. Coba lagi!' : 'Ada yang kurang tepat. Jangan menyerah!'}</p>
-      <div class="fact-box">${fact}</div>
-      <button class="modal-btn modal-btn-retry" onclick="retryLevel()">🔄 Coba Lagi</button>
-      <button class="modal-btn modal-btn-close" onclick="closeModal()">✕ Tutup</button>`;
-  }
-
-  modal.classList.add('show');
-}
-
-function closeModal() {
-  document.getElementById('modal').classList.remove('show');
-}
-function nextLevel() {
-  closeModal();
-  if (currentLevel < levels.length - 1) { currentLevel++; loadLevel(); }
-}
-function retryLevel() { closeModal(); resetLevel(); }
-function restartGame() {
-  closeModal();
-  currentLevel = 0;
-  score = 0;
-  totalStars = 0;
-  unlockedLevels = 1;
-  saveProgress();
-  loadLevel();
-}
-
-// ===== LEVEL SELECT =====
-function showLevelSelect() {
-  const modal = document.getElementById('modal');
-  const content = document.getElementById('modalContent');
-  let btns = '';
-  for (let i = 0; i < 30; i++) {
-    const isUnlocked = i < unlockedLevels;
-    const isCurrent = i === currentLevel;
-    let cls = isCurrent ? 'current' : (isUnlocked ? 'unlocked' : 'locked');
-    btns += `<button class="level-btn ${cls}" onclick="${isUnlocked ? `goToLevel(${i})` : ''}">${i+1}</button>`;
-  }
-  content.innerHTML = `
-    <h2 style="font-family:'Baloo 2',cursive;color:#2d5016">📋 Pilih Level</h2>
-    <p style="color:#555;margin:8px 0 16px;font-weight:600">Level terbuka: ${unlockedLevels}/30</p>
-    <div class="level-grid">${btns}</div>
-    <div style="margin-top:12px;font-size:0.82rem;color:#888">
-      🟢 Terbuka &nbsp; 🟡 Level Aktif &nbsp; ⬜ Terkunci
-    </div>
-    <button class="modal-btn modal-btn-close" style="margin-top:16px" onclick="closeModal()">✕ Tutup</button>`;
-  modal.classList.add('show');
-}
-
-function goToLevel(i) {
-  closeModal();
-  currentLevel = i;
-  loadLevel();
-}
-
-// ===== HELP =====
-function showHelp() {
-  const lv = levels[currentLevel];
-  const modal = document.getElementById('modal');
-  const content = document.getElementById('modalContent');
-  content.innerHTML = `
-    <div style="font-size:3rem">💡</div>
-    <h2 style="color:#2980b9">Bantuan</h2>
-    <div class="fact-box">${lv.f}</div>
-    <p style="color:#666;font-size:0.9rem;margin-top:10px">Drag (seret) kartu organisme ke kotak slot yang sesuai!</p>
-    <button class="modal-btn modal-btn-close" onclick="closeModal()">✕ Mengerti!</button>`;
-  modal.classList.add('show');
-}
-
-// ===== RESET =====
-function resetLevel() {
-  clearInterval(timerInterval);
-  loadLevel();
-}
-
-// ===== SOUND (Web Audio API) =====
-function playDrop() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.frequency.setValueAtTime(600, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.1);
-    gain.gain.setValueAtTime(0.3, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
-    osc.start(); osc.stop(ctx.currentTime + 0.2);
-  } catch(e) {}
-}
-
-// ===== SCORE POP =====
-function showScorePop(txt) {
-  const el = document.createElement('div');
-  el.className = 'score-pop';
-  el.textContent = txt;
-  el.style.cssText = `left:${Math.random()*60+20}%;top:${Math.random()*30+30}%`;
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1300);
-}
-
-// ===== CONFETTI =====
-function launchConfetti() {
-  const colors = ['#ffd700','#ff6b6b','#51cf66','#74c0fc','#f783ac','#ff922b','#20c997'];
-  for (let i = 0; i < 60; i++) {
-    setTimeout(() => {
-      const el = document.createElement('div');
-      el.className = 'confetti-piece';
-      el.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};
-        width:${Math.random()*14+6}px;height:${Math.random()*14+6}px;
-        animation-duration:${Math.random()*2+1.5}s;animation-delay:${Math.random()*0.5}s;
-        border-radius:${Math.random()>0.5?'50%':'2px'}`;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
-    }, i * 30);
-  }
-}
-
-// ===== NOTIFICATION =====
-function showNotif(msg) {
-  const el = document.createElement('div');
-  el.style.cssText = `position:fixed;top:20px;left:50%;transform:translateX(-50%);
-    background:#333;color:white;padding:12px 24px;border-radius:12px;
-    font-weight:800;z-index:9999;font-family:'Nunito',sans-serif;
-    box-shadow:0 6px 20px rgba(0,0,0,0.3);animation:popIn 0.3s ease`;
-  el.textContent = msg;
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 2500);
-}
-
-// ===== INIT =====
-loadProgress();
-loadLevel();
+// INIT
+buildForest();
+buildGrid();
 </script>
 </body>
 </html>
