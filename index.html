@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 Game Ekosistem Alam 30 Level</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 15px;
+    overflow-x: hidden;
+  }
+  .game-container {
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    max-width: 1100px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    color: white;
+    padding: 20px 24px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 10%;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.9rem;
+    text-align: center;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: relative; z-index: 1;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: relative; z-index: 1;
+  }
+  .level-selector {
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.7);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .level-selector:hover { background: rgba(255,255,255,0.38); transform: scale(1.04); }
+  .progress-bar {
+    height: 14px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 7px;
+    overflow: hidden;
+    margin-top: 14px;
+    position: relative; z-index: 1;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+    background-size: 200% 100%;
+    width: 3.33%;
+    transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    animation: shimmer 2s linear infinite;
+    border-radius: 7px;
+  }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+  .stats-row {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    position: relative; z-index: 1;
+  }
+  .stats-row span { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; }
+
+  /* GAME AREA */
+  .game-area { padding: 30px 28px; min-height: 560px; }
+  .level-title {
+    text-align: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.5rem;
+    color: #1a3c2a;
+    margin-bottom: 6px;
+    font-weight: 800;
+  }
+  .level-desc { text-align: center; color: #555; margin-bottom: 22px; font-size: 1rem; font-weight: 600; }
+
+  /* ECOSYSTEM BG */
+  .ecosystem-bg {
+    border-radius: 20px;
+    padding: 28px 20px 40px;
+    margin-bottom: 22px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  }
+  .badge {
+    position: absolute; top: 14px; left: 14px;
+    background: rgba(0,0,0,0.55);
+    color: white; padding: 5px 14px;
+    border-radius: 20px; font-size: 0.8rem; font-weight: 800;
+    backdrop-filter: blur(4px);
+  }
+  .timer {
+    position: absolute; top: 14px; right: 14px;
+    background: #e74c3c;
+    color: white; padding: 7px 18px;
+    border-radius: 20px; font-weight: 900;
+    font-size: 1.1rem;
+    display: none;
+    box-shadow: 0 4px 12px rgba(231,76,60,0.4);
+    animation: pulse-red 1s ease infinite;
+  }
+  @keyframes pulse-red { 0%,100%{box-shadow:0 4px 12px rgba(231,76,60,0.4)} 50%{box-shadow:0 4px 20px rgba(231,76,60,0.8)} }
+  .timer.warning { background: #c0392b; animation: shake 0.3s ease infinite; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
+
+  /* SLOTS */
+  .slots { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 10px; }
+  .slot {
+    width: 105px; height: 105px;
+    border: 3px dashed rgba(255,255,255,0.7);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.85);
+    transition: all 0.3s;
+    position: relative;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .slot:hover { border-color: #27ae60; transform: scale(1.04); }
+  .slot.drag-over { border-color: #ffd700; background: rgba(255,215,0,0.2); transform: scale(1.06); }
+  .slot.filled { border-style: solid; border-color: #27ae60; }
+  .slot.correct { border-color: #2ecc71; background: #d5f4e6; box-shadow: 0 4px 16px rgba(46,204,113,0.4); }
+  .slot.wrong { border-color: #e74c3c; background: #fadbd8; box-shadow: 0 4px 16px rgba(231,76,60,0.4); }
+  .slot-label {
+    position: absolute; bottom: -24px;
+    font-size: 0.68rem; color: rgba(255,255,255,0.95);
+    text-align: center; width: 100%; font-weight: 800;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* ORGANISMS */
+  .organisms { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 22px; }
+  .organism {
+    width: 85px; height: 85px;
+    background: white;
+    border: 3px solid #27ae60;
+    border-radius: 14px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: grab;
+    transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    user-select: none;
+  }
+  .organism:hover {
+    transform: translateY(-7px) scale(1.1);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+    border-color: #1abc9c;
+  }
+  .organism:active { cursor: grabbing; transform: scale(0.95); }
+  .organism.dragging { opacity: 0.5; transform: scale(0.9); }
+  .organism.used { opacity: 0.35; cursor: not-allowed; pointer-events: none; filter: grayscale(0.5); }
+  .organism-emoji { font-size: 2.3rem; }
+  .organism-name { font-size: 0.63rem; margin-top: 4px; color: #1a3c2a; text-align: center; font-weight: 800; padding: 0 3px; line-height: 1.2; }
+
+  /* BUTTONS */
+  .controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .btn {
+    padding: 13px 26px; border: none; border-radius: 14px;
+    font-size: 1rem; font-weight: 800;
+    cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.2);
+    font-family: 'Nunito', sans-serif;
+    position: relative; overflow: hidden;
+  }
+  .btn::after {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: left 0.4s;
+  }
+  .btn:hover::after { left: 100%; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+  .btn:active { transform: translateY(0); }
+  .btn-check { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; }
+  .btn-reset { background: linear-gradient(135deg, #e67e22, #f39c12); color: white; }
+  .btn-help { background: linear-gradient(135deg, #2980b9, #3498db); color: white; }
+
+  /* MODAL */
+  .modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none; align-items: center; justify-content: center;
+    z-index: 1000; padding: 20px;
+    backdrop-filter: blur(6px);
+  }
+  .modal.show { display: flex; }
+  .modal-content {
+    background: white; padding: 36px 30px;
+    border-radius: 24px;
+    max-width: 680px; width: 100%;
+    text-align: center;
+    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    max-height: 90vh; overflow-y: auto;
+    position: relative;
+  }
+  @keyframes popIn { from{transform:scale(0.6);opacity:0} to{transform:scale(1);opacity:1} }
+  .modal-content h2 { font-family: 'Baloo 2', cursive; font-size: 1.8rem; margin-bottom: 8px; }
+  .stars { font-size: 3.2rem; margin: 12px 0; letter-spacing: 6px; }
+  .fact-box {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border-left: 5px solid #27ae60;
+    padding: 16px; margin: 16px 0;
+    border-radius: 12px; text-align: left;
+    font-weight: 600; line-height: 1.6; color: #1a3c2a;
+  }
+  .fact-box::before { content: '💡 '; }
+  .modal-btn {
+    display: inline-block; margin: 6px;
+    padding: 13px 28px; border: none;
+    border-radius: 14px; font-size: 1rem; font-weight: 800;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+  .modal-btn-next { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; }
+  .modal-btn-retry { background: linear-gradient(135deg, #e74c3c, #ec7063); color: white; }
+  .modal-btn-close { background: linear-gradient(135deg, #95a5a6, #bdc3c7); color: white; }
+
+  /* LEVEL SELECT */
+  .level-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 20px 0; }
+  .level-btn {
+    aspect-ratio: 1; border: 3px solid #ddd; border-radius: 12px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.1rem;
+    transition: all 0.2s; font-family: 'Nunito', sans-serif;
+  }
+  .level-btn.unlocked { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; border-color: #27ae60; }
+  .level-btn.unlocked:hover { transform: scale(1.1); box-shadow: 0 6px 16px rgba(39,174,96,0.4); }
+  .level-btn.current { background: linear-gradient(135deg, #f39c12, #f1c40f); color: white; border-color: #f39c12; transform: scale(1.12); box-shadow: 0 6px 16px rgba(243,156,18,0.5); }
+  .level-btn.locked { background: #ecf0f1; color: #bdc3c7; cursor: not-allowed; }
+
+  /* SCORE ANIMATION */
+  .score-pop {
+    position: fixed; font-size: 2rem; font-weight: 900; pointer-events: none; z-index: 9999;
+    color: #ffd700; text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    animation: floatUp 1.2s ease forwards;
+    font-family: 'Baloo 2', cursive;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-100px) scale(1.3); opacity: 0; }
+  }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed; width: 12px; height: 12px;
+    pointer-events: none; z-index: 9998;
+    animation: confettiFall linear forwards;
+    border-radius: 2px;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* FOOTER */
+  .game-footer {
+    text-align: center; padding: 14px;
+    background: #f8f9fa; border-top: 1px solid #e9ecef;
+    color: #6c757d; font-size: 0.82rem; font-weight: 600;
+  }
+
+  @media (max-width: 700px) {
+    .slot, .organism { width: 72px; height: 72px; }
+    .organism-emoji { font-size: 1.9rem; }
+    .level-grid { grid-template-columns: repeat(5, 1fr); }
+    .header h1 { font-size: 1.3rem; }
+    .game-area { padding: 20px 16px; }
+    .btn { padding: 11px 18px; font-size: 0.9rem; }
+    .slot-label { font-size: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="game-container">
+  <div class="header">
+    <div class="header-top">
+      <h1>🌿 Ekosistem Alam 30 Level 🌊</h1>
+      <button class="level-selector" onclick="showLevelSelect()">📋 Pilih Level</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="stats-row">
+      <span>Level: <b id="levelText">1/30</b></span>
+      <span>⭐ Skor: <b id="score">0</b></span>
+      <span>🏆 Bintang: <b id="totalStars">0</b></span>
+    </div>
+  </div>
+  <div class="game-area" id="gameArea"></div>
+  <div class="game-footer">🌍 Belajar Ekosistem dengan Bermain · Semangat Belajar! 🌱</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script>
+// ===== 30 LEVEL DATA =====
+const levels = [
+  { t:"Level 1: Ekosistem Sawah", d:"Susun rantai makanan sawah!", bg:"linear-gradient(135deg,#f4d03f,#16a085)", b:"⭐ Pemula",
+    s:["Produsen","Konsumen I","Konsumen II","Puncak"],
+    o:[{e:"🌾",n:"Padi"},{e:"🦗",n:"Belalang"},{e:"🐸",n:"Katak"},{e:"🐍",n:"Ular"}],
+    a:["Padi","Belalang","Katak","Ular"],
+    f:"Padi adalah produsen karena membuat makanan sendiri lewat fotosintesis. Belalang memakan padi, katak memakan belalang, ular memakan katak." },
+
+  { t:"Level 2: Ekosistem Kebun", d:"Siapa makan siapa di kebun?", bg:"linear-gradient(135deg,#a8e063,#56ab2f)", b:"⭐ Pemula",
+    s:["Produsen","Herbivora","Karnivora"],
+    o:[{e:"🥬",n:"Sawi"},{e:"🐛",n:"Ulat"},{e:"🐦",n:"Burung"},{e:"☀️",n:"Matahari"}],
+    a:["Sawi","Ulat","Burung"],
+    f:"Herbivora = pemakan tumbuhan. Karnivora = pemakan daging. Sawi → Ulat → Burung adalah rantai sederhana di kebun." },
+
+  { t:"Level 3: Ekosistem Kolam", d:"Susun rantai makanan di kolam!", bg:"linear-gradient(135deg,#00c6ff,#0072ff)", b:"⭐ Pemula",
+    s:["Produsen","Konsumen I","Konsumen II"],
+    o:[{e:"🌿",n:"Ganggang"},{e:"🐟",n:"Ikan Kecil"},{e:"🦆",n:"Bebek"},{e:"💧",n:"Air"}],
+    a:["Ganggang","Ikan Kecil","Bebek"],
+    f:"Ganggang adalah produsen penting di ekosistem air tawar. Ikan kecil memakan ganggang, dan bebek memakan ikan kecil." },
+
+  { t:"Level 4: Padang Rumput", d:"Lengkapi rantai makanan savana!", bg:"linear-gradient(135deg,#f7971e,#ffd200)", b:"⭐ Pemula",
+    s:["Produsen","Herbivora","Karnivora"],
+    o:[{e:"🌾",n:"Rumput"},{e:"🦓",n:"Zebra"},{e:"🦁",n:"Singa"},{e:"🌵",n:"Kaktus"}],
+    a:["Rumput","Zebra","Singa"],
+    f:"Di savana Afrika, rumput memberi makan ribuan herbivora seperti zebra, gajah, dan rusa. Singa sebagai karnivora puncak menjaga keseimbangan populasi." },
+
+  { t:"Level 5: Hutan Hujan", d:"Siapa predator puncak hutan?", bg:"linear-gradient(135deg,#134e5e,#71b280)", b:"⭐ Pemula",
+    s:["Produsen","Konsumen I","Konsumen II","Puncak"],
+    o:[{e:"🌳",n:"Pohon"},{e:"🐿️",n:"Tupai"},{e:"🐆",n:"Macan"},{e:"🦅",n:"Elang"},{e:"🌱",n:"Lumut"}],
+    a:["Pohon","Tupai","Macan","Elang"],
+    f:"Predator puncak seperti elang tidak punya pemangsa alami. Mereka mengontrol populasi prey di bawahnya sehingga ekosistem tetap seimbang." },
+
+  { t:"Level 6: Jaring Sawah", d:"Pilih 2 hewan yang makan padi!", bg:"linear-gradient(135deg,#f4d03f,#16a085)", b:"⭐⭐ Dasar",
+    s:["Pemakan Padi 1","Pemakan Padi 2"],
+    o:[{e:"🦗",n:"Belalang"},{e:"🐭",n:"Tikus"},{e:"🐍",n:"Ular"},{e:"🦅",n:"Elang"}],
+    a:["Belalang","Tikus"],
+    f:"Jaring-jaring makanan: satu produsen bisa dimakan banyak konsumen. Padi dimakan belalang DAN tikus. Ular dan elang bukan pemakan padi." },
+
+  { t:"Level 7: Jaring Hutan", d:"Siapa saja yang makan ulat?", bg:"linear-gradient(135deg,#134e5e,#71b280)", b:"⭐⭐ Dasar",
+    s:["Pemangsa 1","Pemangsa 2"],
+    o:[{e:"🐦",n:"Burung"},{e:"🐸",n:"Katak"},{e:"🌳",n:"Pohon"},{e:"🐒",n:"Monyet"}],
+    a:["Burung","Katak"],
+    f:"Dalam jaring makanan, satu hewan bisa jadi mangsa sekaligus predator. Ulat dimakan burung dan katak. Pohon bukan pemakan ulat, monyet makan buah." },
+
+  { t:"Level 8: Jaring Laut", d:"Pilih 2 pemakan plankton!", bg:"linear-gradient(135deg,#2193b0,#6dd5ed)", b:"⭐⭐ Dasar",
+    s:["Pemakan 1","Pemakan 2"],
+    o:[{e:"🐟",n:"Ikan Kecil"},{e:"🦐",n:"Udang"},{e:"🦈",n:"Hiu"},{e:"🐋",n:"Paus"}],
+    a:["Ikan Kecil","Udang"],
+    f:"Plankton adalah dasar dari hampir semua rantai makanan di laut. Ikan kecil dan udang langsung memakan plankton. Hiu dan paus memakan ikan, bukan plankton langsung." },
+
+  { t:"Level 9: Peran Pengurai", d:"Lengkapi: Produsen → Konsumen → ?", bg:"linear-gradient(135deg,#8e2de2,#4a00e0)", b:"⭐⭐ Dasar",
+    s:["Produsen","Herbivora","Karnivora","Pengurai"],
+    o:[{e:"🌿",n:"Daun"},{e:"🐰",n:"Kelinci"},{e:"🦊",n:"Rubah"},{e:"🍄",n:"Jamur"},{e:"☀️",n:"Sinar"}],
+    a:["Daun","Kelinci","Rubah","Jamur"],
+    f:"Pengurai menguraikan bangkai dan bahan organik mati menjadi zat hara sederhana yang dikembalikan ke tanah untuk dimanfaatkan produsen kembali." },
+
+  { t:"Level 10: Mengenal Omnivora", d:"Mana yang omnivora?", bg:"linear-gradient(135deg,#a8e063,#56ab2f)", b:"⭐⭐ Dasar",
+    s:["Produsen","Herbivora","Omnivora"],
+    o:[{e:"🌽",n:"Jagung"},{e:"🐛",n:"Ulat"},{e:"🐔",n:"Ayam"},{e:"🦁",n:"Singa"}],
+    a:["Jagung","Ulat","Ayam"],
+    f:"Ayam adalah omnivora: makan biji-bijian, serangga, cacing, dan sisa makanan. Singa adalah karnivora murni. Ulat adalah herbivora. Jagung adalah produsen." },
+
+  { t:"Level 11: Pengurai Sejati", d:"Pilih 2 pengurai sejati!", bg:"linear-gradient(135deg,#603813,#b29f94)", b:"⭐⭐⭐ Menengah",
+    s:["Pengurai 1","Pengurai 2"],
+    o:[{e:"🍄",n:"Jamur"},{e:"🦠",n:"Bakteri"},{e:"🐛",n:"Ulat"},{e:"🐟",n:"Ikan"}],
+    a:["Jamur","Bakteri"],
+    f:"Jamur dan bakteri menguraikan bahan organik kompleks (bangkai, daun busuk) menjadi senyawa sederhana. Ulat dan ikan bukan pengurai, mereka konsumen." },
+
+  { t:"Level 12: Daur Materi", d:"Setelah konsumen mati, siapa yang bekerja?", bg:"linear-gradient(135deg,#134e5e,#71b280)", b:"⭐⭐⭐ Menengah",
+    s:["Pengurai"],
+    o:[{e:"🍄",n:"Jamur"},{e:"☀️",n:"Matahari"},{e:"🌧️",n:"Hujan"}],
+    a:["Jamur"],
+    f:"Tanpa pengurai, bangkai dan sampah organik akan menumpuk dan nutrisi tidak kembali ke ekosistem. Matahari dan hujan bukan pengurai." },
+
+  { t:"Level 13: Pengurai Laut", d:"Susun rantai makanan + pengurai laut!", bg:"linear-gradient(135deg,#2193b0,#6dd5ed)", b:"⭐⭐⭐ Menengah",
+    s:["Produsen","Konsumen","Pengurai"],
+    o:[{e:"🦠",n:"Fitoplankton"},{e:"🐟",n:"Ikan"},{e:"🦠",n:"Bakteri Laut"},{e:"🌊",n:"Ombak"}],
+    a:["Fitoplankton","Ikan","Bakteri Laut"],
+    f:"Bakteri laut menguraikan bangkai di dasar laut menjadi nutrisi yang diserap fitoplankton kembali. Siklus yang sangat efisien!" },
+
+  { t:"Level 14: Siklus Air", d:"Urutkan siklus air dengan benar!", bg:"linear-gradient(135deg,#00c6ff,#0072ff)", b:"⭐⭐⭐ Menengah",
+    s:["Tahap 1","Tahap 2","Tahap 3","Tahap 4"],
+    o:[{e:"☀️",n:"Evaporasi"},{e:"☁️",n:"Kondensasi"},{e:"🌧️",n:"Presipitasi"},{e:"🏞️",n:"Infiltrasi"}],
+    a:["Evaporasi","Kondensasi","Presipitasi","Infiltrasi"],
+    f:"Matahari menguapkan air (Evaporasi) → uap terkumpul jadi awan (Kondensasi) → turun hujan (Presipitasi) → masuk tanah (Infiltrasi). Siklus berulang!" },
+
+  { t:"Level 15: Siklus Karbon", d:"Urutkan proses siklus karbon!", bg:"linear-gradient(135deg,#333333,#dd1818)", b:"⭐⭐⭐ Menengah",
+    s:["Ambil CO₂","Lepas CO₂","Urai CO₂","Hasilkan CO₂"],
+    o:[{e:"🌳",n:"Fotosintesis"},{e:"🐄",n:"Respirasi"},{e:"🍄",n:"Dekomposisi"},{e:"🏭",n:"Pembakaran"}],
+    a:["Fotosintesis","Respirasi","Dekomposisi","Pembakaran"],
+    f:"Tumbuhan ambil CO₂ (fotosintesis), hewan lepas CO₂ (respirasi), pengurai urai bahan mati (dekomposisi), pabrik tambahkan CO₂ (pembakaran bahan bakar fosil)." },
+
+  { t:"Level 16: Siklus Nitrogen", d:"Siapa yang melakukan fiksasi nitrogen?", bg:"linear-gradient(135deg,#8e2de2,#4a00e0)", b:"⭐⭐⭐ Menengah",
+    s:["Bakteri Fiksasi"],
+    o:[{e:"🦠",n:"Rhizobium"},{e:"☀️",n:"Matahari"},{e:"🌧️",n:"Hujan"}],
+    a:["Rhizobium"],
+    f:"Bakteri Rhizobium hidup di bintil akar tanaman kacang-kacangan. Mereka mengubah N₂ di udara menjadi amonia (NH₃) yang bisa diserap tumbuhan sebagai pupuk alami." },
+
+  { t:"Level 17: Penghasil Oksigen", d:"Pilih 2 penghasil O₂ terbesar di bumi!", bg:"linear-gradient(135deg,#00b09b,#96c93d)", b:"⭐⭐⭐ Menengah",
+    s:["Penghasil #1","Penghasil #2"],
+    o:[{e:"🌳",n:"Hutan Amazon"},{e:"🦠",n:"Fitoplankton"},{e:"🐄",n:"Sapi"},{e:"🏭",n:"Pabrik"}],
+    a:["Hutan Amazon","Fitoplankton"],
+    f:"Fitoplankton menghasilkan 50–80% oksigen bumi! Hutan hujan tropis sekitar 20%. Sapi dan pabrik justru menghasilkan CO₂ dan gas rumah kaca." },
+
+  { t:"Level 18: Daur Fosfor", d:"Dari mana fosfor berasal untuk ekosistem?", bg:"linear-gradient(135deg,#f953c6,#b91d73)", b:"⭐⭐⭐ Menengah",
+    s:["Sumber Fosfor"],
+    o:[{e:"🪨",n:"Pelapukan Batuan"},{e:"☁️",n:"Udara"},{e:"☀️",n:"Matahari"}],
+    a:["Pelapukan Batuan"],
+    f:"Fosfor tidak ada di atmosfer (tidak seperti nitrogen atau karbon). Fosfor hanya bisa berasal dari pelapukan batuan fosfat selama ribuan hingga jutaan tahun." },
+
+  { t:"Level 19: Adaptasi Gurun", d:"Pilih hewan yang beradaptasi di gurun! Timer 20 detik!", bg:"linear-gradient(135deg,#f7971e,#ffd200)", b:"⭐⭐⭐ Menengah",
+    s:["Hewan Gurun"],
+    o:[{e:"🐪",n:"Unta"},{e:"🐧",n:"Penguin"},{e:"🐟",n:"Ikan"}],
+    a:["Unta"],
+    f:"Unta punya punuk berisi lemak (bukan air!), bisa menutup lubang hidung saat badai pasir, menghasilkan kencing sangat sedikit, dan tahan suhu 40°C+.",
+    timer:true, time:20 },
+
+  { t:"Level 20: Adaptasi Kutub", d:"Siapa yang hidup di kutub? Timer 20 detik!", bg:"linear-gradient(135deg,#bdc3c7,#2c3e50)", b:"⭐⭐⭐ Menengah",
+    s:["Kutub Utara","Kutub Selatan"],
+    o:[{e:"🐻‍❄️",n:"Beruang Kutub"},{e:"🐧",n:"Penguin"},{e:"🦁",n:"Singa"}],
+    a:["Beruang Kutub","Penguin"],
+    f:"Beruang kutub hanya hidup di Arktik (kutub utara). Penguin hanya di Antartika (kutub selatan). Mereka tidak pernah bertemu di alam liar!",
+    timer:true, time:20 },
+
+  { t:"Level 21: Bioma Hutan Hujan", d:"Pilih 2 ciri khas hutan hujan tropis!", bg:"linear-gradient(135deg,#134e5e,#71b280)", b:"⭐⭐⭐⭐ Sulit",
+    s:["Curah Hujan","Keanekaragaman"],
+    o:[{e:"🌧️",n:"Sangat Tinggi"},{e:"🌵",n:"Sangat Rendah"},{e:"🦋",n:"Sangat Tinggi"},{e:"🏜️",n:"Sangat Rendah"}],
+    a:["Sangat Tinggi","Sangat Tinggi"],
+    f:"Hutan hujan tropis: curah hujan >2000mm/tahun dan memiliki 50% spesies seluruh dunia. Keanekaragaman hayati tertinggi di planet ini!" },
+
+  { t:"Level 22: Bioma Gurun", d:"Pilih 2 ciri khas gurun!", bg:"linear-gradient(135deg,#f7971e,#ffd200)", b:"⭐⭐⭐⭐ Sulit",
+    s:["Curah Hujan","Suhu"],
+    o:[{e:"🌵",n:"<250mm/tahun"},{e:"🌧️",n:">2000mm/tahun"},{e:"🔥",n:"Ekstrem Siang-Malam"},{e:"❄️",n:"Selalu Dingin"}],
+    a:["<250mm/tahun","Ekstrem Siang-Malam"],
+    f:"Gurun bisa mencapai 45°C di siang hari dan -5°C di malam hari! Curah hujan sangat rendah (<250mm/tahun). Tumbuhan punya daun kecil atau duri untuk kurangi penguapan." },
+
+  { t:"Level 23: Bioma Tundra", d:"Pilih 2 ciri khas tundra!", bg:"linear-gradient(135deg,#bdc3c7,#2c3e50)", b:"⭐⭐⭐⭐ Sulit",
+    s:["Vegetasi","Tanah"],
+    o:[{e:"🌳",n:"Tidak Ada Pohon"},{e:"🌲",n:"Hutan Lebat"},{e:"🧊",n:"Permafrost"},{e:"🏜️",n:"Pasir Kering"}],
+    a:["Tidak Ada Pohon","Permafrost"],
+    f:"Tundra: tanah beku permanen (permafrost) yang hanya mencair tipis di musim panas. Tidak ada pohon, hanya lumut, semak kerdil, dan rerumputan." },
+
+  { t:"Level 24: Pencemaran Air", d:"Pilih 2 dampak limbah pabrik ke sungai! Timer 25 detik!", bg:"linear-gradient(135deg,#cb2d3e,#ef473a)", b:"⭐⭐⭐⭐ Sulit",
+    s:["Dampak 1","Dampak 2"],
+    o:[{e:"🐟",n:"Ikan Mati"},{e:"🌿",n:"Alga Bloom"},{e:"🌳",n:"Hutan Lebat"},{e:"🦅",n:"Elang Sehat"}],
+    a:["Ikan Mati","Alga Bloom"],
+    f:"Eutrofikasi: limbah pupuk/industri kaya nitrogen bikin alga meledak populasinya (alga bloom). Alga habiskan oksigen terlarut → ikan mati massal.",
+    timer:true, time:25 },
+
+  { t:"Level 25: Suksesi Sekunder", d:"Setelah kebakaran hutan, urutkan suksesi!", bg:"linear-gradient(135deg,#f12711,#f5af19)", b:"⭐⭐⭐⭐ Sulit",
+    s:["Tahap 1","Tahap 2","Klimaks"],
+    o:[{e:"🌱",n:"Rumput Pioner"},{e:"🌿",n:"Semak"},{e:"🌳",n:"Hutan"},{e:"🏜️",n:"Gurun"}],
+    a:["Rumput Pioner","Semak","Hutan"],
+    f:"Suksesi sekunder: bekas kebakaran → rumput pioner (1-5 tahun) → semak belukar (5-20 tahun) → pohon muda → hutan klimaks (50-100+ tahun)." },
+
+  { t:"Level 26: Pemanasan Global", d:"Pilih 2 penyebab utama pemanasan global!", bg:"linear-gradient(135deg,#ed213a,#93291e)", b:"⭐⭐⭐⭐ Sulit",
+    s:["Penyebab 1","Penyebab 2"],
+    o:[{e:"🏭",n:"CO₂ Industri"},{e:"🚗",n:"Emisi Kendaraan"},{e:"🌳",n:"Reboisasi"},{e:"♻️",n:"Daur Ulang"}],
+    a:["CO₂ Industri","Emisi Kendaraan"],
+    f:"Gas rumah kaca (CO₂, CH₄, N₂O) memerangkap panas matahari di atmosfer. Suhu bumi naik 1.2°C sejak 1880. Reboisasi dan daur ulang justru solusinya." },
+
+  { t:"Level 27: Kepunahan Lebah", d:"Jika lebah punah, pilih 2 dampak! Timer 25 detik!", bg:"linear-gradient(135deg,#000000,#434343)", b:"⭐⭐⭐⭐ Sulit",
+    s:["Dampak 1","Dampak 2"],
+    o:[{e:"🍎",n:"Buah Berkurang 70%"},{e:"🌾",n:"Padi Gagal Panen"},{e:"🐟",n:"Ikan Mati"},{e:"☀️",n:"Matahari Padam"}],
+    a:["Buah Berkurang 70%","Padi Gagal Panen"],
+    f:"Lebah menyerbuki 70% tanaman pangan manusia. Tanpa lebah, buah-buahan dan sayuran akan sangat berkurang. Einstein pernah berkata jika lebah punah, manusia tersisa 4 tahun.",
+    timer:true, time:25 },
+
+  { t:"Level 28: Konservasi In-Situ", d:"Pilih 2 contoh konservasi in-situ!", bg:"linear-gradient(135deg,#11998e,#38ef7d)", b:"⭐⭐⭐⭐⭐ Expert",
+    s:["In-Situ 1","In-Situ 2"],
+    o:[{e:"🏞️",n:"Taman Nasional"},{e:"🦏",n:"Suaka Margasatwa"},{e:"🦁",n:"Kebun Binatang"},{e:"🌱",n:"Bank Benih"}],
+    a:["Taman Nasional","Suaka Margasatwa"],
+    f:"In-situ = konservasi di habitat asli hewan/tumbuhan. Taman Nasional dan Suaka Margasatwa menjaga ekosistem utuh beserta semua spesies di dalamnya." },
+
+  { t:"Level 29: Konservasi Ex-Situ", d:"Pilih 2 contoh konservasi ex-situ!", bg:"linear-gradient(135deg,#8e2de2,#4a00e0)", b:"⭐⭐⭐⭐⭐ Expert",
+    s:["Ex-Situ 1","Ex-Situ 2"],
+    o:[{e:"🦁",n:"Kebun Binatang"},{e:"🌱",n:"Bank Benih"},{e:"🏞️",n:"Cagar Alam"},{e:"🌊",n:"Laut Lindung"}],
+    a:["Kebun Binatang","Bank Benih"],
+    f:"Ex-situ = konservasi di LUAR habitat asli. Kebun binatang dan bank benih digunakan untuk spesies yang habitatnya sudah rusak parah atau terancam punah kritis." },
+
+  { t:"Level 30: FINAL — Selamatkan Bumi!", d:"Pilih 6 komponen ekosistem bumi yang lestari! (Jangan pilih Polusi!)", bg:"linear-gradient(135deg,#00b09b,#96c93d)", b:"⭐⭐⭐⭐⭐ MASTER",
+    s:["Slot 1","Slot 2","Slot 3","Slot 4","Slot 5","Slot 6"],
+    o:[{e:"🌳",n:"Hutan"},{e:"🦠",n:"Plankton"},{e:"🐝",n:"Lebah"},{e:"🐺",n:"Predator"},{e:"🍄",n:"Pengurai"},{e:"♻️",n:"Daur Ulang"},{e:"🏭",n:"Polusi"}],
+    a:"master",
+    f:"Bumi seimbang = Produsen darat (Hutan) + Produsen laut (Plankton) + Penyerbuk (Lebah) + Predator pengontrol populasi + Pengurai daur nutrisi + Aksi bijak manusia (Daur Ulang) — tanpa Polusi!" }
+];
+
+// ===== STATE =====
+let currentLevel = 0;
+let score = 0;
+let totalStars = 0;
+let unlockedLevels = 1;
+let timerInterval = null;
+let timeLeft = 0;
+
+// ===== LOAD/SAVE =====
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem('ekosistem30_v2');
+    if (saved) {
+      const d = JSON.parse(saved);
+      currentLevel = d.currentLevel || 0;
+      score = d.score || 0;
+      totalStars = d.totalStars || 0;
+      unlockedLevels = d.unlockedLevels || 1;
+    }
+  } catch(e) { /* ignore */ }
+}
+function saveProgress() {
+  try {
+    localStorage.setItem('ekosistem30_v2', JSON.stringify({
+      currentLevel, score, totalStars,
+      unlockedLevels: Math.max(unlockedLevels, currentLevel + 2)
+    }));
+  } catch(e) { /* ignore */ }
+}
+
+// ===== RENDER LEVEL =====
+function loadLevel() {
+  clearInterval(timerInterval);
+  const lv = levels[currentLevel];
+
+  document.getElementById('levelText').textContent = `${currentLevel+1}/30`;
+  document.getElementById('progressFill').style.width = `${(currentLevel+1)/30*100}%`;
+  document.getElementById('score').textContent = score;
+  document.getElementById('totalStars').textContent = totalStars;
+
+  let slotsHtml = lv.s.map((s, i) =>
+    `<div class="slot" data-index="${i}" id="slot-${i}">
+       <span class="slot-label">${s}</span>
+     </div>`
+  ).join('');
+
+  let orgsHtml = lv.o.map((o, i) =>
+    `<div class="organism" draggable="true" data-name="${o.n}" data-index="${i}" id="org-${i}">
+       <div class="organism-emoji">${o.e}</div>
+       <div class="organism-name">${o.n}</div>
+     </div>`
+  ).join('');
+
+  document.getElementById('gameArea').innerHTML = `
+    <div class="level-title">${lv.t}</div>
+    <div class="level-desc">${lv.d}</div>
+    <div class="ecosystem-bg" style="background:${lv.bg}">
+      <div class="badge">${lv.b}</div>
+      <div class="timer" id="timerEl"></div>
+      <div class="slots" id="slots">${slotsHtml}</div>
+    </div>
+    <div class="organisms" id="organisms">${orgsHtml}</div>
+    <div class="controls">
+      <button class="btn btn-check" onclick="checkAnswer()">✅ Cek Jawaban</button>
+      <button class="btn btn-reset" onclick="resetLevel()">🔄 Ulang</button>
+      <button class="btn btn-help" onclick="showHelp()">💡 Bantuan</button>
+    </div>`;
+
+  setupInteractions();
+  if (lv.timer) startTimer(lv.time || 25);
+}
+
+// ===== DRAG & DROP + TOUCH =====
+function setupInteractions() {
+  const organisms = document.querySelectorAll('.organism');
+  const slots = document.querySelectorAll('.slot');
+
+  // Desktop drag
+  organisms.forEach(org => {
+    org.addEventListener('dragstart', e => {
+      if (org.classList.contains('used')) { e.preventDefault(); return; }
+      e.dataTransfer.setData('text/plain', org.dataset.index);
+      setTimeout(() => org.classList.add('dragging'), 0);
+    });
+    org.addEventListener('dragend', () => org.classList.remove('dragging'));
+  });
+
+  slots.forEach(slot => {
+    slot.addEventListener('dragover', e => {
+      e.preventDefault();
+      slot.classList.add('drag-over');
+    });
+    slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+    slot.addEventListener('drop', e => {
+      e.preventDefault();
+      slot.classList.remove('drag-over');
+      if (slot.querySelector('.organism')) return; // slot already filled
+      const idx = e.dataTransfer.getData('text/plain');
+      const org = document.getElementById(`org-${idx}`);
+      if (!org || org.classList.contains('used')) return;
+      placeOrganism(org, slot);
+    });
+  });
+
+  // Touch support
+  let touchOrg = null, touchClone = null;
+  organisms.forEach(org => {
+    org.addEventListener('touchstart', e => {
+      if (org.classList.contains('used')) return;
+      touchOrg = org;
+      const t = e.touches[0];
+      touchClone = org.cloneNode(true);
+      touchClone.style.cssText = `position:fixed;top:${t.clientY-40}px;left:${t.clientX-40}px;width:80px;height:80px;opacity:0.8;pointer-events:none;z-index:9999;border-radius:14px;`;
+      document.body.appendChild(touchClone);
+      org.style.opacity = '0.4';
+    }, {passive:true});
+
+    org.addEventListener('touchmove', e => {
+      e.preventDefault();
+      if (!touchClone) return;
+      const t = e.touches[0];
+      touchClone.style.left = `${t.clientX-40}px`;
+      touchClone.style.top = `${t.clientY-40}px`;
+    }, {passive:false});
+
+    org.addEventListener('touchend', e => {
+      if (!touchOrg || !touchClone) return;
+      const t = e.changedTouches[0];
+      touchClone.remove(); touchClone = null;
+      touchOrg.style.opacity = '';
+      const el = document.elementFromPoint(t.clientX, t.clientY);
+      const targetSlot = el?.closest('.slot');
+      if (targetSlot && !targetSlot.querySelector('.organism')) {
+        placeOrganism(touchOrg, targetSlot);
+      }
+      touchOrg = null;
+    });
+  });
+}
+
+function placeOrganism(org, slot) {
+  // Remove from previous slot if any
+  const prevSlot = org.parentElement;
+  if (prevSlot && prevSlot.classList.contains('slot')) {
+    prevSlot.classList.remove('filled');
+    document.getElementById('organisms').appendChild(org);
+  }
+
+  slot.appendChild(org);
+  slot.classList.add('filled');
+  org.classList.add('used');
+  playDrop();
+}
+
+// ===== TIMER =====
+function startTimer(seconds) {
+  timeLeft = seconds;
+  const el = document.getElementById('timerEl');
+  el.style.display = 'block';
+  el.textContent = `⏱ ${timeLeft}s`;
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    el.textContent = `⏱ ${timeLeft}s`;
+    if (timeLeft <= 5) el.classList.add('warning');
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      timeUp();
+    }
+  }, 1000);
+}
+
+function timeUp() {
+  const lv = levels[currentLevel];
+  showModal(false, lv.f, true);
+}
+
+// ===== CHECK ANSWER =====
+function checkAnswer() {
+  clearInterval(timerInterval);
+  const lv = levels[currentLevel];
+  const slots = document.querySelectorAll('.slot');
+  let allFilled = true;
+
+  // Check all slots filled
+  slots.forEach(s => { if (!s.querySelector('.organism')) allFilled = false; });
+  if (!allFilled) {
+    showNotif('⚠️ Isi semua slot terlebih dahulu!');
+    return;
+  }
+
+  if (lv.a === "master") {
+    // Level 30 special check
+    const placed = Array.from(slots).map(s => s.querySelector('.organism')?.dataset.name).filter(Boolean);
+    const hasHutan = placed.includes("Hutan");
+    const hasPlankton = placed.includes("Plankton");
+    const hasLebah = placed.includes("Lebah");
+    const hasPredator = placed.includes("Predator");
+    const hasPengurai = placed.includes("Pengurai");
+    const hasDaurUlang = placed.includes("Daur Ulang");
+    const hasPolusi = placed.includes("Polusi");
+
+    if (hasHutan && hasPlankton && hasLebah && hasPredator && hasPengurai && hasDaurUlang && !hasPolusi) {
+      markAllCorrect(slots);
+      addScore(300);
+      setTimeout(() => showModal(true, lv.f), 600);
+    } else {
+      let missing = [];
+      if (!hasHutan) missing.push("🌳 Hutan");
+      if (!hasPlankton) missing.push("🦠 Plankton");
+      if (!hasLebah) missing.push("🐝 Lebah");
+      if (!hasPredator) missing.push("🐺 Predator");
+      if (!hasPengurai) missing.push("🍄 Pengurai");
+      if (!hasDaurUlang) missing.push("♻️ Daur Ulang");
+      if (hasPolusi) missing.push("❌ Jangan pilih Polusi!");
+      showModal(false, "Ekosistem belum seimbang! " + (missing.length ? "Perlu: " + missing.join(", ") : ""), false);
+    }
+    return;
+  }
+
+  // Normal answer check
+  let correctCount = 0;
+  slots.forEach((slot, i) => {
+    const org = slot.querySelector('.organism');
+    if (!org) return;
+    const name = org.dataset.name;
+    if (name === lv.a[i]) {
+      slot.classList.add('correct');
+      correctCount++;
+    } else {
+      slot.classList.add('wrong');
+    }
+  });
+
+  const total = lv.s.length;
+  if (correctCount === total) {
+    addScore(100 + total * 10);
+    setTimeout(() => showModal(true, lv.f), 600);
+  } else {
+    setTimeout(() => showModal(false, lv.f), 500);
+  }
+}
+
+function markAllCorrect(slots) {
+  slots.forEach(s => s.classList.add('correct'));
+}
+
+function addScore(pts) {
+  score += pts;
+  totalStars++;
+  document.getElementById('score').textContent = score;
+  document.getElementById('totalStars').textContent = totalStars;
+  showScorePop(`+${pts}`);
+  if (score > 0 && totalStars % 5 === 0) launchConfetti();
+}
+
+// ===== MODAL =====
+function showModal(success, fact, timedOut = false) {
+  const lv = levels[currentLevel];
+  const isLast = currentLevel === levels.length - 1;
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+
+  if (success) {
+    unlockedLevels = Math.max(unlockedLevels, currentLevel + 2);
+    saveProgress();
+    launchConfetti();
+    content.innerHTML = `
+      <div style="font-size:4rem">${isLast ? '🏆' : '🎉'}</div>
+      <h2 style="color:#27ae60">${isLast ? 'SELAMAT! KAMU MASTER EKOSISTEM!' : 'Luar Biasa! Benar Semua!'}</h2>
+      <div class="stars">⭐⭐⭐</div>
+      <div class="fact-box">${fact}</div>
+      ${isLast
+        ? `<button class="modal-btn modal-btn-next" onclick="restartGame()">🔄 Main Ulang dari Awal</button>`
+        : `<button class="modal-btn modal-btn-next" onclick="nextLevel()">▶ Level Berikutnya</button>`
+      }
+      <button class="modal-btn modal-btn-close" onclick="closeModal()">✕ Tutup</button>`;
+  } else {
+    content.innerHTML = `
+      <div style="font-size:3.5rem">${timedOut ? '⏰' : '🤔'}</div>
+      <h2 style="color:#e74c3c">${timedOut ? 'Waktu Habis!' : 'Belum Tepat!'}</h2>
+      <p style="color:#555;margin:8px 0;font-weight:600">${timedOut ? 'Kamu kehabisan waktu. Coba lagi!' : 'Ada yang kurang tepat. Jangan menyerah!'}</p>
+      <div class="fact-box">${fact}</div>
+      <button class="modal-btn modal-btn-retry" onclick="retryLevel()">🔄 Coba Lagi</button>
+      <button class="modal-btn modal-btn-close" onclick="closeModal()">✕ Tutup</button>`;
+  }
+
+  modal.classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+function nextLevel() {
+  closeModal();
+  if (currentLevel < levels.length - 1) { currentLevel++; loadLevel(); }
+}
+function retryLevel() { closeModal(); resetLevel(); }
+function restartGame() {
+  closeModal();
+  currentLevel = 0;
+  score = 0;
+  totalStars = 0;
+  unlockedLevels = 1;
+  saveProgress();
+  loadLevel();
+}
+
+// ===== LEVEL SELECT =====
+function showLevelSelect() {
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  let btns = '';
+  for (let i = 0; i < 30; i++) {
+    const isUnlocked = i < unlockedLevels;
+    const isCurrent = i === currentLevel;
+    let cls = isCurrent ? 'current' : (isUnlocked ? 'unlocked' : 'locked');
+    btns += `<button class="level-btn ${cls}" onclick="${isUnlocked ? `goToLevel(${i})` : ''}">${i+1}</button>`;
+  }
+  content.innerHTML = `
+    <h2 style="font-family:'Baloo 2',cursive;color:#2d5016">📋 Pilih Level</h2>
+    <p style="color:#555;margin:8px 0 16px;font-weight:600">Level terbuka: ${unlockedLevels}/30</p>
+    <div class="level-grid">${btns}</div>
+    <div style="margin-top:12px;font-size:0.82rem;color:#888">
+      🟢 Terbuka &nbsp; 🟡 Level Aktif &nbsp; ⬜ Terkunci
+    </div>
+    <button class="modal-btn modal-btn-close" style="margin-top:16px" onclick="closeModal()">✕ Tutup</button>`;
+  modal.classList.add('show');
+}
+
+function goToLevel(i) {
+  closeModal();
+  currentLevel = i;
+  loadLevel();
+}
+
+// ===== HELP =====
+function showHelp() {
+  const lv = levels[currentLevel];
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  content.innerHTML = `
+    <div style="font-size:3rem">💡</div>
+    <h2 style="color:#2980b9">Bantuan</h2>
+    <div class="fact-box">${lv.f}</div>
+    <p style="color:#666;font-size:0.9rem;margin-top:10px">Drag (seret) kartu organisme ke kotak slot yang sesuai!</p>
+    <button class="modal-btn modal-btn-close" onclick="closeModal()">✕ Mengerti!</button>`;
+  modal.classList.add('show');
+}
+
+// ===== RESET =====
+function resetLevel() {
+  clearInterval(timerInterval);
+  loadLevel();
+}
+
+// ===== SOUND (Web Audio API) =====
+function playDrop() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(600, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+    osc.start(); osc.stop(ctx.currentTime + 0.2);
+  } catch(e) {}
+}
+
+// ===== SCORE POP =====
+function showScorePop(txt) {
+  const el = document.createElement('div');
+  el.className = 'score-pop';
+  el.textContent = txt;
+  el.style.cssText = `left:${Math.random()*60+20}%;top:${Math.random()*30+30}%`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1300);
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const colors = ['#ffd700','#ff6b6b','#51cf66','#74c0fc','#f783ac','#ff922b','#20c997'];
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};
+        width:${Math.random()*14+6}px;height:${Math.random()*14+6}px;
+        animation-duration:${Math.random()*2+1.5}s;animation-delay:${Math.random()*0.5}s;
+        border-radius:${Math.random()>0.5?'50%':'2px'}`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }, i * 30);
+  }
+}
+
+// ===== NOTIFICATION =====
+function showNotif(msg) {
+  const el = document.createElement('div');
+  el.style.cssText = `position:fixed;top:20px;left:50%;transform:translateX(-50%);
+    background:#333;color:white;padding:12px 24px;border-radius:12px;
+    font-weight:800;z-index:9999;font-family:'Nunito',sans-serif;
+    box-shadow:0 6px 20px rgba(0,0,0,0.3);animation:popIn 0.3s ease`;
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
+
+// ===== INIT =====
+loadProgress();
+loadLevel();
+</script>
+</body>
+</html>
